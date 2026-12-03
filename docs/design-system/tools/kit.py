@@ -159,18 +159,9 @@ CREST = '../../assets/Logos/ois-crest.png'
 
 
 def qr(seed=7, n=21, size=88, cls='qr'):
-    """Illustrative QR-like grid (finder squares + seeded modules). Real codes come from the backend."""
-    r = random.Random(seed)
-    cells = []
-    def finder(x, y):
-        return (f'<rect x="{x}" y="{y}" width="7" height="7" rx="1.2" fill="none" stroke="currentColor"/>'
-                f'<rect x="{x+2}" y="{y+2}" width="3" height="3" rx=".6"/>')
-    busy = lambda x, y: (x < 8 and y < 8) or (x > n - 9 and y < 8) or (x < 8 and y > n - 9)
-    for y in range(n):
-        for x in range(n):
-            if not busy(x, y) and r.random() < .48:
-                cells.append(f'<rect x="{x}" y="{y}" width="1" height="1"/>')
-    return (f'<svg class="{cls}" viewBox="-1 -1 {n+2} {n+2}" width="{size}" height="{size}" role="img" aria-label="كود QR للتحقق" '
-            f'style="fill:currentColor;stroke-width:1">{finder(.5,.5)}{finder(n-7.5,.5)}{finder(.5,n-7.5)}{"".join(cells)}</svg>')
+    """A real, scannable QR in the O.I.S. style (see tools/qr.py and the QrCode component).
+    The payload is a short opaque code, like the signed IDs the backend issues. n is kept for old calls."""
+    import qr as _qr
+    return _qr.svg('OIS:' + _qr.code(seed), size=size, cls=cls, card=size >= 48)
 
 

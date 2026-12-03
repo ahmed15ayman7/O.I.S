@@ -21,6 +21,7 @@
 | الأسطح | `surface-page`، `surface-card`، `surface-sidebar` | الصفحة، الكروت، القائمة الجانبية الكحلي |
 | الكلام | `ink`، `ink-muted` | الأساسي والثانوي |
 | الحالات | `success`، `warning` (+ `-tint`) | حاضر/مدفوع، متأخر/قيد المراجعة |
+| كود QR | `qr-ink`، `qr-eye`، `qr-bg` | نقط الكود والعيون (كحلي)، نص العيون وحلقة اللوجو (ذهبي)، الكارت الأبيض. ثابتين في الوضعين (`QrCode`) |
 
 قواعد:
 
@@ -101,7 +102,7 @@ Tajawal للعربي والإنجليزي (Google Fonts، أوزان 400 و500 �
 
 ## المكونات
 
-190 مكوّن، كل واحد ليه معاينة (`preview.html`) بتشتغل في الفاتح والغامق وإرشادات (`README.md`).
+191 مكوّن، كل واحد ليه معاينة (`preview.html`) بتشتغل في الفاتح والغامق وإرشادات (`README.md`).
 
 - **الأساسيات:** Icons.
 - **الصفحات:** StaffShell (صفحة الموظفين كاملة)، PortalShell (ولي الأمر والطالب على الموبايل)، LoginPage.
@@ -124,7 +125,7 @@ Tajawal للعربي والإنجليزي (Google Fonts، أوزان 400 و500 �
 - **العيادة:** ClinicVisit، SportsClearance، StudentFlags («موقوف عن الاختبارات» وغيرها)، HealthRecord، MedicalAccessLog، HealthUpdateReview.
 - **الباص والمكتبة:** BusRoute («ركب / نزل»)، BookCard (الباركود)، RouteManager، BusScanMode (مشرف الباص)، LibraryCatalog، LoanDesk (المفقود على الحساب).
 - **الموارد البشرية:** ContractAlerts (العقود وفترة التجربة)، EmployeeDirectory، OnboardingChecklist، LeaveRequest (الحصص المتأثرة والبدلاء)، ViolationCase، PayrollRun، Payslip، EmployeePortal، Compensation، PerformanceReview، GrievanceCase، PenaltyTable. التوظيف بـ KanbanBoard.
-- **عام:** Calendar، IdCard (CR80 والرقمي)، PhotoAlbum (موافقة النشر)، Avatar، DescriptionList، Accordion، IntegrationsSettings، BackupStatus.
+- **عام:** Calendar، QrCode (كود حقيقي بلوجو المدرسة وألوانها)، IdCard (CR80 والرقمي)، PhotoAlbum (موافقة النشر)، Avatar، DescriptionList، Accordion، IntegrationsSettings، BackupStatus.
 - **الموقع العام:** PublicHome (الهيرو والأرقام والأخبار والتقديم)، NewsPage، PublicGallery (العامة والموافق على نشرها بس)، PublicResults (الإنجازات والأوائل واستعلام النتيجة بـ OTP).
 - **لوحة المطوّرين:** DevSchools (المدارس والسيرفر والإصدار والاشتراك)، ModuleFlags (تشغيل وقفل الأقسام لكل مدرسة)، ProvisionWizard (مدرسة جديدة)، BrandingEditor (الهوية وفحص التباين)، SupportAccess (التذاكر والوصول المؤقت بإذن المدير)، ReleaseRollout (Staging ← تجريبية ← الباقي، والرجوع).
 - **تطبيق الموبايل (PWA):** PwaHome (كارت لكل طفل ودعوة التثبيت على الشاشة الرئيسية)، PwaPatterns (إذن Web Push، الأوفلاين وطابور الإرسال، «فيه نسخة جديدة»، Bottom sheet). نفس الموقع بيتثبّت، ومفيش متاجر ولا Flutter.
