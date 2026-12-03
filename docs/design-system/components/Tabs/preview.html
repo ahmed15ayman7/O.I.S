@@ -1,0 +1,24 @@
+<!-- @dsCard group="التنقل" height=170 subtitle="تابات مقسّمة بزجاج + خط تحت" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.seg{position:relative;display:inline-flex;gap:2px;padding:4px;border-radius:var(--radius-pill)}
+.seg button{position:relative;z-index:1;border:0;background:none;height:36px;padding:0 16px;border-radius:var(--radius-pill);font:500 13px var(--font-sans);color:var(--ink-muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+.seg button[aria-selected=true]{color:var(--ink)}
+.pill{position:absolute;z-index:0;top:4px;height:36px;border-radius:var(--radius-pill);background:var(--surface-card);box-shadow:0 4px 12px -6px rgba(15,27,61,.3),inset 0 1px 0 var(--glass-highlight);transition:inset-inline-start .25s cubic-bezier(.2,.7,.2,1),width .25s}
+.c{font-size:11px;background:var(--flame);color:var(--on-flame);border-radius:var(--radius-pill);padding:0 6px;line-height:18px}
+.ul{display:flex;gap:4px;border-block-end:1px solid var(--border);margin-top:18px}
+.ul span{padding:10px 14px;font:500 13px var(--font-sans);color:var(--ink-muted);border-block-end:2px solid transparent;margin-block-end:-1px}
+.ul .on{color:var(--primary);border-color:var(--primary)}
+@media (prefers-reduced-motion:reduce){.pill{transition:none}}
+</style></head><body><div class="stage"><div class="seg glass" role="tablist" id="sg"><span class="pill" id="pl"></span><button role="tab" aria-selected="true">البيانات</button><button role="tab" aria-selected="false">الحضور</button><button role="tab" aria-selected="false">الدرجات</button><button role="tab" aria-selected="false">السلوك<span class="c">2</span></button><button role="tab" aria-selected="false">المالية</button></div><div class="ul" role="tablist"><span class="on">الكل</span><span>المدفوع</span><span>المتأخر</span></div></div><script>const sg=document.getElementById('sg'),pl=document.getElementById('pl'),bs=[...sg.querySelectorAll('button')];
+function mv(b){const r=b.getBoundingClientRect(),s=sg.getBoundingClientRect();pl.style.width=r.width+'px';pl.style.insetInlineStart=(getComputedStyle(sg).direction==='rtl'?s.right-r.right:r.left-s.left)+'px'}
+bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-selected',x===b));mv(b)}));
+mv(bs[0]);(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>mv(sg.querySelector('[aria-selected=true]')));</script></body></html>

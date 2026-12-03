@@ -1,0 +1,46 @@
+<!-- @dsCard group="البيانات" height=330 subtitle="منحنى متموج + خط الحد + تمييز آخر قيمة" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);background:var(--surface-page);color:var(--ink)}*{box-sizing:border-box}</style><style>
+.c{margin:var(--space-4);background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:18px;direction:rtl;position:relative;max-width:560px;box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;margin-block-end:12px;border-bottom:1px solid var(--divider)}
+.h b{font:700 16px/24px var(--font-sans)}.h span{font-size:12px;color:var(--ink-muted)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.grid{stroke:var(--border);stroke-width:1}
+.area{fill:var(--primary);fill-opacity:.12}
+.line{fill:none;stroke:var(--primary);stroke-width:2;stroke-linecap:round}
+.thr{stroke:var(--flame);stroke-width:1;stroke-dasharray:4 4}
+.lbl{fill:var(--ink-muted);font:400 11px var(--font-sans)}
+.thl{fill:var(--flame-ink);font:400 11px var(--font-sans)}
+.pt{fill:var(--primary);stroke:var(--surface-card);stroke-width:2}
+.last{fill:var(--flame);stroke:var(--surface-card);stroke-width:2}
+.cross{stroke:var(--border-strong);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:12px;padding:8px 12px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.tip b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){.line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:d .9s ease-out forwards}@keyframes d{to{stroke-dashoffset:0}}}
+</style></head><body><div class="c" id="c">
+<div class="h"><b>نسبة الحضور الشهرية</b><span>الترم الأول · آخر تحديث 07:00</span></div>
+<svg id="s" viewBox="0 0 520 200" role="img" aria-label="نسبة الحضور: سبتمبر 95.2، أكتوبر 96.1، نوفمبر 94.8، ديسمبر 93.5، يناير 95.6، فبراير 91.2 بالمية، والحد 92"></svg>
+<div class="tip" id="t"></div>
+</div>
+<script>
+const d=[["سبتمبر",95.2],["أكتوبر",96.1],["نوفمبر",94.8],["ديسمبر",93.5],["يناير",95.6],["فبراير",91.2]],thr=92,lo=88,hi=98;
+const W=520,H=200,pl=8,pr=8,pt=12,pb=28,rtl=getComputedStyle(document.getElementById('c')).direction==='rtl';
+const X=i=>{const x=pl+i*(W-pl-pr)/(d.length-1);return rtl?W-x:x},Y=v=>pt+(hi-v)*(H-pt-pb)/(hi-lo);
+const P=d.map((v,i)=>[X(i),Y(v[1])]);
+function curve(p){let s='M'+p[0];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;const c1=[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6],c2=[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6];s+='C'+c1+' '+c2+' '+c}return s}
+const ln=curve(P),base=H-pb;const s=document.getElementById('s');let g='';
+[90,94,98].forEach(v=>g+='<line class="grid" x1="0" x2="'+W+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="lbl" x="'+(rtl?W:0)+'" y="'+(Y(v)-4)+'" text-anchor="'+(rtl?'end':'start')+'">'+v+'%</text>');
+g+='<path class="area" d="'+ln+' L'+P[P.length-1][0]+','+base+' L'+P[0][0]+','+base+'Z"/>';
+g+='<line class="thr" x1="0" x2="'+W+'" y1="'+Y(thr)+'" y2="'+Y(thr)+'"/><text class="thl" x="'+(rtl?4:W-4)+'" y="'+(Y(thr)-4)+'" text-anchor="'+(rtl?'start':'end')+'">حد الإنذار '+thr+'%</text>';
+g+='<path class="line" d="'+ln+'"/>';
+d.forEach((v,i)=>g+='<text class="lbl" x="'+P[i][0]+'" y="'+(H-8)+'" text-anchor="middle">'+v[0]+'</text>');
+const L=P.length-1;g+='<circle class="last" cx="'+P[L][0]+'" cy="'+P[L][1]+'" r="5"/><text x="'+P[L][0]+'" y="'+(P[L][1]+18)+'" text-anchor="middle" style="fill:var(--flame-ink);font:700 12px var(--font-sans)">'+d[L][1]+'%</text>';
+g+='<line class="cross" id="x" y1="'+pt+'" y2="'+base+'" style="opacity:0"/><circle class="pt" id="p" r="5" style="opacity:0"/>';
+g+='<rect id="hit" x="0" y="0" width="'+W+'" height="'+H+'" fill="transparent"/>';
+s.innerHTML=g;
+const tip=document.getElementById('t'),cx=document.getElementById('x'),cp=document.getElementById('p'),c=document.getElementById('c');
+s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect(),mx=(e.clientX-r.left)*W/r.width;let k=0,bd=1e9;P.forEach((p,i)=>{const q=Math.abs(p[0]-mx);if(q<bd){bd=q;k=i}});
+cx.setAttribute('x1',P[k][0]);cx.setAttribute('x2',P[k][0]);cx.style.opacity=1;cp.setAttribute('cx',P[k][0]);cp.setAttribute('cy',P[k][1]);cp.style.opacity=1;
+tip.innerHTML=d[k][0]+'<b>'+d[k][1].toFixed(1)+'%</b>'+(d[k][1]<thr?'<span style="color:var(--flame-ink)">تحت حد الإنذار</span>':'');
+const cr=c.getBoundingClientRect(),px=r.left-cr.left+P[k][0]*r.width/W,py=r.top-cr.top+P[k][1]*r.height/H;tip.style.left=Math.min(Math.max(px-50,8),cr.width-120)+'px';tip.style.top=(py-64)+'px';tip.style.opacity=1});
+s.addEventListener('pointerleave',()=>{tip.style.opacity=0;cx.style.opacity=0;cp.style.opacity=0});
+</script></body></html>

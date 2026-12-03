@@ -1,0 +1,180 @@
+<!-- @dsCard group="التنقل" height=1560 subtitle="قايمة جانبية زجاج عايمة على خلفية الصفحة: فاتح وغامق" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>
+body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{position:relative;overflow:hidden;border-radius:var(--radius-xl);border:1px solid var(--glass-border);margin:var(--space-4);min-height:720px;padding:56px 24px 32px;display:flex;gap:36px;justify-content:flex-start;align-items:flex-start;direction:rtl;isolation:isolate;
+ background:var(--surface-page);color:var(--ink)}
+.tag{position:absolute;inset-block-start:16px;inset-inline-start:20px;font:700 13px var(--font-sans);color:var(--ink);display:flex;gap:8px;align-items:center}.tag i{width:10px;height:10px;border-radius:50%;background:var(--surface-page);box-shadow:0 0 0 1px var(--border-strong)}
+.cap{position:absolute;inset-block-end:12px;inset-inline-start:16px;font-size:12px;color:var(--ink-muted);background:color-mix(in oklab,var(--surface-card) 80%,transparent);padding:4px 10px;border-radius:var(--radius-pill)}
+/* اللوحة */
+.nav{--w:264px;position:relative;width:var(--w);min-height:656px;display:flex;flex-direction:column;padding:16px 12px;border-radius:24px;color:var(--ink-sidebar-muted);
+ background:color-mix(in oklab,var(--surface-sidebar) 80%,transparent);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);
+ border:1px solid color-mix(in oklab,var(--ink-sidebar) 12%,transparent);box-shadow:0 24px 60px -20px rgba(7,14,32,.55),inset 0 1px 0 color-mix(in oklab,var(--ink-sidebar) 10%,transparent);
+ transition:width .25s cubic-bezier(.2,.7,.2,1)}
+.nav.mini{--w:76px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.lbl{white-space:nowrap;overflow:hidden;transition:opacity .2s}
+.mini .lbl,.mini .hide{opacity:0;width:0;pointer-events:none;position:absolute}
+/* الهيدر */
+.me{display:flex;align-items:center;gap:12px;padding:4px 6px 16px;border-bottom:1px solid color-mix(in oklab,var(--ink-sidebar) 10%,transparent);margin-block-end:12px}
+.mini .me{justify-content:center;padding-inline:0}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 15px var(--font-sans);color:var(--on-gold);background:var(--gold);box-shadow:0 0 0 3px color-mix(in oklab,var(--ink-sidebar) 14%,transparent)}
+.me small{display:block;font-size:11px;letter-spacing:.02em;color:var(--ink-sidebar-muted)}.me b{display:block;font:700 15px/22px var(--font-sans);color:var(--ink-sidebar)}
+.tg{position:absolute;inset-inline-end:-14px;top:30px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink-sidebar);
+ background:color-mix(in oklab,var(--surface-sidebar) 85%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid color-mix(in oklab,var(--ink-sidebar) 18%,transparent)}
+.tg svg{width:16px;height:16px;transition:transform .25s}.mini .tg svg{transform:scaleX(-1)}
+.tg:focus-visible,.it:focus-visible,.sub a:focus-visible,.cta button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+/* الأقسام */
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-sidebar-muted);opacity:.75;padding:10px 12px 6px;display:flex;justify-content:space-between;align-items:center}
+.mini .sec{justify-content:center;padding-inline:0;font-size:10px}
+.sec .add{width:16px;height:16px;cursor:pointer}
+.it{position:relative;display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;color:var(--ink-sidebar-muted);text-decoration:none;font-size:14px;cursor:pointer;transition:background .15s,color .15s}
+.mini .it{justify-content:center;padding:0}
+.it:hover{background:color-mix(in oklab,var(--ink-sidebar) 7%,transparent);color:var(--ink-sidebar)}
+.it.on{background:color-mix(in oklab,var(--sidebar-active) 90%,transparent);color:var(--ink-sidebar);font-weight:500;box-shadow:inset 0 1px 0 color-mix(in oklab,var(--ink-sidebar) 8%,transparent)}
+.it.on::before{content:"";position:absolute;inset-inline-start:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--gold)}
+.it .chev{margin-inline-start:auto;width:16px;height:16px;transition:transform .2s}.it[aria-expanded=false] .chev{transform:rotate(180deg)}
+.cnt{margin-inline-start:auto;min-width:20px;height:20px;padding:0 6px;border-radius:var(--radius-pill);background:var(--flame);color:var(--on-flame);font:700 11px/20px var(--font-sans);text-align:center}
+.mini .cnt{position:absolute;top:6px;inset-inline-end:10px;min-width:8px;width:8px;height:8px;padding:0;font-size:0;box-shadow:0 0 0 2px var(--surface-sidebar)}
+/* شجرة المجموعة */
+.sub{position:relative;margin:4px 0 6px;padding-inline-start:44px;display:grid;gap:2px;overflow:hidden;transition:grid-template-rows .25s}
+.sub[hidden]{display:none}
+.sub::before{content:"";position:absolute;inset-inline-start:21px;top:0;bottom:20px;border-inline-start:1.5px solid color-mix(in oklab,var(--ink-sidebar) 20%,transparent)}
+.sub a{position:relative;display:block;height:38px;line-height:38px;padding:0 12px;border-radius:10px;font-size:13px;color:var(--ink-sidebar-muted);text-decoration:none}
+.sub a::before{content:"";position:absolute;inset-inline-start:-23px;top:8px;width:14px;height:11px;border-inline-start:1.5px solid color-mix(in oklab,var(--ink-sidebar) 20%,transparent);border-bottom:1.5px solid color-mix(in oklab,var(--ink-sidebar) 20%,transparent);border-end-start-radius:8px}
+.sub a:hover{color:var(--ink-sidebar);background:color-mix(in oklab,var(--ink-sidebar) 6%,transparent)}
+.sub a.on{color:var(--ink-sidebar);background:color-mix(in oklab,var(--sidebar-active) 85%,transparent);font-weight:500}
+.mini .sub{display:none}
+/* القائمة الطايرة في الوضع المصغّر */
+.fly{position:absolute;inset-inline-start:calc(100% + 10px);width:176px;padding:6px;border-radius:16px;z-index:3;
+ background:color-mix(in oklab,var(--surface-sidebar) 82%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);
+ border:1px solid color-mix(in oklab,var(--ink-sidebar) 14%,transparent);box-shadow:0 18px 40px -12px rgba(7,14,32,.6);display:none}
+.fly b{display:block;font:700 12px var(--font-sans);color:var(--ink-sidebar);padding:6px 10px 4px}
+.fly a{display:block;padding:9px 10px;border-radius:10px;font-size:13px;color:var(--ink-sidebar-muted);text-decoration:none}.fly a.on,.fly a:hover{background:color-mix(in oklab,var(--sidebar-active) 85%,transparent);color:var(--ink-sidebar)}
+.mini .grp:hover .fly,.mini .grp:focus-within .fly,.mini .grp.show .fly{display:block}
+.grp{position:relative}
+/* الرسائل */
+.msg .av{width:28px;height:28px;font-size:11px;box-shadow:none;position:relative}
+.dot{position:absolute;bottom:-1px;inset-inline-end:-1px;width:9px;height:9px;border-radius:50%;background:var(--success);box-shadow:0 0 0 2px var(--surface-sidebar)}
+.dot.off{background:var(--ink-sidebar-muted)}
+hr{border:0;border-top:1px solid color-mix(in oklab,var(--ink-sidebar) 10%,transparent);margin:10px 8px}
+/* البطاقة السفلية */
+.cta{margin-top:auto;padding:16px;border-radius:18px;text-align:center;background:color-mix(in oklab,var(--ink-sidebar) 6%,transparent);border:1px solid color-mix(in oklab,var(--ink-sidebar) 10%,transparent)}
+.cta b{display:block;color:var(--ink-sidebar);font:700 15px var(--font-sans);margin-bottom:4px}.cta p{margin:0 0 12px;font-size:12px;line-height:18px}
+.cta button{width:100%;height:42px;border:0;border-radius:12px;background:var(--gold);color:var(--on-gold);font:700 14px var(--font-sans);display:flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px -8px color-mix(in oklab,var(--gold) 70%,transparent)}
+.mini .cta{padding:0;background:none;border:0}.mini .cta button{width:44px;height:44px;margin:0 auto}.mini .cta button .lbl{display:none}
+@media (prefers-reduced-motion:reduce){.nav,.tg svg,.it .chev{transition:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav,.fly,.tg{background:var(--surface-sidebar)}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c1.9.7 3 2.9 3 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5M9 8h6"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2"/><path d="M15 10h6v4h-6a2 2 0 0 1 0-4z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+<symbol id="i-side" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg><div class="stage" data-theme="light"><span class="tag"><i></i>الوضع الفاتح · خلفية surface-page</span>
+
+
+<!-- المفتوحة -->
+<nav class="nav" id="n1l" aria-label="القائمة الرئيسية">
+ <div class="me"><div class="av">م ع</div><div class="lbl"><small>مدير المدرسة</small><b>محمد عبد الله</b></div></div>
+ <button class="tg" aria-label="تصغير القائمة" aria-controls="n1l"><svg class="i"><use href="#i-side"/></svg></button>
+ <div class="sec"><span class="lbl">الرئيسية</span><span class="hide" aria-hidden="true"></span></div>
+ <div class="grp">
+  <a class="it on" role="button" tabindex="0" aria-expanded="true"><svg class="i"><use href="#i-grid"/></svg><span class="lbl">لوحة التحكم</span><svg class="i chev lbl"><use href="#i-chev"/></svg></a>
+  <div class="sub"><a href="#">نظرة عامة</a><a href="#">حضور النهارده</a><a href="#" class="on" aria-current="page">التنبيهات</a></div>
+  <div class="fly" role="menu"><b>لوحة التحكم</b><a href="#">نظرة عامة</a><a href="#">حضور النهارده</a><a href="#" class="on">التنبيهات</a></div>
+ </div>
+ <a class="it" href="#"><svg class="i"><use href="#i-users"/></svg><span class="lbl">الطلاب</span></a>
+ <a class="it" href="#"><svg class="i"><use href="#i-check"/></svg><span class="lbl">الحضور</span></a>
+ <a class="it" href="#"><svg class="i"><use href="#i-book"/></svg><span class="lbl">الدرجات</span></a>
+ <a class="it" href="#"><svg class="i"><use href="#i-wallet"/></svg><span class="lbl">المالية</span></a>
+ <a class="it" href="#"><svg class="i"><use href="#i-bell"/></svg><span class="lbl">الإشعارات</span><span class="cnt" aria-label="3 جديدة">3</span></a>
+ <hr>
+ <div class="sec"><span class="lbl">الرسائل</span><svg class="i add lbl" aria-label="رسالة جديدة"><use href="#i-plus"/></svg></div>
+ <a class="it msg" href="#"><span class="av" style="background:var(--chart-3);color:#fff">س أ<i class="dot"></i></span><span class="lbl">أ. سارة أحمد</span></a>
+ <a class="it msg" href="#"><span class="av">ك م<i class="dot off"></i></span><span class="lbl">ك. محمود</span></a>
+ <a class="it msg" href="#"><span class="av" style="background:var(--chart-1);color:#fff">و ح<i class="dot"></i></span><span class="lbl">ولي أمر: حسن</span></a>
+ <div class="cta"><b class="lbl" style="position:static">ابدأ يومك</b><p class="lbl" style="position:static;white-space:normal">سجّل حضور الحصة الأولى في أقل من دقيقة</p><button><svg class="i"><use href="#i-plus"/></svg><span class="lbl" style="position:static">تسجيل الحضور</span></button></div>
+</nav>
+
+<!-- المصغّرة: نفس المكوّن، والمجموعة فاتحة كقائمة طايرة -->
+<nav class="nav mini" id="n2l" aria-label="القائمة الرئيسية (مصغّرة)">
+ <div class="me"><div class="av">م ع</div><div class="lbl"><small>مدير المدرسة</small><b>محمد عبد الله</b></div></div>
+ <button class="tg" aria-label="توسيع القائمة" aria-controls="n2l"><svg class="i"><use href="#i-side"/></svg></button>
+ <div class="sec"><span>الرئيسية</span></div>
+ <div class="grp show">
+  <a class="it on" role="button" tabindex="0" aria-expanded="true" aria-label="لوحة التحكم"><svg class="i"><use href="#i-grid"/></svg><span class="lbl">لوحة التحكم</span></a>
+  <div class="fly" role="menu"><b>لوحة التحكم</b><a href="#">نظرة عامة</a><a href="#">حضور النهارده</a><a href="#" class="on">التنبيهات</a></div>
+ </div>
+ <a class="it" href="#" aria-label="الطلاب"><svg class="i"><use href="#i-users"/></svg></a>
+ <a class="it" href="#" aria-label="الحضور"><svg class="i"><use href="#i-check"/></svg></a>
+ <a class="it" href="#" aria-label="الدرجات"><svg class="i"><use href="#i-book"/></svg></a>
+ <a class="it" href="#" aria-label="المالية"><svg class="i"><use href="#i-wallet"/></svg></a>
+ <a class="it" href="#" aria-label="الإشعارات، 3 جديدة"><svg class="i"><use href="#i-bell"/></svg><span class="cnt">3</span></a>
+ <hr>
+ <div class="sec"><span>الرسائل</span></div>
+ <a class="it msg" href="#" aria-label="أ. سارة أحمد"><span class="av" style="background:var(--chart-3);color:#fff">س أ<i class="dot"></i></span></a>
+ <a class="it msg" href="#" aria-label="ك. محمود"><span class="av">ك م<i class="dot off"></i></span></a>
+ <a class="it msg" href="#" aria-label="ولي أمر: حسن"><span class="av" style="background:var(--chart-1);color:#fff">و ح<i class="dot"></i></span></a>
+ <div class="cta"><button aria-label="تسجيل الحضور"><svg class="i"><use href="#i-plus"/></svg></button></div>
+</nav>
+<span class="cap">اضغط السهم على الحافة للتكبير والتصغير · اضغط «لوحة التحكم» لفتح وقفل المجموعة</span>
+</div><div class="stage" data-theme="dark"><span class="tag"><i></i>الوضع الغامق · خلفية surface-page</span>
+
+
+<!-- المفتوحة -->
+<nav class="nav" id="n1d" aria-label="القائمة الرئيسية">
+ <div class="me"><div class="av">م ع</div><div class="lbl"><small>مدير المدرسة</small><b>محمد عبد الله</b></div></div>
+ <button class="tg" aria-label="تصغير القائمة" aria-controls="n1d"><svg class="i"><use href="#i-side"/></svg></button>
+ <div class="sec"><span class="lbl">الرئيسية</span><span class="hide" aria-hidden="true"></span></div>
+ <div class="grp">
+  <a class="it on" role="button" tabindex="0" aria-expanded="true"><svg class="i"><use href="#i-grid"/></svg><span class="lbl">لوحة التحكم</span><svg class="i chev lbl"><use href="#i-chev"/></svg></a>
+  <div class="sub"><a href="#">نظرة عامة</a><a href="#">حضور النهارده</a><a href="#" class="on" aria-current="page">التنبيهات</a></div>
+  <div class="fly" role="menu"><b>لوحة التحكم</b><a href="#">نظرة عامة</a><a href="#">حضور النهارده</a><a href="#" class="on">التنبيهات</a></div>
+ </div>
+ <a class="it" href="#"><svg class="i"><use href="#i-users"/></svg><span class="lbl">الطلاب</span></a>
+ <a class="it" href="#"><svg class="i"><use href="#i-check"/></svg><span class="lbl">الحضور</span></a>
+ <a class="it" href="#"><svg class="i"><use href="#i-book"/></svg><span class="lbl">الدرجات</span></a>
+ <a class="it" href="#"><svg class="i"><use href="#i-wallet"/></svg><span class="lbl">المالية</span></a>
+ <a class="it" href="#"><svg class="i"><use href="#i-bell"/></svg><span class="lbl">الإشعارات</span><span class="cnt" aria-label="3 جديدة">3</span></a>
+ <hr>
+ <div class="sec"><span class="lbl">الرسائل</span><svg class="i add lbl" aria-label="رسالة جديدة"><use href="#i-plus"/></svg></div>
+ <a class="it msg" href="#"><span class="av" style="background:var(--chart-3);color:#fff">س أ<i class="dot"></i></span><span class="lbl">أ. سارة أحمد</span></a>
+ <a class="it msg" href="#"><span class="av">ك م<i class="dot off"></i></span><span class="lbl">ك. محمود</span></a>
+ <a class="it msg" href="#"><span class="av" style="background:var(--chart-1);color:#fff">و ح<i class="dot"></i></span><span class="lbl">ولي أمر: حسن</span></a>
+ <div class="cta"><b class="lbl" style="position:static">ابدأ يومك</b><p class="lbl" style="position:static;white-space:normal">سجّل حضور الحصة الأولى في أقل من دقيقة</p><button><svg class="i"><use href="#i-plus"/></svg><span class="lbl" style="position:static">تسجيل الحضور</span></button></div>
+</nav>
+
+<!-- المصغّرة: نفس المكوّن، والمجموعة فاتحة كقائمة طايرة -->
+<nav class="nav mini" id="n2d" aria-label="القائمة الرئيسية (مصغّرة)">
+ <div class="me"><div class="av">م ع</div><div class="lbl"><small>مدير المدرسة</small><b>محمد عبد الله</b></div></div>
+ <button class="tg" aria-label="توسيع القائمة" aria-controls="n2d"><svg class="i"><use href="#i-side"/></svg></button>
+ <div class="sec"><span>الرئيسية</span></div>
+ <div class="grp show">
+  <a class="it on" role="button" tabindex="0" aria-expanded="true" aria-label="لوحة التحكم"><svg class="i"><use href="#i-grid"/></svg><span class="lbl">لوحة التحكم</span></a>
+  <div class="fly" role="menu"><b>لوحة التحكم</b><a href="#">نظرة عامة</a><a href="#">حضور النهارده</a><a href="#" class="on">التنبيهات</a></div>
+ </div>
+ <a class="it" href="#" aria-label="الطلاب"><svg class="i"><use href="#i-users"/></svg></a>
+ <a class="it" href="#" aria-label="الحضور"><svg class="i"><use href="#i-check"/></svg></a>
+ <a class="it" href="#" aria-label="الدرجات"><svg class="i"><use href="#i-book"/></svg></a>
+ <a class="it" href="#" aria-label="المالية"><svg class="i"><use href="#i-wallet"/></svg></a>
+ <a class="it" href="#" aria-label="الإشعارات، 3 جديدة"><svg class="i"><use href="#i-bell"/></svg><span class="cnt">3</span></a>
+ <hr>
+ <div class="sec"><span>الرسائل</span></div>
+ <a class="it msg" href="#" aria-label="أ. سارة أحمد"><span class="av" style="background:var(--chart-3);color:#fff">س أ<i class="dot"></i></span></a>
+ <a class="it msg" href="#" aria-label="ك. محمود"><span class="av">ك م<i class="dot off"></i></span></a>
+ <a class="it msg" href="#" aria-label="ولي أمر: حسن"><span class="av" style="background:var(--chart-1);color:#fff">و ح<i class="dot"></i></span></a>
+ <div class="cta"><button aria-label="تسجيل الحضور"><svg class="i"><use href="#i-plus"/></svg></button></div>
+</nav>
+<span class="cap">اضغط السهم على الحافة للتكبير والتصغير · اضغط «لوحة التحكم» لفتح وقفل المجموعة</span>
+</div>
+<script>
+document.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>{const n=b.closest('.nav'),m=n.classList.toggle('mini');b.setAttribute('aria-label',m?'توسيع القائمة':'تصغير القائمة');n.querySelector('.grp')?.classList.remove('show')}));
+document.querySelectorAll('.grp > .it').forEach(t=>{const f=()=>{const n=t.closest('.nav');if(n.classList.contains('mini')){t.parentElement.classList.toggle('show');return}const s=t.parentElement.querySelector('.sub'),o=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!o);s.hidden=o};
+t.addEventListener('click',f);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+document.querySelectorAll('.fly').forEach(f=>{const g=f.parentElement,it=g.querySelector('.it');f.style.top=(it.offsetTop-6)+'px'});
+</script></body></html>

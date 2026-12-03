@@ -1,0 +1,47 @@
+<!-- @dsCard group="البيانات" height=330 subtitle="أعمدة بمسار + الشهر الحالي مميز + خط المستهدف" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);background:var(--surface-page);color:var(--ink)}*{box-sizing:border-box}
+.c{margin:var(--space-4);background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:18px;direction:rtl;position:relative;max-width:580px;box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:12px;margin-block-end:14px;border-bottom:1px solid var(--divider)}.h b{font:700 16px/24px var(--font-sans)}.h span{font-size:12px;color:var(--ink-muted)}
+svg{display:block;overflow:visible}
+.lbl{fill:var(--ink-muted);font:400 11px var(--font-sans)}
+.num{font-variant-numeric:tabular-nums}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:12px;padding:8px 12px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .15s;color:var(--ink)}
+.tip b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink-muted)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.lg b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;margin-inline-start:4px}
+</style><style>
+.top{display:flex;align-items:baseline;gap:10px;margin-block-end:var(--space-2)}
+.top b{font:700 28px/1 var(--font-sans);font-variant-numeric:tabular-nums}.top span{font-size:12px;color:var(--ink-muted)}
+.chip{font-size:12px;padding:2px 8px;border-radius:var(--radius-pill);background:var(--success-tint);color:var(--success)}
+.trk{fill:var(--chart-other);fill-opacity:.16}
+.bar{fill:color-mix(in oklab,var(--chart-1) 38%,var(--surface-card));transition:fill .15s}
+.bar.cur{fill:var(--chart-1)}
+.col:hover .bar{fill:var(--chart-1)}
+.tg{stroke:var(--gold-ink);stroke-width:1.5;stroke-dasharray:5 4}.tgl{fill:var(--gold-ink);font:500 11px var(--font-sans)}
+.vl{fill:var(--ink);font:700 12px var(--font-sans);paint-order:stroke;stroke:var(--surface-card);stroke-width:4px;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.bar{transform-box:fill-box;transform-origin:bottom;animation:g .7s cubic-bezier(.2,.7,.2,1) both}@keyframes g{from{transform:scaleY(0)}}}
+</style></head><body><div class="c" id="c"><div class="h"><b>تحصيل الرسوم الشهري</b><span>بالألف جنيه · 2026/2027</span></div>
+<div class="top"><b id="tot">0</b><span>ألف ج.م لحد دلوقتي</span><span class="chip">↑ 4% عن السنة اللي فاتت</span></div>
+<svg id="s" width="100%" viewBox="0 0 540 210" role="img"></svg><div class="tip" id="t" role="status"></div></div><script>
+const T=document.getElementById('t'),C=document.getElementById('c'),rtl=getComputedStyle(C).direction==='rtl',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>new Intl.NumberFormat(rtl?'ar-EG':'en-US').format(n);
+function tip(h,x,y){T.innerHTML=h;T.style.opacity=1;const r=C.getBoundingClientRect(),w=T.offsetWidth;T.style.left=Math.min(Math.max(x-r.left-w/2,8),r.width-w-8)+'px';T.style.top=(y-r.top-T.offsetHeight-12)+'px'}
+function tipE(h,e){tip(h,e.clientX,e.clientY)}
+function hide(){T.style.opacity=0}
+function count(el,to,dec=0,suf=''){if(RM){el.textContent=fmt(+to.toFixed(dec))+suf;return}const t0=performance.now();(function f(t){const k=Math.min((t-t0)/800,1),v=to*(1-Math.pow(1-k,3));el.textContent=fmt(+v.toFixed(dec))+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+function curve(p){let s='M'+p[0];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;s+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6]+' '+[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6]+' '+c}return s}
+
+const d=[["سبتمبر",410],["أكتوبر",372],["نوفمبر",338],["ديسمبر",296],["يناير",0],["فبراير",0],["مارس",0],["أبريل",0],["مايو",0],["يونيو",0]],cur=3,tgt=350,max=450;
+const W=540,H=210,pb=26,pt=22,bw=22,step=(W-20)/d.length,X=i=>{const x=10+step*i+step/2;return rtl?W-x:x},Y=v=>H-pb-(v/max)*(H-pb-pt);
+let g='';
+g+=`<line class="tg" x1="0" x2="${W}" y1="${Y(tgt)}" y2="${Y(tgt)}"/><text class="tgl" x="${rtl?0:W}" y="${Y(tgt)-6}" text-anchor="end">المستهدف ${fmt(tgt)}</text>`;
+d.forEach((v,i)=>{const x=X(i)-bw/2,h=H-pb-Y(v[1]);
+g+=`<g class="col" data-i="${i}"><rect x="${X(i)-step/2}" y="0" width="${step}" height="${H}" fill="transparent"/><rect class="trk" x="${x}" y="${pt}" width="${bw}" height="${H-pb-pt}" rx="6"/>`;
+if(v[1])g+=`<rect class="bar${i==cur?' cur':''}" x="${x}" y="${Y(v[1])}" width="${bw}" height="${h}" rx="6" style="animation-delay:${i*50}ms"/>`;
+if(i==cur)g+=`<text class="vl" x="${X(i)}" y="${Y(v[1])-8}" text-anchor="middle">${fmt(v[1])}</text>`;
+g+=`<text class="lbl" x="${X(i)}" y="${H-6}" text-anchor="middle"${i==cur?' style="fill:var(--ink);font-weight:700"':''}>${v[0]}</text></g>`});
+const s=document.getElementById('s');s.innerHTML=g;
+s.setAttribute('aria-label','تحصيل الرسوم بالألف: '+d.filter(v=>v[1]).map(v=>v[0]+' '+v[1]).join('، ')+'، والمستهدف '+tgt);
+count(document.getElementById('tot'),d.reduce((a,v)=>a+v[1],0));
+s.querySelectorAll('.col').forEach(c=>{const v=d[c.dataset.i];c.addEventListener('pointermove',e=>tipE(v[0]+(v[1]?'<b>'+fmt(v[1])+' ألف</b>'+(v[1]>=tgt?'فوق المستهدف':'<span style="color:var(--flame-ink)">تحت المستهدف بـ '+fmt(tgt-v[1])+'</span>'):'<b>—</b>لسه'),e));c.addEventListener('pointerleave',hide)});
+</script></body></html>

@@ -1,0 +1,50 @@
+<!-- @dsCard group="البيانات" height=330 subtitle="مرآة: الدخول فوق والخروج تحت على مدار اليوم" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);background:var(--surface-page);color:var(--ink)}*{box-sizing:border-box}
+.c{margin:var(--space-4);background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:18px;direction:rtl;position:relative;max-width:600px;box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:12px;margin-block-end:14px;border-bottom:1px solid var(--divider)}.h b{font:700 16px/24px var(--font-sans)}.h span{font-size:12px;color:var(--ink-muted)}
+svg{display:block;overflow:visible}
+.lbl{fill:var(--ink-muted);font:400 11px var(--font-sans)}
+.num{font-variant-numeric:tabular-nums}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:12px;padding:8px 12px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .15s;color:var(--ink)}
+.tip b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink-muted)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.lg b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;margin-inline-start:4px}
+</style><style>
+.in{fill:var(--chart-1);fill-opacity:.85}.out{fill:var(--chart-2);fill-opacity:.85}
+.in2{fill:var(--chart-1);fill-opacity:.25}.out2{fill:var(--chart-2);fill-opacity:.25}
+.ax{stroke:var(--surface-card);stroke-width:2}
+.cross{stroke:var(--ink-muted);stroke-width:1;stroke-dasharray:3 3}
+.pk,.pks{paint-order:stroke;stroke:var(--surface-card);stroke-width:4px;stroke-linejoin:round}.pk{fill:var(--ink);font:700 12px var(--font-sans)}.pks{fill:var(--ink-muted);font:400 11px var(--font-sans)}
+@media (prefers-reduced-motion:no-preference){.ar{transform-box:view-box;transform-origin:50% 50%;animation:g .9s cubic-bezier(.2,.7,.2,1) both}@keyframes g{from{transform:scaleY(0)}}}
+</style></head><body><div class="c" id="c"><div class="h"><b>حركة البوابة النهارده</b><span>الخميس 3 ديسمبر</span></div>
+<div class="lg" style="margin-block-end:8px"><span><i style="background:var(--chart-1)"></i>دخول طلاب</span><span><i style="background:var(--chart-1);opacity:.35"></i>دخول زوار وموظفين</span><span><i style="background:var(--chart-2)"></i>خروج طلاب</span><span><i style="background:var(--chart-2);opacity:.35"></i>خروج زوار وموظفين</span></div>
+<svg id="s" width="100%" viewBox="0 0 560 240" role="img"></svg><div class="tip" id="t" role="status"></div></div><script>
+const T=document.getElementById('t'),C=document.getElementById('c'),rtl=getComputedStyle(C).direction==='rtl',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>new Intl.NumberFormat(rtl?'ar-EG':'en-US').format(n);
+function tip(h,x,y){T.innerHTML=h;T.style.opacity=1;const r=C.getBoundingClientRect(),w=T.offsetWidth;T.style.left=Math.min(Math.max(x-r.left-w/2,8),r.width-w-8)+'px';T.style.top=(y-r.top-T.offsetHeight-12)+'px'}
+function tipE(h,e){tip(h,e.clientX,e.clientY)}
+function hide(){T.style.opacity=0}
+function count(el,to,dec=0,suf=''){if(RM){el.textContent=fmt(+to.toFixed(dec))+suf;return}const t0=performance.now();(function f(t){const k=Math.min((t-t0)/800,1),v=to*(1-Math.pow(1-k,3));el.textContent=fmt(+v.toFixed(dec))+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+function curve(p){let s='M'+p[0];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;s+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6]+' '+[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6]+' '+c}return s}
+
+const t=[];for(let m=390;m<=960;m+=30)t.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));
+const inS=[30,290,170,22,10,6,8,4,6,8,4,6,8,10,6,4,2,2,1,0],inO=[25,60,35,20,18,22,15,12,14,10,9,8,10,8,6,5,4,3,2,1];
+const ouS=[0,0,2,4,3,6,8,5,4,6,8,12,20,170,280,110,50,22,10,4],ouO=[0,1,2,3,5,4,6,8,6,7,9,12,14,30,40,35,45,38,20,10];
+const W=560,H=240,mid=110,pb=26,mx=380,k=(mid-14)/mx,X=i=>{const x=10+i*(W-20)/(t.length-1);return rtl?W-x:x};
+const tp=(a,b)=>a.map((v,i)=>[X(i),mid-(v+(b?b[i]:0))*k]),bot=(a,b)=>a.map((v,i)=>[X(i),mid+(v+(b?b[i]:0))*k]);
+const area=(p,y)=>curve(p)+` L${p[p.length-1][0]},${y} L${p[0][0]},${y}Z`;
+let g=`<g class="ar"><path class="in2" d="${area(tp(inS,inO),mid)}"/><path class="in" d="${area(tp(inS),mid)}"/><path class="out2" d="${area(bot(ouS,ouO),mid)}"/><path class="out" d="${area(bot(ouS),mid)}"/></g>`;
+g+=`<line class="ax" x1="0" x2="${W}" y1="${mid}" y2="${mid}"/>`;
+const pi=inS.indexOf(Math.max(...inS)),po=ouS.indexOf(Math.max(...ouS));
+g+=`<text class="pk" x="${X(pi)+(rtl?-10:10)}" y="${mid-inS[pi]*k+4}" text-anchor="start">${fmt(inS[pi])} طالب</text><text class="pks" x="${X(pi)+(rtl?-10:10)}" y="${mid-inS[pi]*k+18}" text-anchor="start">ذروة الدخول ${t[pi]}</text>`;
+g+=`<text class="pk" x="${X(po)+(rtl?-14:14)}" y="${mid+ouS[po]*k-14}" text-anchor="start">${fmt(ouS[po])} طالب</text><text class="pks" x="${X(po)+(rtl?-14:14)}" y="${mid+ouS[po]*k}" text-anchor="start">ذروة الخروج ${t[po]}</text>`;
+t.forEach((v,i)=>{if(i%3==0)g+=`<text class="lbl" x="${X(i)}" y="${H-6}" text-anchor="middle">${v}</text>`});
+g+=`<line class="cross" id="x" y1="6" y2="${H-pb}" style="opacity:0"/><rect id="hit" width="${W}" height="${H}" fill="transparent"/>`;
+const s=document.getElementById('s');s.innerHTML=g;
+s.setAttribute('aria-label',`حركة البوابة: ذروة دخول الطلاب ${t[pi]} (${inS[pi]})، وذروة الخروج ${t[po]} (${ouS[po]})`);
+const cx=document.getElementById('x');
+s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect(),mx_=(e.clientX-r.left)*W/r.width;let i=0,bd=1e9;t.forEach((_,j)=>{const q=Math.abs(X(j)-mx_);if(q<bd){bd=q;i=j}});
+cx.setAttribute('x1',X(i));cx.setAttribute('x2',X(i));cx.style.opacity=1;
+tip(t[i]+`<b>↑ ${fmt(inS[i]+inO[i])} · ↓ ${fmt(ouS[i]+ouO[i])}</b>طلاب: دخول ${fmt(inS[i])}، خروج ${fmt(ouS[i])}`,r.left+X(i)*r.width/W,r.top+20)});
+s.addEventListener('pointerleave',()=>{hide();cx.style.opacity=0});
+</script></body></html>

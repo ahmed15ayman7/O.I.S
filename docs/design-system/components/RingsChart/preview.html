@@ -1,0 +1,46 @@
+<!-- @dsCard group="البيانات" height=300 subtitle="حلقات متداخلة: نسبة لكل مرحلة + الإجمالي في النص" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);background:var(--surface-page);color:var(--ink)}*{box-sizing:border-box}
+.c{margin:var(--space-4);background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:18px;direction:rtl;position:relative;max-width:440px;box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:12px;margin-block-end:14px;border-bottom:1px solid var(--divider)}.h b{font:700 16px/24px var(--font-sans)}.h span{font-size:12px;color:var(--ink-muted)}
+svg{display:block;overflow:visible}
+.lbl{fill:var(--ink-muted);font:400 11px var(--font-sans)}
+.num{font-variant-numeric:tabular-nums}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:12px;padding:8px 12px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .15s;color:var(--ink)}
+.tip b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink-muted)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.lg b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;margin-inline-start:4px}
+</style><style>
+.wrap{display:flex;align-items:center;gap:var(--space-6)}
+.trk{fill:none;stroke:var(--chart-other);stroke-opacity:.22}
+.arc{fill:none;stroke-linecap:round;cursor:pointer;transition:stroke-width .15s}
+.arc:hover,.arc:focus{stroke-width:16;outline:none}
+@media (prefers-reduced-motion:no-preference){.arc{animation:g 1s cubic-bezier(.2,.7,.2,1) both}.arc:nth-of-type(2n){animation-delay:.1s}@keyframes g{from{stroke-dashoffset:var(--len)}}}
+.ctr{font:700 22px/1 var(--font-sans);fill:var(--ink)}.ctl{font:400 12px var(--font-sans);fill:var(--ink-muted)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3);flex:1}
+li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;font-size:13px}
+li i{width:12px;height:12px;border-radius:4px}li b{font:700 16px var(--font-sans);font-variant-numeric:tabular-nums}
+li small{grid-column:2/4;color:var(--ink-muted);font-size:12px;margin-top:-6px}
+</style></head><body><div class="c" id="c"><div class="h"><b>الحضور النهارده حسب المرحلة</b><span>07:45 ص</span></div>
+<div class="wrap"><svg id="s" width="180" height="180" viewBox="0 0 200 200" role="img"></svg><ul id="l"></ul></div><div class="tip" id="t" role="status"></div></div><script>
+const T=document.getElementById('t'),C=document.getElementById('c'),rtl=getComputedStyle(C).direction==='rtl',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>new Intl.NumberFormat(rtl?'ar-EG':'en-US').format(n);
+function tip(h,x,y){T.innerHTML=h;T.style.opacity=1;const r=C.getBoundingClientRect(),w=T.offsetWidth;T.style.left=Math.min(Math.max(x-r.left-w/2,8),r.width-w-8)+'px';T.style.top=(y-r.top-T.offsetHeight-12)+'px'}
+function tipE(h,e){tip(h,e.clientX,e.clientY)}
+function hide(){T.style.opacity=0}
+function count(el,to,dec=0,suf=''){if(RM){el.textContent=fmt(+to.toFixed(dec))+suf;return}const t0=performance.now();(function f(t){const k=Math.min((t-t0)/800,1),v=to*(1-Math.pow(1-k,3));el.textContent=fmt(+v.toFixed(dec))+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+function curve(p){let s='M'+p[0];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;s+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6]+' '+[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6]+' '+c}return s}
+
+const d=[["ابتدائي",518,540,'--chart-1'],["إعدادي",353,380,'--chart-2'],["ثانوي",276,310,'--chart-3']],R=[88,70,52],SW=12;
+let g='',li='',tot=0,all=0;
+d.forEach((v,i)=>{const r=R[i],Cc=2*Math.PI*r,p=v[1]/v[2],L=Cc*p;tot+=v[1];all+=v[2];
+g+=`<circle class="trk" cx="100" cy="100" r="${r}" stroke-width="${SW}"/>`;
+g+=`<circle class="arc" tabindex="0" data-i="${i}" cx="100" cy="100" r="${r}" stroke-width="${SW}" stroke="var(${v[3]})" stroke-dasharray="${L} ${Cc}" style="--len:${L}" transform="${rtl?'translate(200 0) scale(-1 1) ':''}rotate(-90 100 100)" aria-label="${v[0]} ${(p*100).toFixed(1)}%"/>`;
+li+=`<li><i style="background:var(${v[3]})"></i><span>${v[0]}</span><b>${fmt(+(p*100).toFixed(1))}%</b><small>${fmt(v[1])} من ${fmt(v[2])} طالب</small></li>`});
+const pc=tot/all*100;
+g+=`<text class="ctr" id="n" x="100" y="102" text-anchor="middle">0%</text><text class="ctl" x="100" y="120" text-anchor="middle">المدرسة كلها</text>`;
+const s=document.getElementById('s');s.innerHTML=g;s.setAttribute('aria-label','نسبة الحضور: '+d.map(v=>v[0]+' '+(v[1]/v[2]*100).toFixed(1)+'%').join('، ')+'، والإجمالي '+pc.toFixed(1)+'%');
+document.getElementById('l').innerHTML=li;count(document.getElementById('n'),pc,1,'%');
+s.querySelectorAll('.arc').forEach(a=>{const v=d[a.dataset.i],h=()=>v[0]+'<b>'+fmt(+(v[1]/v[2]*100).toFixed(1))+'%</b>'+fmt(v[1])+' حاضر · '+fmt(v[2]-v[1])+' غايب';
+a.addEventListener('pointermove',e=>tipE(h(),e));a.addEventListener('pointerleave',hide);
+a.addEventListener('focus',()=>{const r=a.getBoundingClientRect();tip(h(),r.left+r.width/2,r.top)});a.addEventListener('blur',hide)});
+</script></body></html>

@@ -1,0 +1,43 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Logos": {
+      "files": {
+        "ois-crest.png": {
+          "blob": "b7fe1e1df5f46b346ec9fb30576f2111",
+          "name": "ois-crest.png",
+          "size": 2196754,
+          "type": "image/png"
+        }
+      },
+      "name": "Logos",
+      "order": [
+        "ois-crest.png"
+      ],
+      "tile": "l"
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-01T06:02:16Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [
+    "Logos"
+  ],
+  "layout": "files",
+  "libraries": [],
+  "namespace": "OIS",
+  "sections": {},
+  "title": "نظام تصميم O.I.S.",
+  "lastChange": {
+    "at": "2026-12-03T08:45:49Z",
+    "by": "Ahmed Ayman",
+    "via": "Claude chat",
+    "note": "كل الكروت والرسوم زجاج مغبّش بحواف 24px وتقسيمة زي القايمة الجانبية"
+  }
+}

@@ -1,0 +1,20 @@
+<!-- @dsCard group="البيانات" height=270 subtitle="رسم الحضور الأسبوعي" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.c{padding:18px;max-width:440px}
+.h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;margin-block-end:14px;border-bottom:1px solid var(--divider)}.h b{font:700 16px/24px var(--font-sans)}.h span{font-size:12px;color:var(--ink-muted)}
+.bars{display:flex;gap:12px;align-items:flex-end;height:130px}
+.b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--ink-muted);font-variant-numeric:tabular-nums;height:100%;justify-content:flex-end}
+.tr{width:100%;flex:1;display:flex;align-items:flex-end;border-radius:10px;background:color-mix(in oklab,var(--chart-other) 14%,transparent)}
+.b i{display:block;width:100%;border-radius:10px;background:var(--chart-1)}
+.b.low{color:var(--flame-ink);font-weight:700}.b.low i{background:var(--flame)}
+.l{display:flex;gap:12px;margin-top:6px}.l span{flex:1;text-align:center;font-size:11px;color:var(--ink-muted)}
+</style></head><body><div class="stage"><div class="c card" role="img" aria-label="الحضور هذا الأسبوع: الأحد 92، الاثنين 95، الثلاثاء 90، الأربعاء 97، الخميس 88 بالمية"><div class="h"><b>الحضور الأسبوع ده</b><span>حد الإنذار 90%</span></div><div class="bars"><div class="b">92%<span class="tr"><i style="height:72%"></i></span></div><div class="b">95%<span class="tr"><i style="height:84%"></i></span></div><div class="b">90%<span class="tr"><i style="height:64%"></i></span></div><div class="b">97%<span class="tr"><i style="height:92%"></i></span></div><div class="b low">88%<span class="tr"><i style="height:56%"></i></span></div></div><div class="l"><span>أحد</span><span>اثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span></div></div></div></body></html>

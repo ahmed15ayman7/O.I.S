@@ -1,0 +1,17 @@
+<!-- @dsCard group="الحالات" height=120 subtitle="حاضر، متأخر، غائب، ذهبي، معلومة، زجاج" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.c{display:inline-flex;align-items:center;gap:6px;font:500 12px/18px var(--font-sans);padding:3px 10px 3px 12px;border-radius:var(--radius-pill);border:1px solid color-mix(in oklab,currentColor 18%,transparent)}
+.c::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.ph{position:relative;height:56px;width:150px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--primary),var(--chart-3))}
+.ph .c{position:absolute;inset-block-start:8px;inset-inline-start:8px;color:var(--ink)}
+</style></head><body><div class="stage"><div class="row"><span class="c" style="background:var(--success-tint);color:var(--success)">حاضر</span><span class="c" style="background:var(--warning-tint);color:var(--warning)">متأخر</span><span class="c" style="background:var(--flame-tint);color:var(--flame-ink)">غائب</span><span class="c" style="background:var(--gold-tint);color:var(--gold-ink)">الصف العاشر</span><span class="c" style="background:var(--primary-tint);color:var(--primary)">قيد المراجعة</span><span class="ph"><span class="c glass">منتخب A</span></span></div></div></body></html>

@@ -1,0 +1,50 @@
+<!-- @dsCard group="البيانات" height=330 subtitle="خريطة أيام: نسبة الحضور لكل يوم دراسي" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);background:var(--surface-page);color:var(--ink)}*{box-sizing:border-box}
+.c{margin:var(--space-4);background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:18px;direction:rtl;position:relative;max-width:500px;box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:12px;margin-block-end:14px;border-bottom:1px solid var(--divider)}.h b{font:700 16px/24px var(--font-sans)}.h span{font-size:12px;color:var(--ink-muted)}
+svg{display:block;overflow:visible}
+.lbl{fill:var(--ink-muted);font:400 11px var(--font-sans)}
+.num{font-variant-numeric:tabular-nums}
+.tip{position:absolute;z-index:5;pointer-events:none;background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:12px;padding:8px 12px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .15s;color:var(--ink)}
+.tip b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink-muted)}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.lg b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums;margin-inline-start:4px}
+</style><style>
+.hm{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center}
+.dl{font-size:11px;color:var(--ink-muted);line-height:22px}
+.grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,22px);grid-auto-columns:22px;gap:4px}
+.ml{display:grid;grid-auto-flow:column;grid-auto-columns:22px;gap:4px;font-size:11px;color:var(--ink-muted);height:16px}
+.ml span{white-space:nowrap}
+.cell{border-radius:5px;position:relative;cursor:pointer;outline-offset:1px}
+.cell:hover,.cell:focus{outline:2px solid var(--focus)}
+.cell.off{background:transparent;border:1px dashed var(--border-strong);cursor:default}
+.cell.low::after{content:"";position:absolute;inset-block-start:3px;inset-inline-end:3px;width:6px;height:6px;border-radius:50%;background:var(--flame);box-shadow:0 0 0 1.5px var(--surface-card)}
+.ft{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:var(--space-3);font-size:12px;color:var(--ink-muted)}
+.sc{display:flex;align-items:center;gap:4px}.sc i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--flame);margin-inline-end:6px;vertical-align:2px}
+@media (prefers-reduced-motion:no-preference){.cell{animation:f .4s ease-out both}@keyframes f{from{opacity:0;transform:scale(.6)}}}
+</style></head><body><div class="c" id="c"><div class="h"><b>الحضور اليومي</b><span>آخر 14 أسبوع · المدرسة كلها</span></div>
+<div class="hm"><span></span><div class="ml" id="ml"></div><div id="dl"></div><div class="grid" id="g" role="img"></div></div>
+<div class="ft"><span><span class="dot"></span>يوم تحت حد الإنذار (90%)</span><span class="sc">أقل<i style="background:color-mix(in oklab,var(--chart-1) 16%,var(--surface-card))"></i><i style="background:color-mix(in oklab,var(--chart-1) 36%,var(--surface-card))"></i><i style="background:color-mix(in oklab,var(--chart-1) 58%,var(--surface-card))"></i><i style="background:color-mix(in oklab,var(--chart-1) 80%,var(--surface-card))"></i><i style="background:var(--chart-1)"></i>أكتر</span></div><div class="tip" id="t" role="status"></div></div><script>
+const T=document.getElementById('t'),C=document.getElementById('c'),rtl=getComputedStyle(C).direction==='rtl',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>new Intl.NumberFormat(rtl?'ar-EG':'en-US').format(n);
+function tip(h,x,y){T.innerHTML=h;T.style.opacity=1;const r=C.getBoundingClientRect(),w=T.offsetWidth;T.style.left=Math.min(Math.max(x-r.left-w/2,8),r.width-w-8)+'px';T.style.top=(y-r.top-T.offsetHeight-12)+'px'}
+function tipE(h,e){tip(h,e.clientX,e.clientY)}
+function hide(){T.style.opacity=0}
+function count(el,to,dec=0,suf=''){if(RM){el.textContent=fmt(+to.toFixed(dec))+suf;return}const t0=performance.now();(function f(t){const k=Math.min((t-t0)/800,1),v=to*(1-Math.pow(1-k,3));el.textContent=fmt(+v.toFixed(dec))+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+function curve(p){let s='M'+p[0];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;s+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6]+' '+[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6]+' '+c}return s}
+
+const L=rtl?'ar-EG':'en-US',start=new Date(2026,8,6);while(start.getDay()!==0)start.setDate(start.getDate()+1);
+const off=new Set(['2026-10-06','2026-11-05','2026-11-26','2026-11-30']);let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const B=[[90,16],[93,36],[95,58],[97,80],[101,100]],g=document.getElementById('g'),ml=document.getElementById('ml');let h='',m='',lastM=-1,lows=0;
+document.getElementById('dl').innerHTML=[0,1,2,3,4].map(i=>{const t=new Date(start);t.setDate(t.getDate()+i);return '<div class="dl">'+t.toLocaleDateString(L,{weekday:'short'})+'</div>'}).join('');
+for(let w=0;w<14;w++){const ws=new Date(start);ws.setDate(ws.getDate()+w*7);m+='<span>'+(ws.getMonth()!==lastM?ws.toLocaleDateString(L,{month:'short'}):'')+'</span>';lastM=ws.getMonth();
+for(let dd=0;dd<5;dd++){const t=new Date(ws);t.setDate(t.getDate()+dd);const k=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'),lbl=t.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'});
+if(t>new Date(2026,11,3)){h+='<div></div>';continue}
+if(off.has(k)){h+=`<div class="cell off" title="${lbl} · إجازة" aria-label="${lbl} إجازة"></div>`;continue}
+let v=+(93.5+rnd()*5-(dd==4?2.2:0)-(w==9&&dd==3?6:0)).toFixed(1);const p=B.find(b=>v<b[0])[1];if(v<90)lows++;
+h+=`<div class="cell${v<90?' low':''}" tabindex="0" data-t="${lbl}" data-v="${v}" style="background:color-mix(in oklab,var(--chart-1) ${p}%,var(--surface-card));animation-delay:${w*25}ms" aria-label="${lbl} ${v}%"></div>`}}
+g.innerHTML=h;ml.innerHTML=m;g.setAttribute('aria-label','نسبة الحضور لكل يوم دراسي، '+lows+' يوم تحت 90%');
+g.querySelectorAll('.cell[data-v]').forEach(c=>{const f=()=>c.dataset.t+'<b>'+fmt(+c.dataset.v)+'%</b>'+(c.dataset.v<90?'<span style="color:var(--flame-ink)">تحت حد الإنذار</span>':'');
+c.addEventListener('pointermove',e=>tipE(f(),e));c.addEventListener('pointerleave',hide);c.addEventListener('focus',()=>{const r=c.getBoundingClientRect();tip(f(),r.left+r.width/2,r.top)});c.addEventListener('blur',hide)});
+</script></body></html>

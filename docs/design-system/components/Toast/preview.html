@@ -1,0 +1,19 @@
+<!-- @dsCard group="الحالات" height=200 subtitle="نجاح وخطأ، زجاج عايم" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.s{display:grid;gap:10px;max-width:400px}
+.x{display:flex;align-items:center;gap:12px;border-radius:16px;padding:10px 12px;font-size:14px}
+.chip{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none}
+.x b{display:block;font-weight:500}.x small{display:block;color:var(--ink-muted);font-size:12px}
+.x a{margin-inline-start:auto;color:var(--primary);font:500 13px var(--font-sans);text-decoration:none}
+.cl{background:none;border:0;color:var(--ink-muted);cursor:pointer;display:grid;padding:4px;margin-inline-start:auto}
+.bgx{position:absolute;inset-block-start:20px;inset-inline-end:40px;width:160px;height:120px;border-radius:20px;background:linear-gradient(135deg,var(--gold),var(--flame));opacity:.5;z-index:-1}
+</style></head><body><div class="stage"><div class="s" aria-live="polite"><div class="x glass"><span class="chip" style="background:var(--success-tint);color:var(--success)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><div><b>تم تسجيل الحضور</b><small>28 طالب في 10/أ</small></div><a href="#">تراجع</a></div><div class="x glass" role="alert"><span class="chip" style="background:var(--flame-tint);color:var(--flame-ink)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><b>الملف كبير</b><small>أكبر من 10 ميجا. اختار ملف أصغر.</small></div><button class="cl" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div></div></body></html>
