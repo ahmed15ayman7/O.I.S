@@ -63,10 +63,11 @@ w('SchoolTeams', scr(
 - اللاعب من غير تصريح طبي ساري مينفعش يتضاف لماتش.
 ''')
 
-TB = [('السرعة', 'عدو 30 م', 'ث', 'أقل أحسن', '4.9', '4.4'), ('القوة', 'الوثب العمودي', 'سم', 'أعلى أحسن', '38', '48'), ('الرشاقة', 'T-test', 'ث', 'أقل أحسن', '11.2', '10.1'), ('التحمّل', 'Beep test', 'مستوى', 'أعلى أحسن', '7', '10'), ('المرونة', 'Sit-and-reach', 'سم', 'أعلى أحسن', '22', '32')]
+FITIC = {'السرعة': 'fit-speed', 'القوة': 'fit-strength', 'التحمّل': 'fit-endurance', 'التحمل': 'fit-endurance', 'الرشاقة': 'fit-agility', 'المرونة': 'fit-flexibility', 'التوازن': 'fit-balance', 'الاتزان': 'fit-balance', 'التوافق': 'fit-coordination', 'القياسات': 'fit-body', 'اختبارات اللعبة': 'fit-skill'}
+TB = [('السرعة', 'عدو 30 م', 'ث', 'أقل أحسن', '4.9', '4.4'), ('القوة', 'الوثب العمودي', 'سم', 'أعلى أحسن', '38', '48'), ('الرشاقة', 'T-test', 'ث', 'أقل أحسن', '11.2', '10.1'), ('التحمّل', 'Beep test', 'مستوى', 'أعلى أحسن', '7', '10'), ('المرونة', 'Sit-and-reach', 'سم', 'أعلى أحسن', '22', '32'), ('التوازن', 'الوقوف على رجل', 'ث', 'أعلى أحسن', '20', '45'), ('التوافق', 'نط الحبل 30 ث', 'مرة', 'أعلى أحسن', '50', '70'), ('اختبارات اللعبة', 'Arrowhead (كرة القدم)', 'ث', 'أقل أحسن', '9.2', '8.1')]
 w('TestBattery', scr(
  H('بطارية الاختبارات', 'U16 · بنين · من دليل اكتشاف الموهوبين', seg(['بنين', 'بنات'], 0) + btn('اختبار جديد', 'p', 'plus'))
- + T(['الفئة', 'الاختبار', 'الوحدة', 'الاتجاه', 'الحد الأدنى', 'المثالي'], [[B('pr', c), n, u, d, f'<span class="num">{a}</span>', f'<b class="num" style="color:var(--gold-ink)">{b}</b>'] for c, n, u, d, a, b in TB])
+ + T(['الفئة', 'الاختبار', 'الوحدة', 'الاتجاه', 'الحد الأدنى', 'المثالي'], [[f'<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--primary-tint);color:var(--primary)">{ic(FITIC.get(c, "fit-skill"))}</span>{c}</span>', n, u, d, f'<span class="num">{a}</span>', f'<b class="num" style="color:var(--gold-ink)">{b}</b>'] for c, n, u, d, a, b in TB])
  + '<div class="g3" style="margin-top:12px">' + note('fl', 'trend-down', '<b>أقل من الحد الأدنى</b> بيفتح تنبيه تدريب خاص.') + note('ok', 'check', '<b>مقبول</b> بين الأدنى والمثالي.') + note('gd', 'star', '<b>مثالي</b> أو أحسن.') + '</div>',
  group=SP, subtitle='الاختبارات البدنية بالفئة والوحدة والحد الأدنى والمثالي حسب السن والجنس'),
 '''

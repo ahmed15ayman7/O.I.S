@@ -1,5 +1,5 @@
 # Icons
-مجموعة الأيقونات الواحدة للمنصة كلها (106 أيقونة). كل ملف اسمه هو اسم الأيقونة اللي بيتكتب في الكود (`<Icon name="calendar-check" />`).
+مجموعة الأيقونات الواحدة للمنصة كلها (121 أيقونة). كل ملف اسمه هو اسم الأيقونة اللي بيتكتب في الكود (`<Icon name="calendar-check" />`).
 
 - 24×24، outline، خط 1.75، أطراف مدورة. بنفس روح Tabler Icons، ولو احتجنا أيقونة مش موجودة ناخدها من Tabler بنفس الخط ونضيفها هنا باسم ثابت.
 - الملفات هنا مرسومة بلون `ink` الفاتح (#0F1B3D) للعرض بس. في الكود الأيقونة بتاخد `currentColor`، يعني لون الكلام اللي جنبها؛ ممنوع لون ثابت.
@@ -16,3 +16,4 @@
 - **المدرسة:** `school`، `book`، `calendar`، `calendar-check`، `calendar-plus`، `clipboard-check`، `certificate`، `qr`، `scan`، `barcode`، `map-pin`، `bus`، `briefcase`، `kanban`، `chart`، `trend-up`، `trend-down`، `globe`، `sun`، `moon`
 - **المالية:** `wallet`، `cash`، `receipt`، `bank`، `bookmark`
 - **الرياضة والصحة:** `trophy`، `ball`، `whistle`، `dumbbell`، `apple`، `heart-pulse`، `stethoscope`، `star`
+- **الاختبارات البدنية:** `fit-speed`، `fit-strength`، `fit-endurance`، `fit-agility`، `fit-flexibility`، `fit-balance`، `fit-coordination`، `fit-body`، `fit-skill`، `stopwatch`، `sprint`، `jump`، `hang`، `plank`، `scale`
