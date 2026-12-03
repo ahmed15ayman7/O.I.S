@@ -403,7 +403,10 @@ def nb(cur):
     return '<nav class="nb">' + ''.join(f'<a href="#"{" aria-current=\"page\"" if t == cur else ""}><span>{ic(i)}</span>{t}</a>' for i, t in [('home', 'الرئيسية'), ('calendar', 'الجدول'), ('wallet', 'المصروفات'), ('message', 'الرسائل')]) + '</nav>'
 SB = '<div class="sbar"><span>9:41</span><i></i><span>100%</span></div>'
 
-w('AppGuardianHome', page(APP, 680, 'تطبيق Flutter: الرئيسية لولي الأمر والطالب', APPCSS + '''
+# The Flutter app previews below are retired: the mobile app is a PWA now (see PwaHome / PwaPatterns in gen_m9.py).
+_retired = lambda *a: None
+
+_retired('AppGuardianHome', page(APP, 680, 'تطبيق Flutter: الرئيسية لولي الأمر والطالب', APPCSS + '''
 .kid{display:flex;gap:8px;margin-bottom:12px;overflow:hidden}.kc{display:flex;gap:8px;align-items:center;padding:6px 12px 6px 6px;border-radius:999px;background:var(--surface-card);border:1px solid var(--border);font:500 13px var(--font-sans);white-space:nowrap}
 .kc.on{background:var(--primary);color:var(--surface-card);border-color:var(--primary)}.kc .av{width:28px;height:28px;font-size:12px}
 .today{display:flex;align-items:center;gap:12px}.today .ring{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--success) 0 96%,var(--border) 0);flex:none}
@@ -443,7 +446,7 @@ w('AppGuardianHome', page(APP, 680, 'تطبيق Flutter: الرئيسية لول
 - الهوية (الشعار والألوان والاسم) جاية من الـ API، فتطبيق واحد في المتجر بيشتغل لكل مدرسة بعد ما يختار المدرسة أو يفتح من لينك الدعوة.
 ''')
 
-w('AppPatterns', page(APP, 680, 'أنماط الموبايل: Bottom sheet، Snackbar، دخول بالبصمة، إذن الإشعارات، بدون نت', APPCSS + '''
+_retired('AppPatterns', page(APP, 680, 'أنماط الموبايل: Bottom sheet، Snackbar، دخول بالبصمة، إذن الإشعارات، بدون نت', APPCSS + '''
 .scrim{position:absolute;inset:0;background:var(--scrim)}
 .sheet{position:absolute;inset-inline:0;bottom:0;border-radius:28px 28px 0 0;background:var(--surface-card);padding:8px 18px 22px;box-shadow:var(--shadow-float)}
 .grab{width:36px;height:4px;border-radius:4px;background:var(--border-strong);margin:4px auto 12px}

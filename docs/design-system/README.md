@@ -100,7 +100,7 @@ Tajawal للعربي والإنجليزي (Google Fonts، أوزان 400 و500 �
 
 ## المكونات
 
-109 مكوّن، كل واحد ليه معاينة (`preview.html`) بتشتغل في الفاتح والغامق وإرشادات (`README.md`).
+190 مكوّن، كل واحد ليه معاينة (`preview.html`) بتشتغل في الفاتح والغامق وإرشادات (`README.md`).
 
 - **الأساسيات:** Icons.
 - **الصفحات:** StaffShell (صفحة الموظفين كاملة)، PortalShell (ولي الأمر والطالب على الموبايل)، LoginPage.
@@ -111,23 +111,26 @@ Tajawal للعربي والإنجليزي (Google Fonts، أوزان 400 و500 �
 - **التنقل والطبقات:** SideNav، TopBar، Tabs، BottomNav، Breadcrumb، DropdownMenu، CommandPalette (Ctrl K)، Drawer، Tooltip، Popover، ContextSwitcher (الأبناء، الأدوار، اللغة)، NotificationPanel.
 - **البيانات:** Charts (كل أنواع الرسوم وملاحظاتها في صفحة واحدة)، KpiCard، SparkKpi، DataTable، BarChart، TargetBars، WaveAreaChart، StreamChart، RingsChart، GaugeChart، DonutChart، FunnelBars، AttendanceHeatmap، ChildCard.
 - **ألوان الرسوم:** `chart-1` (أزرق) ثم `chart-2` (ذهبي غامق) ثم `chart-3` (تيل) بالترتيب ده دايمًا، و`chart-other` لـ «أخرى» والمسارات. اتراجعوا بمدقق الألوان (عمى الألوان والتباين) في الفاتح والغامق. أكتر من 3 سلاسل تتجمع في «أخرى». أحمر الشعلة مش لون سلسلة: للقيمة اللي محتاجة تصرف بس.
-- **الحضور:** QrScan (ورسالة الـ GPS المقفول)، AttendanceSheet (الحالات الخمسة)، WarningLetter.
-- **الأكاديمي:** TimetableBuilder (سحب + كشف التعارض)، AssignmentCard (وتمديد الموعد)، Gradebook، ExamSeating.
-- **القبول:** KanbanBoard (ونفسه للتوظيف)، ApplicantCard، ApplicationTracker.
-- **المالية:** Invoice (الأقساط وحالة الدفع)، Receipt، TransferReview («قيد المراجعة»)، CashClose.
-- **التواصل:** ChatThread (علامة القراية)، AnnouncementComposer (الجمهور بالعدد)، ConsentForm (رحلة أو نشر).
-- **الرياضة:** PlayerProfile، Bracket، LeagueTable، MatchCard (والتشكيلة)، TeamCard، JudgingForm، TrainingPlan، NutritionPlan (تحذير الحساسية).
-- **العيادة:** ClinicVisit، SportsClearance، StudentFlags («موقوف عن الاختبارات» وغيرها).
-- **الباص والمكتبة:** BusRoute («ركب / نزل»)، BookCard (الباركود).
-- **الموارد البشرية:** ContractAlerts (العقود وفترة التجربة). التوظيف بـ KanbanBoard.
-- **عام:** Calendar، IdCard (CR80 والرقمي)، PhotoAlbum (موافقة النشر)، Avatar، DescriptionList، Accordion.
+- **الحضور:** QrScan (ورسالة الـ GPS المقفول)، AttendanceSheet (الحالات الخمسة)، WarningLetter، AbsenceRequest (إذن مسبق قبلها بـ 3 أيام أو عذر)، AttendanceLock (القفل آخر اليوم وطلبات التعديل)، ClassQrPrint (كود الفصل ونطاق 150 م)، StaffAttendance (البصمة وتصحيحها).
+- **الأكاديمي:** TimetableBuilder (سحب + كشف التعارض)، AssignmentCard (وتمديد الموعد)، Gradebook، AcademicSetup (السنة والأرباع ونقل الطلاب)، TeacherAssignment (حد الحصص)، LessonPlan، CurriculumTracker، ClassroomVisit، DocumentReview (عارض سري بعلامة مائية)، GradeReview، ReportCardEditor، ImprovementPlan (المعرّض للخطر)، AdvisingSession، ExternalTests، ParentsDay، TeacherPD، MaterialsLibrary (Google Drive)، AssignmentEditor (Rubric)، SubmissionGrading، QualityStandards.
+- **الامتحانات:** ExamPolicy (سلم الدرجات والنجاح)، ExamSchedule (كشف التعارض)، ExamSeating، InvigilatorPage (صفحة المراقب وواقعة الغش)، GradeEntryTracker، ResultsPublish (النشر وإعادة التصحيح).
+- **القبول:** KanbanBoard (ونفسه للتوظيف)، ApplicantCard، ApplicationTracker، ApplicantFile (المستندات ومصدر التقديم)، AdmissionAssessment (الاختبار والمقابلة)، AdmissionDecision (القرار والانتظار والعربون)، ReenrollmentCampaign.
+- **شؤون الطلاب:** StudentRecord (التابات حسب الدور)، EnrollmentWizard، GuardianLink (الطوارئ والاستلام)، BehaviorCase، WithdrawalClearance (إخلاء الطرف)، AdminDocuments (رمز التحقق)، CardPrintBatch، ActivitiesRecord، ResidenceList (متوقفة).
+- **المالية:** Invoice (الأقساط وحالة الدفع)، Receipt، TransferReview («قيد المراجعة»)، CashClose، FeeStructure، InstallmentPlan (الخصومات والمنح)، RefundRequest، FamilyStatement (أعمار الديون)، ReminderSettings، CashierDesk.
+- **التواصل:** ChatThread (علامة القراية)، AnnouncementComposer (الجمهور بالعدد)، ConsentForm (رحلة أو نشر)، AnnouncementsFeed (الرد للمعلم بس)، BroadcastLog (الوصول والقراءة)، EmergencyBroadcast (تعليق الدراسة).
+- **الفعاليات:** EventEditor (اعتماد منسق العمليات)، TripManager (الموافقات والدفع ونسبة المرافقين)، EventRsvp.
+- **الرياضة:** PlayerProfile، Bracket، LeagueTable، MatchCard (والتشكيلة)، TeamCard، JudgingForm، TrainingPlan، NutritionPlan (تحذير الحساسية)، SportsCatalog، TournamentSetup، SchoolTeams (A/B/C وسجل النقل)، TestBattery (الأدنى والمثالي)، FieldTestEntry (الملعب أوفلاين)، TalentPathway، SportsReports (Scorecard)، SportsGradeWeights، PeGradebook، InjuryReport (5 مراحل للرجوع).
+- **العيادة:** ClinicVisit، SportsClearance، StudentFlags («موقوف عن الاختبارات» وغيرها)، HealthRecord، MedicalAccessLog، HealthUpdateReview.
+- **الباص والمكتبة:** BusRoute («ركب / نزل»)، BookCard (الباركود)، RouteManager، BusScanMode (مشرف الباص)، LibraryCatalog، LoanDesk (المفقود على الحساب).
+- **الموارد البشرية:** ContractAlerts (العقود وفترة التجربة)، EmployeeDirectory، OnboardingChecklist، LeaveRequest (الحصص المتأثرة والبدلاء)، ViolationCase، PayrollRun، Payslip، EmployeePortal، Compensation، PerformanceReview، GrievanceCase، PenaltyTable. التوظيف بـ KanbanBoard.
+- **عام:** Calendar، IdCard (CR80 والرقمي)، PhotoAlbum (موافقة النشر)، Avatar، DescriptionList، Accordion، IntegrationsSettings، BackupStatus.
 - **الموقع العام:** PublicHome (الهيرو والأرقام والأخبار والتقديم)، NewsPage، PublicGallery (العامة والموافق على نشرها بس)، PublicResults (الإنجازات والأوائل واستعلام النتيجة بـ OTP).
 - **لوحة المطوّرين:** DevSchools (المدارس والسيرفر والإصدار والاشتراك)، ModuleFlags (تشغيل وقفل الأقسام لكل مدرسة)، ProvisionWizard (مدرسة جديدة)، BrandingEditor (الهوية وفحص التباين)، SupportAccess (التذاكر والوصول المؤقت بإذن المدير)، ReleaseRollout (Staging ← تجريبية ← الباقي، والرجوع).
-- **تطبيق الموبايل (Flutter):** AppGuardianHome (ولي الأمر والطالب)، AppPatterns (Bottom sheet، Snackbar، البصمة، إذن الإشعارات، أوفلاين، وربط التوكنز بـ `ThemeData`).
+- **تطبيق الموبايل (PWA):** PwaHome (كارت لكل طفل ودعوة التثبيت على الشاشة الرئيسية)، PwaPatterns (إذن Web Push، الأوفلاين وطابور الإرسال، «فيه نسخة جديدة»، Bottom sheet). نفس الموقع بيتثبّت، ومفيش متاجر ولا Flutter.
 
 **لسه:** نسخة SVG (vector) من الشعار للطباعة الكبيرة. الشعار الحالي PNG بخلفية شفافة وبيشتغل في الفاتح والغامق.
 
-**المولّدات:** مكونات الـ MVP بتتولّد من `tools/gen_m1.py` لـ `gen_m5.py`، والمرحلة السادسة من `gen_m6.py` (الأدوات المشتركة والأيقونات في `tools/kit.py`)، والمراجعة بـ `node tools/check.mjs <مجلد> <أسماء المكونات>` اللي بيصوّر كل مكوّن فاتح وغامق ويطلّع أخطاء الصفحة.
+**المولّدات:** مكونات الـ MVP بتتولّد من `tools/gen_m1.py` لـ `gen_m5.py`، والمرحلة السادسة من `gen_m6.py`، وشاشات الوحدات من `gen_m7.py` لـ `gen_m9.py` (الأدوات المشتركة والأيقونات في `tools/kit.py`، وقطع الشاشات في `tools/kit2.py`)، والمراجعة بـ `node tools/check.mjs <مجلد> <أسماء المكونات>` اللي بيصوّر كل مكوّن فاتح وغامق ويطلّع أخطاء الصفحة، وبعدها `node tools/fit_heights.mjs <أسماء المكونات>` بيظبط ارتفاع الكارت على المحتوى.
 
 ## قايمة المراجعة لأي شاشة
 
