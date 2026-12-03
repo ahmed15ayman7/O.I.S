@@ -1,5 +1,5 @@
 # Icons
-مجموعة الأيقونات الواحدة للمنصة كلها (101 أيقونة). كل ملف اسمه هو اسم الأيقونة اللي بيتكتب في الكود (`<Icon name="calendar-check" />`).
+مجموعة الأيقونات الواحدة للمنصة كلها (106 أيقونة). كل ملف اسمه هو اسم الأيقونة اللي بيتكتب في الكود (`<Icon name="calendar-check" />`).
 
 - 24×24، outline، خط 1.75، أطراف مدورة. بنفس روح Tabler Icons، ولو احتجنا أيقونة مش موجودة ناخدها من Tabler بنفس الخط ونضيفها هنا باسم ثابت.
 - الملفات هنا مرسومة بلون `ink` الفاتح (#0F1B3D) للعرض بس. في الكود الأيقونة بتاخد `currentColor`، يعني لون الكلام اللي جنبها؛ ممنوع لون ثابت.
@@ -8,7 +8,7 @@
 - الأيقونة لوحدها (من غير كلام) لازم `aria-label` على الزرار، والأيقونة جنب كلام `aria-hidden`.
 
 ## المجموعات
-- **عام:** `home`، `search`، `menu`، `plus`، `x`، `tick`، `check`، `edit`، `trash`، `copy`، `dots`، `filter`، `sort`، `grid`، `list`، `settings`، `refresh`، `history`، `tag`، `pin`، `flag`، `layout`، `command`، `switch`
+- **عام:** `home`، `search`، `menu`، `plus`، `x`، `tick`، `check`، `edit`، `trash`، `copy`، `dots`، `filter`، `sort`، `grid`، `list`، `settings`، `refresh`، `history`، `tag`، `pin`، `flag`، `layout`، `command`، `switch`، `minus`، `expand`، `shrink`، `zoom-in`، `zoom-out`
 - **اتجاهات (بتتقلب مع اللغة):** `chev-start`، `chev-end`، `chev-down`، `chev-up`، `arrow-start`، `arrow-end`
 - **الحالات:** `info`، `alert`، `warn`، `flame`، `clock`، `hourglass`، `lock`، `unlock`، `eye`، `eye-off`، `shield`، `shield-check`، `wifi-off`، `gps-off`
 - **أشخاص:** `user`، `users`، `user-check`، `user-x`، `baby`، `id-card`، `key`، `logout`

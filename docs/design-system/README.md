@@ -52,7 +52,7 @@ Tajawal للعربي والإنجليزي (Google Fonts، أوزان 400 و500 �
 
 ## الأيقونات
 
-مجموعة واحدة (101 أيقونة) بأسمائها في Assets ← Icons وفي مكوّن `Icons`، بنفس روح Tabler Icons: outline، 24×24، خط 1.75، مقاس 16–22px، وبتاخد لون الكلام اللي جنبها (`currentColor`). ممنوع أي مكوّن يرسم أيقوناته لوحده. أسماء الاتجاهات start/end (`chev-start`، `arrow-end`...) وبتتقلب مع اتجاه الصفحة. أيقونة جديدة بتتضاف في `tools/kit.py` وتتولّد هنا.
+مجموعة واحدة (106 أيقونة) بأسمائها في Assets ← Icons وفي مكوّن `Icons`، بنفس روح Tabler Icons: outline، 24×24، خط 1.75، مقاس 16–22px، وبتاخد لون الكلام اللي جنبها (`currentColor`). ممنوع أي مكوّن يرسم أيقوناته لوحده. أسماء الاتجاهات start/end (`chev-start`، `arrow-end`...) وبتتقلب مع اتجاه الصفحة. أيقونة جديدة بتتضاف في `tools/kit.py` وتتولّد هنا.
 
 ## الشعار
 
@@ -102,11 +102,11 @@ Tajawal للعربي والإنجليزي (Google Fonts، أوزان 400 و500 �
 
 ## المكونات
 
-191 مكوّن، كل واحد ليه معاينة (`preview.html`) بتشتغل في الفاتح والغامق وإرشادات (`README.md`).
+192 مكوّن، كل واحد ليه معاينة (`preview.html`) بتشتغل في الفاتح والغامق وإرشادات (`README.md`).
 
 - **الأساسيات:** Icons.
 - **الصفحات:** StaffShell (صفحة الموظفين كاملة)، PortalShell (ولي الأمر والطالب على الموبايل)، LoginPage.
-- **المستندات:** PdfTemplate (القالب الرسمي بالشعار وQR التحقق).
+- **المستندات:** PdfTemplate (القالب الرسمي بالشعار وQR التحقق)، PdfCard (كارت بمعاينة الصفحة الأولى وعارض جوه النظام بشاشة كاملة).
 - **الإجراءات:** Button.
 - **الحالات:** Badge، Alert، Toast، Dialog، EmptyState، Skeleton، ErrorPage (403/404/500)، OfflineState، ApprovalRequest (طلب ← موافقة أو رفض)، StatusTimeline (المسار وسجل «مين عمل إيه ونيابة عن مين»)، LockedState، ConfidentialField، EmergencyBanner، Progress.
 - **النماذج:** FormField، Checkbox، RadioGroup، Switch، Textarea، DatePicker، TimePicker، Combobox (بحث بالاقتراحات + اختيار متعدد)، FileUpload (10 ميجا)، OtpInput (التقديم و2FA)، Stepper، Rating، QuickEntry (فصل كامل على الموبايل، أوفلاين).

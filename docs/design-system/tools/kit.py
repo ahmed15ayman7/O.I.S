@@ -20,6 +20,11 @@ ICONS.update({
  'user-x': '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7 1.4 0 2.6.4 3.7 1M16 16l5 5M21 16l-5 5"/>',
  'lock': '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
  'unlock': '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
+ 'expand': '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+ 'shrink': '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+ 'minus': '<path d="M5 12h14"/>',
+ 'zoom-in': '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/>',
+ 'zoom-out': '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/>',
  'eye': '<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/>',
  'eye-off': '<path d="M4 4l16 16M10.6 6.1A9.5 9.5 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-2.6 3.3M6.5 7.6A15.6 15.6 0 0 0 2.5 12S6 18 12 18c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
  'shield': '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/>',
@@ -93,7 +98,7 @@ ICONS.update({
 })
 
 ICON_GROUPS = [
- ('عام', ['home','search','menu','plus','x','tick','check','edit','trash','copy','dots','filter','sort','grid','list','settings','refresh','history','tag','pin','flag','layout','command','switch']),
+ ('عام', ['home','search','menu','plus','x','tick','check','edit','trash','copy','dots','filter','sort','grid','list','settings','refresh','history','tag','pin','flag','layout','command','switch','minus','expand','shrink','zoom-in','zoom-out']),
  ('اتجاهات (بتتقلب مع اللغة)', ['chev-start','chev-end','chev-down','chev-up','arrow-start','arrow-end']),
  ('الحالات', ['info','alert','warn','flame','clock','hourglass','lock','unlock','eye','eye-off','shield','shield-check','wifi-off','gps-off']),
  ('أشخاص', ['user','users','user-check','user-x','baby','id-card','key','logout']),
