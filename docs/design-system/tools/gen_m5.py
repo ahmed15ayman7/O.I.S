@@ -199,6 +199,7 @@ w('JudgingForm', page(SP, 520, 'نموذج لجنة التحكيم لاكتشا�
 ''')
 
 days = ['حد', 'اتنين', 'تلات', 'أربع', 'خميس']
+PIC = {'سرعة': 'fit-speed', 'قوة': 'fit-strength', 'راحة نشطة': 'fit-endurance', 'مهارة': 'fit-skill', 'اختبار': 'stopwatch'}
 plan = {0: ('سرعة', 'chart-1', 'تكرارات 30م × 8'), 1: ('قوة', 'chart-2', 'جيم — الجزء السفلي'), 2: ('راحة نشطة', 'chart-other', 'سباحة خفيفة 20 د'), 3: ('مهارة', 'chart-3', 'تحكم وتمرير'), 4: ('اختبار', 'gold', 'اختبار السرعة 30م')}
 w('TrainingPlan', page(SP, 440, 'خطة التدريب الخاص للاعب: أسبوع، أهداف، والتزام', '''
 .g{display:grid;grid-template-columns:1fr 210px;gap:14px;align-items:start}
@@ -217,10 +218,10 @@ w('TrainingPlan', page(SP, 440, 'خطة التدريب الخاص للاعب: أ
 .pb em{position:absolute;top:-3px;width:2px;height:14px;background:var(--gold-ink)}
 .cm{display:flex;align-items:baseline;gap:6px;margin-top:4px}.cm b{font:700 24px var(--font-sans);font-variant-numeric:tabular-nums}.cm span{font-size:12px;color:var(--ink-muted)}
 ''', '<div class="stage"><div class="g"><div class="c glass"><div class="hd"><b>خطة يوسف — الأسبوع 3 من 8</b><span class="end row"><span class="bd gd">منتخب U14</span><button class="b s sm">' + ic('edit') + 'تعديل</button></span></div><div class="wk">'
- + ''.join(f'<div class="d{" td" if k == 2 else ""}"><span class="dn">{days[k]}{" · النهارده" if k == 2 else ""}</span><span class="ty" style="background:color-mix(in oklab,var(--{c}) 18%,transparent);color:var(--ink)">{t}</span><p>{dsc}</p>'
+ + ''.join(f'<div class="d{" td" if k == 2 else ""}"><span class="dn">{days[k]}{" · النهارده" if k == 2 else ""}</span><span class="ty" style="background:color-mix(in oklab,var(--{c}) 18%,transparent);color:var(--ink);display:inline-flex;align-items:center;gap:4px">{ic(PIC[t], style="width:14px;height:14px")}{t}</span><p>{dsc}</p>'
            + (f'<span class="ok">{ic("check")}اتعمل</span>' if k < 2 else '<span class="no">لسه</span>') + '</div>' for k, (t, c, dsc) in plan.items())
  + '</div></div><div class="c glass"><div class="hd"><b>الأهداف</b></div><div class="gl">'
- '<div><div class="pl"><span>السرعة 30م</span><b>4.82 ← 4.60 ث</b></div><div class="pb"><i style="width:62%"></i><em style="inset-inline-start:100%"></em></div></div>'
+ '<div><div class="pl"><span style="display:inline-flex;align-items:center;gap:6px">' + ic('fit-speed', style='width:16px;height:16px;color:var(--primary)') + 'السرعة 30م</span><b>4.82 ← 4.60 ث</b></div><div class="pb"><i style="width:62%"></i><em style="inset-inline-start:100%"></em></div></div>'
  '<div><div class="pl"><span>الوثب العريض</span><b>2.10 ← 2.25 م</b></div><div class="pb"><i style="width:40%"></i></div></div>'
  '<div><span class="mu" style="font-size:12px">الالتزام بالخطة</span><div class="cm"><b>86%</b><span>12 من 14 حصة</span></div></div></div></div></div></div>'),
 '''

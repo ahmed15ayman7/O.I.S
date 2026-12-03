@@ -439,7 +439,7 @@ w('QuickEntry', page(G, 600, 'إدخال سريع لفصل كامل على ال�
 .seg .p.on{background:var(--success-tint);color:var(--success)}.seg .l.on{background:var(--warning-tint);color:var(--warning)}.seg .a.on{background:var(--flame-tint);color:var(--flame-ink)}
 .all{display:flex;gap:6px;margin-bottom:10px}.all .b{flex:1}
 ''', '<div class="stage"><div class="g"><div class="ph">'
- '<div class="top"><div><b>اختبار السرعة 30م</b><small>فريق U14 · المحاولة الأحسن بتتحفظ</small></div><span class="cnt" dir="ltr">3 / 18</span></div>'
+ '<div class="top"><span style="width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--primary-tint);color:var(--primary);flex:none">' + ic('fit-speed') + '</span><div><b>اختبار السرعة 30م</b><small>فريق U14 · المحاولة الأحسن بتتحفظ</small></div><span class="cnt" dir="ltr">3 / 18</span></div>'
  + ''.join(
      f'<div class="rw glass"><div class="nm"><span class="av">{n[0]}</span>{n}</div><div class="at">'
      f'<div class="i{" best" if b == 1 and a1 else ""}"><small>1</small>{a1 or "—"}</div><div class="i{" best" if b == 2 else ""}{" f" if (a1 and not a2 and k == 1) else ""}"><small>2</small>{a2 or "—"}</div>'

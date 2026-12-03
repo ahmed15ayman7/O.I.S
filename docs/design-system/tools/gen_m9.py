@@ -64,6 +64,8 @@ w('SchoolTeams', scr(
 ''')
 
 FITIC = {'السرعة': 'fit-speed', 'القوة': 'fit-strength', 'التحمّل': 'fit-endurance', 'التحمل': 'fit-endurance', 'الرشاقة': 'fit-agility', 'المرونة': 'fit-flexibility', 'التوازن': 'fit-balance', 'الاتزان': 'fit-balance', 'التوافق': 'fit-coordination', 'القياسات': 'fit-body', 'اختبارات اللعبة': 'fit-skill'}
+def FI(name, label, sz=26):
+    return f'<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:{sz}px;height:{sz}px;border-radius:8px;display:grid;place-items:center;background:var(--primary-tint);color:var(--primary);flex:none">{ic(name, style="width:16px;height:16px")}</span>{label}</span>'
 TB = [('السرعة', 'عدو 30 م', 'ث', 'أقل أحسن', '4.9', '4.4'), ('القوة', 'الوثب العمودي', 'سم', 'أعلى أحسن', '38', '48'), ('الرشاقة', 'T-test', 'ث', 'أقل أحسن', '11.2', '10.1'), ('التحمّل', 'Beep test', 'مستوى', 'أعلى أحسن', '7', '10'), ('المرونة', 'Sit-and-reach', 'سم', 'أعلى أحسن', '22', '32'), ('التوازن', 'الوقوف على رجل', 'ث', 'أعلى أحسن', '20', '45'), ('التوافق', 'نط الحبل 30 ث', 'مرة', 'أعلى أحسن', '50', '70'), ('اختبارات اللعبة', 'Arrowhead (كرة القدم)', 'ث', 'أقل أحسن', '9.2', '8.1')]
 w('TestBattery', scr(
  H('بطارية الاختبارات', 'U16 · بنين · من دليل اكتشاف الموهوبين', seg(['بنين', 'بنات'], 0) + btn('اختبار جديد', 'p', 'plus'))
@@ -74,6 +76,7 @@ w('TestBattery', scr(
 # TestBattery
 بطارية الاختبارات البدنية لمدير الرياضة.
 
+- **أيقونة الفئة** جنب اسمها من مجموعة «الاختبارات البدنية» في `Icons` (`fit-speed`، `fit-strength`، `fit-endurance`، `fit-agility`، `fit-flexibility`، `fit-balance`، `fit-coordination`، `fit-body`، `fit-skill`). الاختبار الجديد بياخد أيقونة فئته تلقائي.
 - **البداية:** من الأدلة (عدو 30 م، وثب عمودي، T-test، Beep test، Sit-and-reach؛ والجمباز: ضغط، تعلّق، بلانك، اتزان، نط حبل).
 - **اختبار جديد:** الاسم، الوحدة، الأقل أحسن أو الأعلى، الفئة، والرياضات اللي بيخدمها (لمصفوفة الترشيح).
 - **الحدود:** أدنى ومثالي لكل سن وجنس. من غير حدود النتيجة بتتحفظ من غير تقييم.
@@ -82,7 +85,7 @@ w('TestBattery', scr(
 
 FE = [('يوسف أحمد', '4.62', '4.55', 'ok'), ('آدم علي', '5.10', '5.02', 'fl'), ('كريم سامي', '4.38', '—', 'gd'), ('علي فؤاد', '', '', '')]
 w('FieldTestEntry', mob([
- phone('عدو 30 م', 'U16 · 14 لاعب · محاولتين', '<div class="note wr" style="margin:0 12px 8px">' + ic('wifi-off') + '<div>من غير نت · هيترفع تلقائي</div></div>'
+ phone('عدو 30 م', 'U16 · 14 لاعب · محاولتين', '<div style="margin:0 12px 8px;font-size:13px">' + FI('fit-speed', 'السرعة · الأقل أحسن') + '</div><div class="note wr" style="margin:0 12px 8px">' + ic('wifi-off') + '<div>من غير نت · هيترفع تلقائي</div></div>'
    + '<div class="mcard">' + ''.join(f'<div class="li"><div>{n}</div><span class="end" style="display:flex;gap:6px"><span class="i" style="width:56px;height:34px;padding:0 6px;font-size:13px">{a or "<span class=ph>1</span>"}</span><span class="i" style="width:56px;height:34px;padding:0 6px;font-size:13px">{b or "<span class=ph>2</span>"}</span>{B(k, {"ok": "مقبول", "fl": "أدنى", "gd": "مثالي"}[k]) if k else ""}</span></div>' for n, a, b, k in FE) + '</div>'
    + '<button class="b p wide">حفظ</button>'),
  phone('كريم سامي', 'عدو 30 م · رقم شخصي جديد', '<div class="mcard" style="text-align:center">' + ic('star', style='width:34px;height:34px;color:var(--gold)') + '<b style="display:block;font-size:22px;margin:6px 0" class="num">4.38 ث</b><span class="mu" style="font-size:12.5px">أحسن من آخر مرة بـ 0.21 ث</span></div>'
@@ -105,7 +108,7 @@ w('TalentPathway', scr(
  + '<div class="g21">' + T(['اللاعب', 'المستوى', 'المرشّح', 'الحالة'], [
      {'cls': 'hl', 'r': ['كريم سامي · U16', B('gd', 'متقدم'), 'كوتش أحمد', btn('مراجعة', 'p')]},
      ['هنا يوسف · U14', B('ok', 'متوسط'), 'كوتش هبة', B('ok', 'اتعتمد')], ['آدم علي · U16', B('mu', 'مبتدئ'), 'كوتش أحمد', B('fl', 'اترفض')]])
- + P('كريم سامي', kv([('السرعة', B('gd', 'مثالي')), ('القوة', B('gd', 'مثالي')), ('الرشاقة', B('ok', 'مقبول')), ('الترشيح المقترح', 'كرة السلة · كرة الطايرة')])
+ + P('كريم سامي', kv([(FI('fit-speed', 'السرعة'), B('gd', 'مثالي')), (FI('fit-strength', 'القوة'), B('gd', 'مثالي')), (FI('fit-agility', 'الرشاقة'), B('ok', 'مقبول')), ('الترشيح المقترح', 'كرة السلة · كرة الطايرة')])
      + note('pr', 'info', 'الطالب بيفضل في المسار العام، وولي الأمر بيوصله إشعار.') + ft('', btn('رفض', 's') + btn('اعتماد', 'p'))) + '</div>',
  group=SP, subtitle='ترشيح المدرب لمسار الموهوبين واعتماد مدير الرياضة'),
 '''
@@ -121,7 +124,7 @@ w('SportsReports', scr(
  H('تقارير الرياضة', 'PDF بهوية المدرسة', btn('تصدير', 'p', 'download'))
  + '<div class="g12">' + P('النوع', ''.join(li(i, 'pr' if j else 'gd', t, s) for j, (i, t, s) in enumerate([('file-text', 'Scorecard', 'بشكل الدليل'), ('user', 'تقرير لاعب كامل', ''), ('chart', 'مقارنة فصل / فريق', ''), ('trophy', 'تقرير بطولة', '')])))
  + P('Scorecard · كريم سامي', '<div style="border:1px solid var(--border);border-radius:12px;padding:12px"><div class="row"><img src="' + CREST + '" style="width:30px" alt=""><b>Talent Scorecard</b><span class="mu" style="margin-inline-start:auto;font-size:12px">U16 · بنين</span></div>'
-     + T(['الاختبار', 'النتيجة', 'التقييم'], [['عدو 30 م', '4.38', B('gd', 'مثالي')], ['الوثب العمودي', '49', B('gd', 'مثالي')], ['T-test', '10.6', B('ok', 'مقبول')], ['Beep test', '9', B('ok', 'مقبول')]], num=(1,)) + '</div>') + '</div>',
+     + T(['الاختبار', 'النتيجة', 'التقييم'], [[FI('fit-speed', 'عدو 30 م'), '4.38', B('gd', 'مثالي')], [FI('fit-strength', 'الوثب العمودي'), '49', B('gd', 'مثالي')], [FI('fit-agility', 'T-test'), '10.6', B('ok', 'مقبول')], [FI('fit-endurance', 'Beep test'), '9', B('ok', 'مقبول')]], num=(1,)) + '</div>') + '</div>',
  group=SP, subtitle='تقارير الرياضة: Scorecard، تقرير اللاعب، المقارنة، والبطولة'),
 '''
 # SportsReports
