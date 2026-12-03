@@ -1,7 +1,7 @@
 """Real QR codes (byte mode, error correction H, versions 1-6) drawn in the O.I.S. style.
 
 H keeps the code readable with the crest covering its centre. The style: navy modules with soft
-corners, rounded finder rings with a gold centre, the crest in a navy disc with a gold ring, on a
+corners, rounded finder rings with a gold centre, the crest on a white disc with navy and gold rings, on a
 white card. Colours come from the qr-ink / qr-eye / qr-bg tokens, which keep the same value in
 light and dark so the code always scans.
 """
@@ -220,7 +220,7 @@ def svg(text, size=160, crest=CREST, label='رمز QR للتحقق', cls='qrc', 
     q = 2 if card else 1  # quiet zone in modules (the card adds the rest)
     _uid[0] += 1
     cid = f'qrc{_uid[0]}'
-    hole = n * 0.28  # crest disc diameter in modules
+    hole = n * 0.34  # crest disc diameter in modules (~13% of the area; level H recovers 30%)
     c0 = n / 2
     eyes = [(0, 0), (0, n - 7), (n - 7, 0)]
 
@@ -228,29 +228,29 @@ def svg(text, size=160, crest=CREST, label='رمز QR للتحقق', cls='qrc', 
         return any(er <= r < er + 7 and ec <= c < ec + 7 for er, ec in eyes)
 
     def in_hole(r, c):
-        return (r + .5 - c0) ** 2 + (c + .5 - c0) ** 2 <= (hole / 2 + .9) ** 2
+        return (r + .5 - c0) ** 2 + (c + .5 - c0) ** 2 <= (hole / 2 + .7) ** 2
 
     mods = []
     for r in range(n):
         for c in range(n):
             if m[r][c] and not in_eye(r, c) and not in_hole(r, c):
-                mods.append(f'M{c+.06:.2f} {r+.06:.2f}h.88v.88h-.88z')
+                mods.append(f'<rect x="{c+.05:.2f}" y="{r+.05:.2f}" width=".9" height=".9" rx=".22"/>')
     path = ''.join(mods)
     eye = ''.join(
         f'<rect x="{ec+.5}" y="{er+.5}" width="6" height="6" rx="1.9" fill="none" stroke="var(--qr-ink)" stroke-width="1"/>'
         f'<rect x="{ec+2}" y="{er+2}" width="3" height="3" rx=".9" fill="var(--qr-eye)"/>'
         for er, ec in eyes)
     rr = hole / 2
-    logo = (f'<circle cx="{c0}" cy="{c0}" r="{rr:.2f}" fill="var(--qr-ink)"/>'
-            f'<circle cx="{c0}" cy="{c0}" r="{rr-.35:.2f}" fill="none" stroke="var(--qr-eye)" stroke-width=".45"/>'
-            f'<clipPath id="{cid}"><circle cx="{c0}" cy="{c0}" r="{rr-.75:.2f}"/></clipPath>'
-            f'<image href="{crest}" x="{c0-rr+.75:.2f}" y="{c0-rr+.75:.2f}" width="{2*rr-1.5:.2f}" height="{2*rr-1.5:.2f}" '
+    logo = (f'<circle cx="{c0}" cy="{c0}" r="{rr:.2f}" fill="var(--qr-bg)" stroke="var(--qr-ink)" stroke-width=".5"/>'
+            f'<circle cx="{c0}" cy="{c0}" r="{rr-.65:.2f}" fill="none" stroke="var(--qr-eye)" stroke-width=".35"/>'
+            f'<clipPath id="{cid}"><circle cx="{c0}" cy="{c0}" r="{rr-.85:.2f}"/></clipPath>'
+            f'<image href="{crest}" x="{c0-rr+1.05:.2f}" y="{c0-rr+1.05:.2f}" width="{2*rr-2.1:.2f}" height="{2*rr-2.1:.2f}" '
             f'preserveAspectRatio="xMidYMid meet" clip-path="url(#{cid})"/>')
     vb = n + 2 * q
     bg = (f'<rect x="{-q}" y="{-q}" width="{vb}" height="{vb}" rx="{vb*.09:.2f}" fill="var(--qr-bg)"/>' if card else
           f'<rect x="{-q}" y="{-q}" width="{vb}" height="{vb}" fill="var(--qr-bg)"/>')
     return (f'<svg class="{cls}" viewBox="{-q} {-q} {vb} {vb}" width="{size}" height="{size}" role="img" aria-label="{label}">'
-            f'{bg}<path d="{path}" fill="var(--qr-ink)"/>{eye}{logo}</svg>')
+            f'{bg}<g fill="var(--qr-ink)">{path}</g>{eye}{logo}</svg>')
 
 
 def code(seed):
