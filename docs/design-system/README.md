@@ -51,7 +51,7 @@ Tajawal للعربي والإنجليزي (Google Fonts، أوزان 400 و500 �
 
 ## الأيقونات
 
-Tabler Icons بخط outline، مقاس 16–20px، بتاخد لون الكلام اللي جنبها. الأيقونات اللي بتتعكس في العربي (الأسهم) بتتقلب مع اتجاه الصفحة.
+مجموعة واحدة (101 أيقونة) بأسمائها في Assets ← Icons وفي مكوّن `Icons`، بنفس روح Tabler Icons: outline، 24×24، خط 1.75، مقاس 16–22px، وبتاخد لون الكلام اللي جنبها (`currentColor`). ممنوع أي مكوّن يرسم أيقوناته لوحده. أسماء الاتجاهات start/end (`chev-start`، `arrow-end`...) وبتتقلب مع اتجاه الصفحة. أيقونة جديدة بتتضاف في `tools/kit.py` وتتولّد هنا.
 
 ## الشعار
 
@@ -100,15 +100,31 @@ Tabler Icons بخط outline، مقاس 16–20px، بتاخد لون الكلا�
 
 ## المكونات
 
+97 مكوّن، كل واحد ليه معاينة (`preview.html`) بتشتغل في الفاتح والغامق وإرشادات (`README.md`).
+
+- **الأساسيات:** Icons.
+- **الصفحات:** StaffShell (صفحة الموظفين كاملة)، PortalShell (ولي الأمر والطالب على الموبايل)، LoginPage.
+- **المستندات:** PdfTemplate (القالب الرسمي بالشعار وQR التحقق).
 - **الإجراءات:** Button.
-- **الحالات:** Badge، Alert، Toast، Dialog، EmptyState.
+- **الحالات:** Badge، Alert، Toast، Dialog، EmptyState، Skeleton، ErrorPage (403/404/500)، OfflineState، ApprovalRequest (طلب ← موافقة أو رفض)، StatusTimeline (المسار وسجل «مين عمل إيه ونيابة عن مين»)، LockedState، ConfidentialField، EmergencyBanner، Progress.
+- **النماذج:** FormField، Checkbox، RadioGroup، Switch، Textarea، DatePicker، TimePicker، Combobox (بحث بالاقتراحات + اختيار متعدد)، FileUpload (10 ميجا)، OtpInput (التقديم و2FA)، Stepper، Rating، QuickEntry (فصل كامل على الموبايل، أوفلاين).
+- **التنقل والطبقات:** SideNav، TopBar، Tabs، BottomNav، Breadcrumb، DropdownMenu، CommandPalette (Ctrl K)، Drawer، Tooltip، Popover، ContextSwitcher (الأبناء، الأدوار، اللغة)، NotificationPanel.
 - **البيانات:** Charts (كل أنواع الرسوم وملاحظاتها في صفحة واحدة)، KpiCard، SparkKpi، DataTable، BarChart، TargetBars، WaveAreaChart، StreamChart، RingsChart، GaugeChart، DonutChart، FunnelBars، AttendanceHeatmap، ChildCard.
 - **ألوان الرسوم:** `chart-1` (أزرق) ثم `chart-2` (ذهبي غامق) ثم `chart-3` (تيل) بالترتيب ده دايمًا، و`chart-other` لـ «أخرى» والمسارات. اتراجعوا بمدقق الألوان (عمى الألوان والتباين) في الفاتح والغامق. أكتر من 3 سلاسل تتجمع في «أخرى». أحمر الشعلة مش لون سلسلة: للقيمة اللي محتاجة تصرف بس.
-- **الرياضة:** PlayerProfile.
-- **النماذج:** FormField.
-- **التنقل:** SideNav، TopBar، Tabs، BottomNav.
+- **الحضور:** QrScan (ورسالة الـ GPS المقفول)، AttendanceSheet (الحالات الخمسة)، WarningLetter.
+- **الأكاديمي:** TimetableBuilder (سحب + كشف التعارض)، AssignmentCard (وتمديد الموعد)، Gradebook، ExamSeating.
+- **القبول:** KanbanBoard (ونفسه للتوظيف)، ApplicantCard، ApplicationTracker.
+- **المالية:** Invoice (الأقساط وحالة الدفع)، Receipt، TransferReview («قيد المراجعة»)، CashClose.
+- **التواصل:** ChatThread (علامة القراية)، AnnouncementComposer (الجمهور بالعدد)، ConsentForm (رحلة أو نشر).
+- **الرياضة:** PlayerProfile، Bracket، LeagueTable، MatchCard (والتشكيلة)، TeamCard، JudgingForm، TrainingPlan، NutritionPlan (تحذير الحساسية).
+- **العيادة:** ClinicVisit، SportsClearance، StudentFlags («موقوف عن الاختبارات» وغيرها).
+- **الباص والمكتبة:** BusRoute («ركب / نزل»)، BookCard (الباركود).
+- **الموارد البشرية:** ContractAlerts (العقود وفترة التجربة). التوظيف بـ KanbanBoard.
+- **عام:** Calendar، IdCard (CR80 والرقمي)، PhotoAlbum (موافقة النشر)، Avatar، DescriptionList، Accordion.
 
-كل مكون ليه معاينة في الوضعين وإرشادات استخدام.
+**لسه:** نسخة SVG من الشعار بخلفية شفافة (مستنيينها من المدرسة)، والمرحلة الجاية: الموقع العام، لوحة المطوّرين وتشغيل الأقسام لكل مدرسة، وتطبيق Flutter.
+
+**المولّدات:** مكونات الـ MVP بتتولّد من `tools/gen_m1.py` لـ `gen_m5.py` (الأدوات المشتركة والأيقونات في `tools/kit.py`)، والمراجعة بـ `node tools/check.mjs <مجلد> <أسماء المكونات>` اللي بيصوّر كل مكوّن فاتح وغامق ويطلّع أخطاء الصفحة.
 
 ## قايمة المراجعة لأي شاشة
 

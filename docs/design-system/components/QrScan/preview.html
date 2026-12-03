@@ -1,0 +1,61 @@
+<!-- @dsCard group="الحضور" height=560 subtitle="مسح QR الحضور، ورسالة لو الـ GPS مقفول" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.b{font:500 14px/20px var(--font-sans);height:42px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,background .15s;color:var(--ink);background:transparent}
+.b:active{transform:translateY(1px)}
+.b.p{background:var(--action);color:var(--on-action);box-shadow:0 8px 20px -10px var(--action),inset 0 1px 0 rgba(255,255,255,.18)}.b.p:hover{background:var(--action-hover)}
+.b.s{background:var(--primary-tint);color:var(--primary)}
+.b.g{color:var(--primary)}.b.g:hover{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.b.d{background:var(--flame);color:var(--on-flame);box-shadow:0 8px 20px -10px var(--flame)}
+.b.o{background:var(--surface-card);border:1px solid var(--border);color:var(--ink)}
+.b.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.b.ic{width:42px;padding:0}.b.sm.ic{width:34px}
+.b[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.l{display:block;font:500 13px/18px var(--font-sans);margin-block-end:6px;color:var(--ink)}
+.i{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-card);color:var(--ink);padding:0 14px;font:400 14px var(--font-sans);box-shadow:inset 0 1px 2px rgba(15,27,61,.06);display:flex;align-items:center;gap:8px}
+.i:focus,.i.f{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in oklab,var(--focus) 30%,transparent)}
+.i::placeholder,.ph{color:var(--ink-muted)}
+.hint{display:flex;gap:6px;font-size:12px;line-height:18px;color:var(--ink-muted);margin-block-start:6px}.hint svg{width:15px;height:15px;margin-top:1px}
+.err .i{border-color:var(--flame);background:color-mix(in oklab,var(--flame-tint) 40%,var(--surface-card))}.err .hint{color:var(--flame-ink)}
+.bd{display:inline-flex;align-items:center;gap:6px;font:500 12px/18px var(--font-sans);padding:2px 10px 2px 12px;border-radius:var(--radius-pill);border:1px solid color-mix(in oklab,currentColor 18%,transparent);white-space:nowrap}
+.bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bd.ok{background:var(--success-tint);color:var(--success)}.bd.wr{background:var(--warning-tint);color:var(--warning)}.bd.fl{background:var(--flame-tint);color:var(--flame-ink)}.bd.gd{background:var(--gold-tint);color:var(--gold-ink)}.bd.pr{background:var(--primary-tint);color:var(--primary)}.bd.mu{background:color-mix(in oklab,var(--ink) 6%,transparent);color:var(--ink-muted)}
+.pad{padding:18px}
+.hd b{font:700 16px/24px var(--font-sans)}.hd small{font-size:12px;color:var(--ink-muted)}.hd .end{margin-inline-start:auto}
+.mu{color:var(--ink-muted)}.num{font-variant-numeric:tabular-nums}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--font-sans);background:var(--primary-tint);color:var(--primary)}
+.av.g{background:var(--gold);color:var(--on-gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(1.5);backdrop-filter:blur(var(--blur-lg)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pop{background:var(--surface-card)}}
+.ltr{direction:ltr}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ph{border-radius:30px;border:1px solid var(--glass-border);overflow:hidden;min-height:520px;position:relative;background:var(--surface-sidebar);color:var(--ink-sidebar)}
+.cam{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,color-mix(in oklab,var(--ink-sidebar) 14%,transparent),transparent 70%)}
+.vf{position:absolute;top:110px;left:50%;width:220px;height:220px;margin-left:-110px;border-radius:28px;box-shadow:0 0 0 999px color-mix(in oklab,var(--surface-sidebar) 55%,transparent)}
+.vf i{position:absolute;width:40px;height:40px;border:4px solid var(--gold)}
+.vf i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:28px}.vf i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-top-right-radius:28px}
+.vf i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-bottom-left-radius:28px}.vf i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-bottom-right-radius:28px}
+.vf .ln{position:absolute;inset-inline:16px;top:50%;height:2px;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:sc 2s ease-in-out infinite alternate}@keyframes sc{from{top:12%}to{top:88%}}
+.tp{position:absolute;top:18px;inset-inline:16px;display:flex;align-items:center;gap:10px}.tp b{font:700 16px var(--font-sans)}.tp small{display:block;font-size:12px;color:var(--ink-sidebar-muted)}
+.tp .b{margin-inline-start:auto;background:color-mix(in oklab,var(--ink-sidebar) 14%,transparent);color:var(--ink-sidebar)}
+.hint2{position:absolute;top:350px;inset-inline:0;text-align:center;font-size:14px;color:var(--ink-sidebar-muted)}
+.res{position:absolute;inset-inline:12px;bottom:12px;border-radius:22px;padding:14px;color:var(--ink);display:flex;gap:12px;align-items:center}
+.res .ic2{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--success-tint);color:var(--success)}
+.res b{display:block;font:700 15px var(--font-sans)}.res small{color:var(--ink-muted);font-size:12px}
+.gps{background:var(--surface-page);color:var(--ink);padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.gps .ic2{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--warning-tint);color:var(--warning);margin-bottom:12px}.gps .ic2 svg{width:30px;height:30px}
+.gps h3{margin:0 0 6px;font:700 18px/26px var(--font-sans)}.gps p{margin:0 0 16px;color:var(--ink-muted);font-size:14px;line-height:22px}
+.gps ol{text-align:start;font-size:14px;line-height:26px;margin:0 0 16px;padding-inline-start:20px}
+.gps .b{width:100%;margin-bottom:8px;height:48px}
+</style></head><body><div class="stage"><div class="g"><div class="ph"><div class="cam"></div><div class="vf"><i></i><i></i><i></i><i></i><span class="ln"></span></div><div class="tp"><div><b>حضور الحصة 1</b><small>10/أ · الطلاب بيعرضوا الكود</small></div><button class="b sm ic" aria-label="الفلاش"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1M12 20v1M3 12h1M20 12h1M5.6 5.6l.7.7M17.7 17.7l.7.7M5.6 18.4l.7-.7M17.7 6.3l.7-.7"/></svg></button></div><div class="hint2">وجّه الكاميرا على كود الطالب</div><div class="res glass" role="status"><span class="ic2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><div><b>يوسف أحمد — حاضر</b><small>8:02 ص · 18 من 26</small></div><span class="bd ok" style="margin-inline-start:auto">في المعاد</span></div></div><div class="ph gps"><span class="ic2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M9.3 4.6A7 7 0 0 1 19 10c0 1.6-.8 3.4-1.8 5M15 19.3A40 40 0 0 1 12 21s-7-6.2-7-11c0-.8.1-1.6.4-2.3"/></svg></span><h3>الموقع مقفول</h3><p>عشان نتأكد إنك جوه المدرسة لازم نعرف موقعك وقت المسح بس.</p><ol><li>افتح الإعدادات ← الخصوصية ← الموقع</li><li>اسمح لـ «O.I.S.» وقت الاستخدام</li><li>ارجع واضغط «جرّب تاني»</li></ol><button class="b p">جرّب تاني</button><button class="b g">تسجيل الحضور يدوي</button></div></div></div></body></html>

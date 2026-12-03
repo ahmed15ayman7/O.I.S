@@ -1,0 +1,53 @@
+<!-- @dsCard group="الصفحات" height=700 subtitle="بوابة ولي الأمر والطالب على الموبايل (PWA)" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.b{font:500 14px/20px var(--font-sans);height:42px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,background .15s;color:var(--ink);background:transparent}
+.b:active{transform:translateY(1px)}
+.b.p{background:var(--action);color:var(--on-action);box-shadow:0 8px 20px -10px var(--action),inset 0 1px 0 rgba(255,255,255,.18)}.b.p:hover{background:var(--action-hover)}
+.b.s{background:var(--primary-tint);color:var(--primary)}
+.b.g{color:var(--primary)}.b.g:hover{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.b.d{background:var(--flame);color:var(--on-flame);box-shadow:0 8px 20px -10px var(--flame)}
+.b.o{background:var(--surface-card);border:1px solid var(--border);color:var(--ink)}
+.b.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.b.ic{width:42px;padding:0}.b.sm.ic{width:34px}
+.b[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.l{display:block;font:500 13px/18px var(--font-sans);margin-block-end:6px;color:var(--ink)}
+.i{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-card);color:var(--ink);padding:0 14px;font:400 14px var(--font-sans);box-shadow:inset 0 1px 2px rgba(15,27,61,.06);display:flex;align-items:center;gap:8px}
+.i:focus,.i.f{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in oklab,var(--focus) 30%,transparent)}
+.i::placeholder,.ph{color:var(--ink-muted)}
+.hint{display:flex;gap:6px;font-size:12px;line-height:18px;color:var(--ink-muted);margin-block-start:6px}.hint svg{width:15px;height:15px;margin-top:1px}
+.err .i{border-color:var(--flame);background:color-mix(in oklab,var(--flame-tint) 40%,var(--surface-card))}.err .hint{color:var(--flame-ink)}
+.bd{display:inline-flex;align-items:center;gap:6px;font:500 12px/18px var(--font-sans);padding:2px 10px 2px 12px;border-radius:var(--radius-pill);border:1px solid color-mix(in oklab,currentColor 18%,transparent);white-space:nowrap}
+.bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bd.ok{background:var(--success-tint);color:var(--success)}.bd.wr{background:var(--warning-tint);color:var(--warning)}.bd.fl{background:var(--flame-tint);color:var(--flame-ink)}.bd.gd{background:var(--gold-tint);color:var(--gold-ink)}.bd.pr{background:var(--primary-tint);color:var(--primary)}.bd.mu{background:color-mix(in oklab,var(--ink) 6%,transparent);color:var(--ink-muted)}
+.pad{padding:18px}
+.hd b{font:700 16px/24px var(--font-sans)}.hd small{font-size:12px;color:var(--ink-muted)}.hd .end{margin-inline-start:auto}
+.mu{color:var(--ink-muted)}.num{font-variant-numeric:tabular-nums}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--font-sans);background:var(--primary-tint);color:var(--primary)}
+.av.g{background:var(--gold);color:var(--on-gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(1.5);backdrop-filter:blur(var(--blur-lg)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pop{background:var(--surface-card)}}
+.ltr{direction:ltr}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.ph{width:375px;margin:auto;min-height:660px;border-radius:36px;border:1px solid var(--glass-border);background:var(--surface-page);position:relative;overflow:hidden;padding:18px 16px 96px;font-size:16px;line-height:26px}
+.hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px}.hdr .t small{display:block;font-size:13px;color:var(--ink-muted);line-height:18px}.hdr .t b{font:700 20px/28px var(--font-sans)}
+.circ{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;margin-inline-start:auto;border:1px solid var(--glass-border);background:var(--glass)}
+.circ .dot{position:absolute;top:10px;inset-inline-end:11px;width:8px;height:8px;border-radius:50%;background:var(--flame);box-shadow:0 0 0 2px var(--surface-card)}
+.kids{display:flex;gap:8px;margin-bottom:14px}.kid{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 6px;padding-inline:6px 14px;border-radius:999px;border:1px solid var(--glass-border);font:500 14px var(--font-sans);background:var(--glass)}
+.kid .av{width:32px;height:32px;font-size:12px}.kid.on{background:var(--primary-tint);color:var(--primary);border-color:transparent}
+.cc{border-radius:var(--radius-xl);padding:16px;margin-bottom:12px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stat div{border-radius:14px;padding:10px 4px;background:color-mix(in oklab,var(--surface-card) 60%,transparent)}.stat b{display:block;font:700 20px/26px var(--font-sans)}.stat span{font-size:12px;color:var(--ink-muted)}
+.li{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--divider)}.li:last-child{border:0}.li .ico{width:22px;height:22px;color:var(--primary)}.li .x{flex:1}.li small{display:block;font-size:13px;color:var(--ink-muted);line-height:18px}
+.bn{position:absolute;inset-inline:12px;bottom:12px;border-radius:var(--radius-xl);display:flex;justify-content:space-around;padding:6px}
+.it{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:58px;min-height:52px;justify-content:center;font:500 11px/14px var(--font-sans);color:var(--ink-muted);border-radius:18px}.it svg{width:22px;height:22px}.it.on{color:var(--primary);background:color-mix(in oklab,var(--primary-tint) 85%,transparent)}
+</style></head><body><div class="stage"><div class="ph"><div class="hdr"><div class="t"><small>صباح الخير</small><b>أ. أحمد</b></div><span class="circ" aria-label="الإشعارات، فيه جديد"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="dot"></i></span></div><div class="kids" role="tablist" aria-label="الأبناء"><button class="kid on" role="tab" aria-selected="true"><span class="av g">ي</span>يوسف</button><button class="kid" role="tab" aria-selected="false"><span class="av">م</span>مريم</button></div><div class="cc glass"><div class="hd"><b>يوسف — 10/أ</b><span class="end bd ok">حاضر النهارده</span></div><div class="stat"><div><b class="num">96%</b><span>الحضور</span></div><div><b class="num">3.6</b><span>المعدل</span></div><div><b class="num">2</b><span>واجبات</span></div></div></div><div class="cc glass"><div class="li"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5M9 8h6"/></svg><div class="x">واجب الرياضيات<small>التسليم بكرة 8 م</small></div><span class="bd wr">مستني</span></div><div class="li"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2"/><path d="M15 10h6v4h-6a2 2 0 0 1 0-4z"/></svg><div class="x">القسط التاني<small>12,500 ج.م — قبل 15 ديسمبر</small></div><span class="bd pr">قريب</span></div><div class="li"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3M8 14.5h.01M16 14.5h.01"/></svg><div class="x">الباص 4<small>ركب 6:52 ص</small></div></div></div><nav class="bn glass" aria-label="التنقل"><a class="it on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5M10 20v-5h4v5"/></svg>الرئيسية</a><a class="it"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg>الحضور</a><a class="it"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5M9 8h6"/></svg>الدرجات</a><a class="it"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2"/><path d="M15 10h6v4h-6a2 2 0 0 1 0-4z"/></svg>المالية</a><a class="it"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18l-2 3V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2z"/><path d="M8 9h8M8 13h5"/></svg>الرسايل</a></nav></div></div></body></html>

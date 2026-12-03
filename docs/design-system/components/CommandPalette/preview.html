@@ -1,0 +1,61 @@
+<!-- @dsCard group="التنقل" height=470 subtitle="بحث سريع Ctrl K: صفحات، طلاب، إجراءات" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.b{font:500 14px/20px var(--font-sans);height:42px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,background .15s;color:var(--ink);background:transparent}
+.b:active{transform:translateY(1px)}
+.b.p{background:var(--action);color:var(--on-action);box-shadow:0 8px 20px -10px var(--action),inset 0 1px 0 rgba(255,255,255,.18)}.b.p:hover{background:var(--action-hover)}
+.b.s{background:var(--primary-tint);color:var(--primary)}
+.b.g{color:var(--primary)}.b.g:hover{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.b.d{background:var(--flame);color:var(--on-flame);box-shadow:0 8px 20px -10px var(--flame)}
+.b.o{background:var(--surface-card);border:1px solid var(--border);color:var(--ink)}
+.b.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.b.ic{width:42px;padding:0}.b.sm.ic{width:34px}
+.b[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.l{display:block;font:500 13px/18px var(--font-sans);margin-block-end:6px;color:var(--ink)}
+.i{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-card);color:var(--ink);padding:0 14px;font:400 14px var(--font-sans);box-shadow:inset 0 1px 2px rgba(15,27,61,.06);display:flex;align-items:center;gap:8px}
+.i:focus,.i.f{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in oklab,var(--focus) 30%,transparent)}
+.i::placeholder,.ph{color:var(--ink-muted)}
+.hint{display:flex;gap:6px;font-size:12px;line-height:18px;color:var(--ink-muted);margin-block-start:6px}.hint svg{width:15px;height:15px;margin-top:1px}
+.err .i{border-color:var(--flame);background:color-mix(in oklab,var(--flame-tint) 40%,var(--surface-card))}.err .hint{color:var(--flame-ink)}
+.bd{display:inline-flex;align-items:center;gap:6px;font:500 12px/18px var(--font-sans);padding:2px 10px 2px 12px;border-radius:var(--radius-pill);border:1px solid color-mix(in oklab,currentColor 18%,transparent);white-space:nowrap}
+.bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bd.ok{background:var(--success-tint);color:var(--success)}.bd.wr{background:var(--warning-tint);color:var(--warning)}.bd.fl{background:var(--flame-tint);color:var(--flame-ink)}.bd.gd{background:var(--gold-tint);color:var(--gold-ink)}.bd.pr{background:var(--primary-tint);color:var(--primary)}.bd.mu{background:color-mix(in oklab,var(--ink) 6%,transparent);color:var(--ink-muted)}
+.pad{padding:18px}
+.hd b{font:700 16px/24px var(--font-sans)}.hd small{font-size:12px;color:var(--ink-muted)}.hd .end{margin-inline-start:auto}
+.mu{color:var(--ink-muted)}.num{font-variant-numeric:tabular-nums}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--font-sans);background:var(--primary-tint);color:var(--primary)}
+.av.g{background:var(--gold);color:var(--on-gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(1.5);backdrop-filter:blur(var(--blur-lg)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pop{background:var(--surface-card)}}
+.ltr{direction:ltr}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.mn{padding:6px;min-width:220px}
+.mi{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:10px;font-size:14px;color:var(--ink);cursor:pointer}
+.mi .ico{color:var(--ink-muted)}.mi kbd{margin-inline-start:auto;font:500 11px var(--font-sans);color:var(--ink-muted);direction:ltr}
+.mi:hover,.mi.act{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.mi.dg,.mi.dg .ico{color:var(--flame-ink)}
+.mi[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.sep{height:1px;background:var(--divider);margin:6px 4px}
+.mh{font-size:11px;color:var(--ink-muted);padding:6px 10px 2px}
+
+.o{position:relative;min-height:430px;border-radius:var(--radius-lg);overflow:hidden;display:flex;justify-content:center;padding-top:28px}
+.sc{position:absolute;inset:0;background:var(--scrim);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cp{position:relative;width:100%;max-width:560px;align-self:flex-start;border-radius:var(--radius-xl);box-shadow:var(--shadow-float),inset 0 1px 0 var(--glass-highlight)}
+.q{display:flex;align-items:center;gap:10px;height:56px;padding:0 18px;border-bottom:1px solid var(--divider);font-size:16px}
+.q .ico{width:20px;height:20px;color:var(--ink-muted)}.q kbd{margin-inline-start:auto;font:500 11px var(--font-sans);border:1px solid var(--border);border-radius:6px;padding:1px 6px;color:var(--ink-muted)}
+.res{padding:6px 8px 8px}
+.mi small{color:var(--ink-muted);font-size:12px;margin-inline-start:6px}
+.mi .av{width:26px;height:26px;font-size:11px}
+.ft{display:flex;gap:14px;padding:8px 16px;border-top:1px solid var(--divider);font-size:11px;color:var(--ink-muted)}.ft kbd{font:500 10px var(--font-sans);border:1px solid var(--border);border-radius:4px;padding:0 4px}
+mark{background:var(--gold-tint);color:var(--gold-ink);border-radius:4px;padding:0 2px}
+</style></head><body><div class="stage"><div class="o"><div class="sc"></div><div class="cp glass" role="dialog" aria-modal="true" aria-label="بحث سريع"><div class="q"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>حض</span><kbd>Esc</kbd></div><div class="res" role="listbox"><div class="mh">صفحات</div><div class="mi act" role="option"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg><span><mark>حض</mark>ور اليوم</span><small>الحضور</small><kbd>↵</kbd></div><div class="mi" role="option"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M3 20h18"/></svg><span>تقرير ال<mark>حض</mark>ور الشهري</span><small>التقارير</small></div><div class="mh">إجراءات</div><div class="mi" role="option"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>تسجيل <mark>حض</mark>ور حصة</span></div><div class="mi" role="option"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span>طلب إذن <mark>حض</mark>ور متأخر</span></div><div class="mh">طلاب</div><div class="mi" role="option"><span class="av">ح</span><span><mark>حس</mark>ام <mark>حض</mark>ري</span><small>8/ب</small></div></div><div class="ft"><span><kbd>↑↓</kbd> تنقل</span><span><kbd>↵</kbd> فتح</span><span><kbd>Ctrl K</kbd> فتح وقفل</span></div></div></div></div></body></html>

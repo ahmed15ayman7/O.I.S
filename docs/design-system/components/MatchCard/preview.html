@@ -1,0 +1,57 @@
+<!-- @dsCard group="الرياضة" height=470 subtitle="كارت المباراة والتشكيلة" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.b{font:500 14px/20px var(--font-sans);height:42px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,background .15s;color:var(--ink);background:transparent}
+.b:active{transform:translateY(1px)}
+.b.p{background:var(--action);color:var(--on-action);box-shadow:0 8px 20px -10px var(--action),inset 0 1px 0 rgba(255,255,255,.18)}.b.p:hover{background:var(--action-hover)}
+.b.s{background:var(--primary-tint);color:var(--primary)}
+.b.g{color:var(--primary)}.b.g:hover{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.b.d{background:var(--flame);color:var(--on-flame);box-shadow:0 8px 20px -10px var(--flame)}
+.b.o{background:var(--surface-card);border:1px solid var(--border);color:var(--ink)}
+.b.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.b.ic{width:42px;padding:0}.b.sm.ic{width:34px}
+.b[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.l{display:block;font:500 13px/18px var(--font-sans);margin-block-end:6px;color:var(--ink)}
+.i{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-card);color:var(--ink);padding:0 14px;font:400 14px var(--font-sans);box-shadow:inset 0 1px 2px rgba(15,27,61,.06);display:flex;align-items:center;gap:8px}
+.i:focus,.i.f{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in oklab,var(--focus) 30%,transparent)}
+.i::placeholder,.ph{color:var(--ink-muted)}
+.hint{display:flex;gap:6px;font-size:12px;line-height:18px;color:var(--ink-muted);margin-block-start:6px}.hint svg{width:15px;height:15px;margin-top:1px}
+.err .i{border-color:var(--flame);background:color-mix(in oklab,var(--flame-tint) 40%,var(--surface-card))}.err .hint{color:var(--flame-ink)}
+.bd{display:inline-flex;align-items:center;gap:6px;font:500 12px/18px var(--font-sans);padding:2px 10px 2px 12px;border-radius:var(--radius-pill);border:1px solid color-mix(in oklab,currentColor 18%,transparent);white-space:nowrap}
+.bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bd.ok{background:var(--success-tint);color:var(--success)}.bd.wr{background:var(--warning-tint);color:var(--warning)}.bd.fl{background:var(--flame-tint);color:var(--flame-ink)}.bd.gd{background:var(--gold-tint);color:var(--gold-ink)}.bd.pr{background:var(--primary-tint);color:var(--primary)}.bd.mu{background:color-mix(in oklab,var(--ink) 6%,transparent);color:var(--ink-muted)}
+.pad{padding:18px}
+.hd b{font:700 16px/24px var(--font-sans)}.hd small{font-size:12px;color:var(--ink-muted)}.hd .end{margin-inline-start:auto}
+.mu{color:var(--ink-muted)}.num{font-variant-numeric:tabular-nums}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--font-sans);background:var(--primary-tint);color:var(--primary)}
+.av.g{background:var(--gold);color:var(--on-gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(1.5);backdrop-filter:blur(var(--blur-lg)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pop{background:var(--surface-card)}}
+.ltr{direction:ltr}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.c{border-radius:var(--radius-xl);padding:16px}
+.sc{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center;padding:6px 0 12px;border-bottom:1px solid var(--divider)}
+.lg{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin:0 auto 6px;color:var(--surface-card)}.lg svg{width:28px;height:28px}
+.sc b{font:700 14px var(--font-sans)}
+.res{font:700 32px/38px var(--font-sans);font-variant-numeric:tabular-nums;direction:ltr}.res small{display:block;font:500 11px var(--font-sans);color:var(--ink-muted)}
+.ev{display:flex;flex-direction:column;gap:6px;padding-top:10px;font-size:13px}.ev div{display:flex;gap:8px;align-items:center}.ev .t{font-variant-numeric:tabular-nums;color:var(--ink-muted);min-width:30px}.ev svg{width:15px;height:15px}
+.yc{width:10px;height:14px;border-radius:2px;background:var(--warning);display:inline-block}
+.pitch{position:relative;aspect-ratio:3/4;border-radius:18px;background:color-mix(in oklab,var(--success) 16%,var(--surface-card));border:1.5px solid color-mix(in oklab,var(--success) 35%,transparent);overflow:hidden}
+.pitch::before{content:"";position:absolute;inset-inline:0;top:50%;height:1.5px;background:color-mix(in oklab,var(--success) 35%,transparent)}
+.pitch::after{content:"";position:absolute;top:50%;left:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:1.5px solid color-mix(in oklab,var(--success) 35%,transparent)}
+.pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font:500 10px var(--font-sans);z-index:1;white-space:nowrap}
+.pl i{width:30px;height:30px;border-radius:50%;background:var(--chart-1);color:var(--surface-card);display:grid;place-items:center;font:700 12px var(--font-sans);font-style:normal;box-shadow:0 0 0 2px var(--surface-card)}
+.pl.c i{background:var(--gold);color:var(--on-gold)}
+.subs{font-size:12px;color:var(--ink-muted);margin-top:10px}
+</style></head><body><div class="stage"><div class="g"><div class="c glass"><div class="hd"><b>نص النهائي — كأس المدرسة</b><span class="end bd ok">انتهت</span></div><div class="sc"><div><span class="lg" style="background:var(--chart-1)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span><b>النسور</b></div><div class="res">2 - 1<small>الشوط الأول 1-0</small></div><div><span class="lg" style="background:var(--chart-2)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span><b>الأسود</b></div></div><div class="ev"><div><span class="t">23'</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10zM12 7V3M16 10l4-1M14.5 14.5L17 18M9.5 14.5L7 18M8 10L4 9"/></svg>عمر خالد (النسور)</div><div><span class="t">51'</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10zM12 7V3M16 10l4-1M14.5 14.5L17 18M9.5 14.5L7 18M8 10L4 9"/></svg>كريم حسن (الأسود)</div><div><span class="t">64'</span><span class="yc" aria-label="كارت أصفر"></span>زياد سامي (النسور)</div><div><span class="t">78'</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10zM12 7V3M16 10l4-1M14.5 14.5L17 18M9.5 14.5L7 18M8 10L4 9"/></svg>يوسف أحمد (النسور)</div></div><div class="row" style="margin-top:12px"><span class="mu" style="font-size:12px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> ملعب المدرسة · 3 ديسمبر 4 م</span></div></div><div class="c glass"><div class="hd"><b>تشكيلة النسور</b><small class="end">4-3-3</small></div><div class="pitch" role="img" aria-label="التشكيلة: 11 لاعب"><span class="pl" style="left:50%;top:90%"><i>1</i>مالك</span><span class="pl" style="left:18%;top:72%"><i>2</i>آدم</span><span class="pl" style="left:40%;top:75%"><i>4</i>سليم</span><span class="pl" style="left:60%;top:75%"><i>5</i>نور</span><span class="pl" style="left:82%;top:72%"><i>3</i>ريان</span><span class="pl" style="left:28%;top:52%"><i>8</i>زياد</span><span class="pl c" style="left:50%;top:56%"><i>6</i>يوسف</span><span class="pl" style="left:72%;top:52%"><i>10</i>عمر</span><span class="pl" style="left:22%;top:26%"><i>7</i>كريم</span><span class="pl" style="left:50%;top:20%"><i>9</i>آسر</span><span class="pl" style="left:78%;top:26%"><i>11</i>جاد</span></div><div class="subs">الاحتياطي: 12 تيم، 14 فارس، 15 حمزة · الكابتن بالذهبي</div></div></div></div></body></html>

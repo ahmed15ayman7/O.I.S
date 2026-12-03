@@ -1,0 +1,58 @@
+<!-- @dsCard group="التواصل" height=540 subtitle="موافقة ولي الأمر على رحلة أو نشر صور" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.b{font:500 14px/20px var(--font-sans);height:42px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,background .15s;color:var(--ink);background:transparent}
+.b:active{transform:translateY(1px)}
+.b.p{background:var(--action);color:var(--on-action);box-shadow:0 8px 20px -10px var(--action),inset 0 1px 0 rgba(255,255,255,.18)}.b.p:hover{background:var(--action-hover)}
+.b.s{background:var(--primary-tint);color:var(--primary)}
+.b.g{color:var(--primary)}.b.g:hover{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.b.d{background:var(--flame);color:var(--on-flame);box-shadow:0 8px 20px -10px var(--flame)}
+.b.o{background:var(--surface-card);border:1px solid var(--border);color:var(--ink)}
+.b.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.b.ic{width:42px;padding:0}.b.sm.ic{width:34px}
+.b[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.l{display:block;font:500 13px/18px var(--font-sans);margin-block-end:6px;color:var(--ink)}
+.i{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-card);color:var(--ink);padding:0 14px;font:400 14px var(--font-sans);box-shadow:inset 0 1px 2px rgba(15,27,61,.06);display:flex;align-items:center;gap:8px}
+.i:focus,.i.f{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in oklab,var(--focus) 30%,transparent)}
+.i::placeholder,.ph{color:var(--ink-muted)}
+.hint{display:flex;gap:6px;font-size:12px;line-height:18px;color:var(--ink-muted);margin-block-start:6px}.hint svg{width:15px;height:15px;margin-top:1px}
+.err .i{border-color:var(--flame);background:color-mix(in oklab,var(--flame-tint) 40%,var(--surface-card))}.err .hint{color:var(--flame-ink)}
+.bd{display:inline-flex;align-items:center;gap:6px;font:500 12px/18px var(--font-sans);padding:2px 10px 2px 12px;border-radius:var(--radius-pill);border:1px solid color-mix(in oklab,currentColor 18%,transparent);white-space:nowrap}
+.bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bd.ok{background:var(--success-tint);color:var(--success)}.bd.wr{background:var(--warning-tint);color:var(--warning)}.bd.fl{background:var(--flame-tint);color:var(--flame-ink)}.bd.gd{background:var(--gold-tint);color:var(--gold-ink)}.bd.pr{background:var(--primary-tint);color:var(--primary)}.bd.mu{background:color-mix(in oklab,var(--ink) 6%,transparent);color:var(--ink-muted)}
+.pad{padding:18px}
+.hd b{font:700 16px/24px var(--font-sans)}.hd small{font-size:12px;color:var(--ink-muted)}.hd .end{margin-inline-start:auto}
+.mu{color:var(--ink-muted)}.num{font-variant-numeric:tabular-nums}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--font-sans);background:var(--primary-tint);color:var(--primary)}
+.av.g{background:var(--gold);color:var(--on-gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(1.5);backdrop-filter:blur(var(--blur-lg)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pop{background:var(--surface-card)}}
+.ltr{direction:ltr}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.ph{border-radius:30px;border:1px solid var(--glass-border);padding:16px;background:var(--surface-page);font-size:15px;line-height:24px}
+.hdr{display:flex;gap:10px;align-items:center;margin-bottom:12px}.hdr .ic2{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--gold-tint);color:var(--gold-ink)}
+.hdr b{display:block;font:700 16px/22px var(--font-sans)}.hdr small{font-size:12px;color:var(--ink-muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0 0 12px}.kv dt{color:var(--ink-muted)}.kv dd{margin:0}
+.ch{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.op{display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;border:1.5px solid var(--border);background:var(--surface-card);font-size:14px}
+.op .r{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border-strong);flex:none}
+.op.on{border-color:var(--action);background:color-mix(in oklab,var(--primary-tint) 55%,var(--surface-card))}.op.on .r{border:6px solid var(--action)}
+.sig{font-size:12px;color:var(--ink-muted);margin-bottom:10px;display:flex;gap:6px}.sig svg{width:15px;height:15px}
+.ph .b{width:100%;height:48px}
+.c{border-radius:var(--radius-xl);padding:16px}
+.pr{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}.pr b{font-variant-numeric:tabular-nums}
+.pb{height:10px;border-radius:10px;background:color-mix(in oklab,var(--ink) 8%,transparent);display:flex;overflow:hidden;gap:2px;margin-bottom:8px}
+.lg{display:flex;gap:12px;font-size:12px;color:var(--ink-muted);margin-bottom:12px}.lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:4px}
+.rw{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--divider);font-size:13px}.rw:last-child{border:0}.rw .bd{margin-inline-start:auto}.rw .av{width:28px;height:28px;font-size:11px}
+</style></head><body><div class="stage"><div class="g"><div class="ph"><div class="hdr"><span class="ic2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3M8 14.5h.01M16 14.5h.01"/></svg></span><div><b>موافقة على رحلة الأقصر</b><small>يوسف · آخر ميعاد 10 يناير</small></div></div><dl class="kv"><dt>المواعيد</dt><dd>20 – 22 يناير</dd><dt>التكلفة</dt><dd>4,500 ج.م (بتتضاف للفاتورة)</dd><dt>المشرفين</dt><dd>أ. نادر، أ. دينا</dd></dl><div class="ch" role="radiogroup" aria-label="القرار"><div class="op on" role="radio" aria-checked="true"><span class="r"></span>موافق إن يوسف يشترك</div><div class="op" role="radio" aria-checked="false"><span class="r"></span>مش موافق</div></div><div class="sig"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>موافقتك بتتسجل باسمك (أحمد محمد) والوقت، وتقدر تلغيها لحد 10 يناير.</div><button class="b p">تأكيد الموافقة</button></div><div class="c glass"><div class="hd"><b>متابعة الموافقات — رحلة الأقصر</b></div><div class="pr"><span>ردّوا</span><b>71 من 96</b></div><div class="pb" role="img" aria-label="64 وافق، 7 رفض، 25 لسه"><i style="width:67%;background:var(--success)"></i><i style="width:7%;background:var(--flame)"></i></div><div class="lg"><span><i style="background:var(--success)"></i>وافق 64</span><span><i style="background:var(--flame)"></i>رفض 7</span><span><i style="background:color-mix(in oklab,var(--ink) 15%,transparent)"></i>لسه 25</span></div><div class="rw"><span class="av">ي</span>يوسف أحمد<span class="bd ok">وافق</span></div><div class="rw"><span class="av">ل</span>ليلى ماجد<span class="bd fl">رفض</span></div><div class="rw"><span class="av">ز</span>زياد سامي<span class="bd mu">لسه</span></div><button class="b s sm" style="margin-top:10px"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>تذكير الـ 25</button></div></div></div></body></html>

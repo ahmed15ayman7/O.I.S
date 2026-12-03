@@ -1,0 +1,54 @@
+<!-- @dsCard group="عام" height=560 subtitle="تقويم شهري وأسبوعي: إجازات، امتحانات، أحداث" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.b{font:500 14px/20px var(--font-sans);height:42px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,background .15s;color:var(--ink);background:transparent}
+.b:active{transform:translateY(1px)}
+.b.p{background:var(--action);color:var(--on-action);box-shadow:0 8px 20px -10px var(--action),inset 0 1px 0 rgba(255,255,255,.18)}.b.p:hover{background:var(--action-hover)}
+.b.s{background:var(--primary-tint);color:var(--primary)}
+.b.g{color:var(--primary)}.b.g:hover{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.b.d{background:var(--flame);color:var(--on-flame);box-shadow:0 8px 20px -10px var(--flame)}
+.b.o{background:var(--surface-card);border:1px solid var(--border);color:var(--ink)}
+.b.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.b.ic{width:42px;padding:0}.b.sm.ic{width:34px}
+.b[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.l{display:block;font:500 13px/18px var(--font-sans);margin-block-end:6px;color:var(--ink)}
+.i{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-card);color:var(--ink);padding:0 14px;font:400 14px var(--font-sans);box-shadow:inset 0 1px 2px rgba(15,27,61,.06);display:flex;align-items:center;gap:8px}
+.i:focus,.i.f{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in oklab,var(--focus) 30%,transparent)}
+.i::placeholder,.ph{color:var(--ink-muted)}
+.hint{display:flex;gap:6px;font-size:12px;line-height:18px;color:var(--ink-muted);margin-block-start:6px}.hint svg{width:15px;height:15px;margin-top:1px}
+.err .i{border-color:var(--flame);background:color-mix(in oklab,var(--flame-tint) 40%,var(--surface-card))}.err .hint{color:var(--flame-ink)}
+.bd{display:inline-flex;align-items:center;gap:6px;font:500 12px/18px var(--font-sans);padding:2px 10px 2px 12px;border-radius:var(--radius-pill);border:1px solid color-mix(in oklab,currentColor 18%,transparent);white-space:nowrap}
+.bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bd.ok{background:var(--success-tint);color:var(--success)}.bd.wr{background:var(--warning-tint);color:var(--warning)}.bd.fl{background:var(--flame-tint);color:var(--flame-ink)}.bd.gd{background:var(--gold-tint);color:var(--gold-ink)}.bd.pr{background:var(--primary-tint);color:var(--primary)}.bd.mu{background:color-mix(in oklab,var(--ink) 6%,transparent);color:var(--ink-muted)}
+.pad{padding:18px}
+.hd b{font:700 16px/24px var(--font-sans)}.hd small{font-size:12px;color:var(--ink-muted)}.hd .end{margin-inline-start:auto}
+.mu{color:var(--ink-muted)}.num{font-variant-numeric:tabular-nums}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--font-sans);background:var(--primary-tint);color:var(--primary)}
+.av.g{background:var(--gold);color:var(--on-gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(1.5);backdrop-filter:blur(var(--blur-lg)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pop{background:var(--surface-card)}}
+.ltr{direction:ltr}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.c{border-radius:var(--radius-xl);padding:14px 16px}
+.tl{display:flex;align-items:center;gap:8px;margin-bottom:10px}.tl b{font:700 16px var(--font-sans)}
+.seg{display:flex;padding:3px;border-radius:12px;background:color-mix(in oklab,var(--ink) 5%,transparent);margin-inline-start:auto}.seg button{height:30px;padding:0 12px;border:0;border-radius:9px;background:transparent;font:500 12px var(--font-sans);color:var(--ink-muted)}.seg .on{background:var(--surface-card);color:var(--ink);box-shadow:var(--shadow-card)}
+.dw,.gr{display:grid;grid-template-columns:repeat(7,1fr)}.dw span{font-size:11px;color:var(--ink-muted);padding:4px 6px}
+.gr{gap:4px}
+.d{min-height:66px;border-radius:12px;padding:4px 5px;display:flex;flex-direction:column;gap:2px;background:color-mix(in oklab,var(--surface-card) 55%,transparent);border:1px solid var(--glass-border)}
+.d.o{background:transparent;border-color:transparent}.d.we{background:color-mix(in oklab,var(--ink) 3%,transparent)}.d.we .n{color:var(--ink-muted)}
+.d .n{font:500 12px var(--font-sans);font-variant-numeric:tabular-nums}
+.d.td .n{width:22px;height:22px;border-radius:50%;background:var(--action);color:var(--on-action);display:grid;place-items:center}
+.e{font:500 10px/15px var(--font-sans);padding:0 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-inline-start:2px solid currentColor}
+.e.pr{background:var(--primary-tint);color:var(--primary)}.e.gd{background:var(--gold-tint);color:var(--gold-ink)}.e.wr{background:var(--warning-tint);color:var(--warning)}.e.fl{background:var(--flame-tint);color:var(--flame-ink)}.e.ok{background:var(--success-tint);color:var(--success)}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--ink-muted);margin-top:10px}.lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:4px}
+</style></head><body><div class="stage"><div class="c glass"><div class="tl"><button class="b g sm ic" aria-label="الشهر اللي فات"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><b>ديسمبر 2026</b><button class="b g sm ic" aria-label="الشهر الجاي"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="b s sm">النهارده</button><div class="seg" role="tablist"><button role="tab">يوم</button><button role="tab">أسبوع</button><button class="on" role="tab" aria-selected="true">شهر</button><button role="tab">قايمة</button></div></div><div class="dw"><span>السبت</span><span>الأحد</span><span>الاتنين</span><span>التلات</span><span>الأربع</span><span>الخميس</span><span>الجمعة</span></div><div class="gr"><div class="d o"></div><div class="d o"></div><div class="d o"></div><div class="d"><span class="n">1</span></div><div class="d"><span class="n">2</span></div><div class="d td"><span class="n">3</span><span class="e pr">اجتماع أولياء الأمور</span></div><div class="d we"><span class="n">4</span></div><div class="d we"><span class="n">5</span></div><div class="d"><span class="n">6</span></div><div class="d"><span class="n">7</span></div><div class="d"><span class="n">8</span></div><div class="d"><span class="n">9</span></div><div class="d"><span class="n">10</span><span class="e gd">بطولة U14</span></div><div class="d we"><span class="n">11</span></div><div class="d we"><span class="n">12</span></div><div class="d"><span class="n">13</span></div><div class="d"><span class="n">14</span><span class="e wr">إجازة م. سامح</span></div><div class="d"><span class="n">15</span><span class="e wr">إجازة م. سامح</span></div><div class="d"><span class="n">16</span><span class="e wr">إجازة م. سامح</span></div><div class="d"><span class="n">17</span></div><div class="d we"><span class="n">18</span></div><div class="d we"><span class="n">19</span></div><div class="d"><span class="n">20</span><span class="e fl">امتحان رياضيات</span></div><div class="d"><span class="n">21</span><span class="e fl">امتحان علوم</span><span class="e pr">رحلة</span></div><div class="d"><span class="n">22</span></div><div class="d"><span class="n">23</span></div><div class="d"><span class="n">24</span></div><div class="d we"><span class="n">25</span><span class="e ok">إجازة رسمية</span></div><div class="d we"><span class="n">26</span></div><div class="d"><span class="n">27</span></div><div class="d"><span class="n">28</span></div><div class="d"><span class="n">29</span></div><div class="d"><span class="n">30</span></div><div class="d"><span class="n">31</span><span class="e ok">آخر يوم ترم</span></div><div class="d o"></div></div><div class="lg"><span><i style="background:var(--flame)"></i>امتحانات</span><span><i style="background:var(--success)"></i>إجازات رسمية</span><span><i style="background:var(--warning)"></i>إجازات الموظفين</span><span><i style="background:var(--gold)"></i>رياضة</span><span><i style="background:var(--primary)"></i>أحداث</span></div></div></div></body></html>

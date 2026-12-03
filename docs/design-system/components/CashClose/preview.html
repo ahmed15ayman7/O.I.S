@@ -1,0 +1,54 @@
+<!-- @dsCard group="المالية" height=470 subtitle="إقفال الخزنة اليومي: المتوقع والفعلي والفرق" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.b{font:500 14px/20px var(--font-sans);height:42px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,background .15s;color:var(--ink);background:transparent}
+.b:active{transform:translateY(1px)}
+.b.p{background:var(--action);color:var(--on-action);box-shadow:0 8px 20px -10px var(--action),inset 0 1px 0 rgba(255,255,255,.18)}.b.p:hover{background:var(--action-hover)}
+.b.s{background:var(--primary-tint);color:var(--primary)}
+.b.g{color:var(--primary)}.b.g:hover{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.b.d{background:var(--flame);color:var(--on-flame);box-shadow:0 8px 20px -10px var(--flame)}
+.b.o{background:var(--surface-card);border:1px solid var(--border);color:var(--ink)}
+.b.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.b.ic{width:42px;padding:0}.b.sm.ic{width:34px}
+.b[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.l{display:block;font:500 13px/18px var(--font-sans);margin-block-end:6px;color:var(--ink)}
+.i{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-card);color:var(--ink);padding:0 14px;font:400 14px var(--font-sans);box-shadow:inset 0 1px 2px rgba(15,27,61,.06);display:flex;align-items:center;gap:8px}
+.i:focus,.i.f{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in oklab,var(--focus) 30%,transparent)}
+.i::placeholder,.ph{color:var(--ink-muted)}
+.hint{display:flex;gap:6px;font-size:12px;line-height:18px;color:var(--ink-muted);margin-block-start:6px}.hint svg{width:15px;height:15px;margin-top:1px}
+.err .i{border-color:var(--flame);background:color-mix(in oklab,var(--flame-tint) 40%,var(--surface-card))}.err .hint{color:var(--flame-ink)}
+.bd{display:inline-flex;align-items:center;gap:6px;font:500 12px/18px var(--font-sans);padding:2px 10px 2px 12px;border-radius:var(--radius-pill);border:1px solid color-mix(in oklab,currentColor 18%,transparent);white-space:nowrap}
+.bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bd.ok{background:var(--success-tint);color:var(--success)}.bd.wr{background:var(--warning-tint);color:var(--warning)}.bd.fl{background:var(--flame-tint);color:var(--flame-ink)}.bd.gd{background:var(--gold-tint);color:var(--gold-ink)}.bd.pr{background:var(--primary-tint);color:var(--primary)}.bd.mu{background:color-mix(in oklab,var(--ink) 6%,transparent);color:var(--ink-muted)}
+.pad{padding:18px}
+.hd b{font:700 16px/24px var(--font-sans)}.hd small{font-size:12px;color:var(--ink-muted)}.hd .end{margin-inline-start:auto}
+.mu{color:var(--ink-muted)}.num{font-variant-numeric:tabular-nums}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--font-sans);background:var(--primary-tint);color:var(--primary)}
+.av.g{background:var(--gold);color:var(--on-gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(1.5);backdrop-filter:blur(var(--blur-lg)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pop{background:var(--surface-card)}}
+.ltr{direction:ltr}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.g{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
+.c{border-radius:var(--radius-xl);padding:16px}
+.ln{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--divider);font-size:13px}.ln:last-child{border:0}.ln .num{font-weight:500}
+.ln small{color:var(--ink-muted);font-size:12px;margin-inline-start:4px}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tot div{border-radius:14px;padding:10px;background:color-mix(in oklab,var(--ink) 4%,transparent)}.tot span{display:block;font-size:11px;color:var(--ink-muted)}.tot b{font:700 18px/24px var(--font-sans);font-variant-numeric:tabular-nums}
+.tot .df{background:var(--flame-tint)}.tot .df b{color:var(--flame-ink)}
+.den{display:grid;grid-template-columns:auto 70px 1fr;gap:6px 10px;align-items:center;font-size:13px}
+.den .i{height:34px;padding:0 8px;justify-content:center;font-variant-numeric:tabular-nums}
+.den .num{text-align:end;color:var(--ink-muted)}
+.ac{display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--divider)}.ac .sp{flex:1}
+.err2 .i{border-color:var(--flame)}
+</style></head><body><div class="stage"><div class="g"><div class="c glass"><div class="hd"><b>إقفال الخزنة الرئيسية</b><small>الخميس 3 ديسمبر · سارة محمود</small><span class="end bd wr">مفتوحة</span></div><div class="ln"><span>رصيد أول اليوم</span><span class="num">5,000</span></div><div class="ln"><span>تحصيل نقدي<small>23 إيصال</small></span><span class="num">186,300</span></div><div class="ln"><span>مصروفات نثرية<small>3 أذون</small></span><span class="num">−1,250</span></div><div class="ln"><span>توريد للبنك</span><span class="num">−150,000</span></div><div class="tot"><div><span>المتوقع</span><b>40,050</b></div><div><span>الفعلي (العد)</span><b>39,850</b></div><div class="df"><span>الفرق</span><b>−200</b></div></div></div><div class="c glass"><div class="hd"><b>عد النقدية</b></div><div class="den"><span>200 ج.م ×</span><span class="i">150</span><span class="num">30,000</span><span>100 ج.م ×</span><span class="i">85</span><span class="num">8,500</span><span>50 ج.م ×</span><span class="i">26</span><span class="num">1,300</span><span>20 ج.م ×</span><span class="i">15</span><span class="num">300</span><span>10 ج.م ×</span><span class="i">10</span><span class="num">100</span></div><div class="err" style="margin-top:12px"><label class="l">سبب الفرق <span style="color:var(--flame)">*</span></label><div class="i ph">اكتب سبب العجز…</div><div class="hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>فيه عجز 200 ج.م؛ السبب إجباري قبل الإقفال.</div></div><div class="ac"><span class="sp"></span><button class="b s sm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>طباعة المحضر</button><button class="b p sm" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>إقفال الخزنة</button></div></div></div></div></body></html>

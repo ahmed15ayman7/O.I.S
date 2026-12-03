@@ -1,0 +1,58 @@
+<!-- @dsCard group="التواصل" height=520 subtitle="إنشاء إعلان واختيار الجمهور بالعدد" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.b{font:500 14px/20px var(--font-sans);height:42px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,background .15s;color:var(--ink);background:transparent}
+.b:active{transform:translateY(1px)}
+.b.p{background:var(--action);color:var(--on-action);box-shadow:0 8px 20px -10px var(--action),inset 0 1px 0 rgba(255,255,255,.18)}.b.p:hover{background:var(--action-hover)}
+.b.s{background:var(--primary-tint);color:var(--primary)}
+.b.g{color:var(--primary)}.b.g:hover{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.b.d{background:var(--flame);color:var(--on-flame);box-shadow:0 8px 20px -10px var(--flame)}
+.b.o{background:var(--surface-card);border:1px solid var(--border);color:var(--ink)}
+.b.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.b.ic{width:42px;padding:0}.b.sm.ic{width:34px}
+.b[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.l{display:block;font:500 13px/18px var(--font-sans);margin-block-end:6px;color:var(--ink)}
+.i{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-card);color:var(--ink);padding:0 14px;font:400 14px var(--font-sans);box-shadow:inset 0 1px 2px rgba(15,27,61,.06);display:flex;align-items:center;gap:8px}
+.i:focus,.i.f{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in oklab,var(--focus) 30%,transparent)}
+.i::placeholder,.ph{color:var(--ink-muted)}
+.hint{display:flex;gap:6px;font-size:12px;line-height:18px;color:var(--ink-muted);margin-block-start:6px}.hint svg{width:15px;height:15px;margin-top:1px}
+.err .i{border-color:var(--flame);background:color-mix(in oklab,var(--flame-tint) 40%,var(--surface-card))}.err .hint{color:var(--flame-ink)}
+.bd{display:inline-flex;align-items:center;gap:6px;font:500 12px/18px var(--font-sans);padding:2px 10px 2px 12px;border-radius:var(--radius-pill);border:1px solid color-mix(in oklab,currentColor 18%,transparent);white-space:nowrap}
+.bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bd.ok{background:var(--success-tint);color:var(--success)}.bd.wr{background:var(--warning-tint);color:var(--warning)}.bd.fl{background:var(--flame-tint);color:var(--flame-ink)}.bd.gd{background:var(--gold-tint);color:var(--gold-ink)}.bd.pr{background:var(--primary-tint);color:var(--primary)}.bd.mu{background:color-mix(in oklab,var(--ink) 6%,transparent);color:var(--ink-muted)}
+.pad{padding:18px}
+.hd b{font:700 16px/24px var(--font-sans)}.hd small{font-size:12px;color:var(--ink-muted)}.hd .end{margin-inline-start:auto}
+.mu{color:var(--ink-muted)}.num{font-variant-numeric:tabular-nums}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--font-sans);background:var(--primary-tint);color:var(--primary)}
+.av.g{background:var(--gold);color:var(--on-gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(1.5);backdrop-filter:blur(var(--blur-lg)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pop{background:var(--surface-card)}}
+.ltr{direction:ltr}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.g{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:start}
+.c{border-radius:var(--radius-xl);padding:16px}
+.f{margin-bottom:12px}
+textarea.i{height:100px;padding:10px 14px;line-height:22px;resize:none}
+.aud{display:flex;flex-wrap:wrap;gap:6px}
+.ch2{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--border);font:500 13px var(--font-sans);background:var(--surface-card)}
+.ch2.on{background:var(--primary-tint);color:var(--primary);border-color:transparent}.ch2 svg{width:15px;height:15px}
+.chn{display:flex;gap:14px;font-size:13px}.chn label{display:flex;gap:6px;align-items:center}
+.cb{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:var(--action);color:var(--on-action)}.cb svg{width:13px;height:13px;stroke-width:2.6}
+.cb.off{background:transparent;border:1.5px solid var(--border-strong)}
+.rc{border-radius:16px;padding:12px;background:color-mix(in oklab,var(--primary-tint) 50%,transparent);margin-bottom:12px}
+.rc b{font:700 24px/30px var(--font-sans);font-variant-numeric:tabular-nums;color:var(--primary)}.rc span{font-size:12px;color:var(--ink-muted);display:block}
+.pv{border-radius:16px;padding:12px;border:1px solid var(--border);background:var(--surface-card)}
+.pv .t{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--ink-muted);margin-bottom:6px}.pv .t svg{width:15px;height:15px;color:var(--primary)}
+.pv b{display:block;font-size:14px}.pv p{margin:4px 0 0;font-size:13px;color:var(--ink-muted);line-height:20px}
+.ac{display:flex;gap:8px;margin-top:12px}.ac .b{flex:1}
+</style></head><body><div class="stage"><div class="g"><div class="c glass"><div class="hd"><b>إعلان جديد</b></div><div class="f"><label class="l">العنوان</label><div class="i f">رحلة الصف العاشر للأقصر</div></div><div class="f"><label class="l">النص</label><textarea class="i">الرحلة من 20 لـ 22 يناير. آخر ميعاد للموافقة والدفع 10 يناير. التفاصيل في المرفق.</textarea></div><div class="f"><label class="l">الجمهور</label><div class="aud"><span class="ch2 on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c1.9.7 3 2.9 3 6"/></svg>أولياء أمور العاشر</span><span class="ch2 on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.2V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.8M21 9v6"/></svg>طلاب العاشر</span><span class="ch2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>معلمين العاشر</span><span class="ch2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>فلتر تاني</span></div></div><div class="f"><label class="l">قنوات الإرسال</label><div class="chn"><label><span class="cb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>التطبيق</label><label><span class="cb"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>SMS</label><label><span class="cb off"></span>الإيميل</label></div></div><div class="f"><label class="l">مع الإعلان</label><div class="aud"><span class="ch2 on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M9 14l2 2 4-4"/></svg>طلب موافقة ولي الأمر</span><span class="ch2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l-6.5 6.5a2.1 2.1 0 0 0 3 3L18 10a4.2 4.2 0 0 0-6-6l-6.5 6.5a6.4 6.4 0 0 0 9 9L21 13"/></svg>مرفق</span></div></div></div><div class="c glass"><div class="rc"><b>184</b><span>ولي أمر + 96 طالب هيوصلهم · 184 رسالة SMS من الرصيد</span></div><div class="pv"><div class="t"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h3l8 5V4L8 9H5a1 1 0 0 0-1 1z"/><path d="M19 9a4 4 0 0 1 0 6"/></svg>معاينة الإشعار</div><b>رحلة الصف العاشر للأقصر</b><p>الرحلة من 20 لـ 22 يناير. آخر ميعاد للموافقة والدفع 10 يناير…</p></div><div class="ac"><button class="b s"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>جدولة</button><button class="b p"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L3 11l7 2 2 7z"/><path d="M10 13l10-9"/></svg>إرسال</button></div></div></div></div></body></html>

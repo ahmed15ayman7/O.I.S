@@ -1,0 +1,63 @@
+<!-- @dsCard group="التنقل" height=380 subtitle="التبديل بين الأبناء، وبين الأدوار، وبين اللغات" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.b{font:500 14px/20px var(--font-sans);height:42px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,background .15s;color:var(--ink);background:transparent}
+.b:active{transform:translateY(1px)}
+.b.p{background:var(--action);color:var(--on-action);box-shadow:0 8px 20px -10px var(--action),inset 0 1px 0 rgba(255,255,255,.18)}.b.p:hover{background:var(--action-hover)}
+.b.s{background:var(--primary-tint);color:var(--primary)}
+.b.g{color:var(--primary)}.b.g:hover{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.b.d{background:var(--flame);color:var(--on-flame);box-shadow:0 8px 20px -10px var(--flame)}
+.b.o{background:var(--surface-card);border:1px solid var(--border);color:var(--ink)}
+.b.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.b.ic{width:42px;padding:0}.b.sm.ic{width:34px}
+.b[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.l{display:block;font:500 13px/18px var(--font-sans);margin-block-end:6px;color:var(--ink)}
+.i{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-card);color:var(--ink);padding:0 14px;font:400 14px var(--font-sans);box-shadow:inset 0 1px 2px rgba(15,27,61,.06);display:flex;align-items:center;gap:8px}
+.i:focus,.i.f{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in oklab,var(--focus) 30%,transparent)}
+.i::placeholder,.ph{color:var(--ink-muted)}
+.hint{display:flex;gap:6px;font-size:12px;line-height:18px;color:var(--ink-muted);margin-block-start:6px}.hint svg{width:15px;height:15px;margin-top:1px}
+.err .i{border-color:var(--flame);background:color-mix(in oklab,var(--flame-tint) 40%,var(--surface-card))}.err .hint{color:var(--flame-ink)}
+.bd{display:inline-flex;align-items:center;gap:6px;font:500 12px/18px var(--font-sans);padding:2px 10px 2px 12px;border-radius:var(--radius-pill);border:1px solid color-mix(in oklab,currentColor 18%,transparent);white-space:nowrap}
+.bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bd.ok{background:var(--success-tint);color:var(--success)}.bd.wr{background:var(--warning-tint);color:var(--warning)}.bd.fl{background:var(--flame-tint);color:var(--flame-ink)}.bd.gd{background:var(--gold-tint);color:var(--gold-ink)}.bd.pr{background:var(--primary-tint);color:var(--primary)}.bd.mu{background:color-mix(in oklab,var(--ink) 6%,transparent);color:var(--ink-muted)}
+.pad{padding:18px}
+.hd b{font:700 16px/24px var(--font-sans)}.hd small{font-size:12px;color:var(--ink-muted)}.hd .end{margin-inline-start:auto}
+.mu{color:var(--ink-muted)}.num{font-variant-numeric:tabular-nums}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--font-sans);background:var(--primary-tint);color:var(--primary)}
+.av.g{background:var(--gold);color:var(--on-gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(1.5);backdrop-filter:blur(var(--blur-lg)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pop{background:var(--surface-card)}}
+.ltr{direction:ltr}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.mn{padding:6px;min-width:220px}
+.mi{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:10px;font-size:14px;color:var(--ink);cursor:pointer}
+.mi .ico{color:var(--ink-muted)}.mi kbd{margin-inline-start:auto;font:500 11px var(--font-sans);color:var(--ink-muted);direction:ltr}
+.mi:hover,.mi.act{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.mi.dg,.mi.dg .ico{color:var(--flame-ink)}
+.mi[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.sep{height:1px;background:var(--divider);margin:6px 4px}
+.mh{font-size:11px;color:var(--ink-muted);padding:6px 10px 2px}
+
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.c{border-radius:var(--radius-xl);padding:14px}
+.c h4{margin:0 0 10px;font:500 12px var(--font-sans);color:var(--ink-muted)}
+.kid{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;font-size:14px;cursor:pointer}.kid small{display:block;font-size:12px;color:var(--ink-muted)}
+.kid.on{background:var(--primary-tint)}.kid.on b{color:var(--primary)}.kid b{font-weight:500}
+.kid .ck{margin-inline-start:auto;color:var(--primary)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--flame);margin-inline-start:auto}
+.rl{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;border:1px solid var(--border);margin-bottom:8px;font-size:14px}.rl small{display:block;font-size:12px;color:var(--ink-muted)}
+.rl.on{border-color:var(--action);background:color-mix(in oklab,var(--primary-tint) 60%,transparent)}
+.rl .ri{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--primary-tint);color:var(--primary)}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:14px;background:color-mix(in oklab,var(--ink) 5%,transparent);margin-bottom:10px}
+.seg button{height:38px;border:0;border-radius:11px;background:transparent;font:500 14px var(--font-sans);color:var(--ink-muted)}.seg button.on{background:var(--surface-card);color:var(--ink);box-shadow:var(--shadow-card)}
+</style></head><body><div class="stage"><div class="g"><div class="c glass"><h4>الأبناء (ولي الأمر)</h4><div class="kid on" role="option" aria-selected="true"><span class="av g">ي</span><div><b>يوسف</b><small>10/أ — الثانوي</small></div><span class="ck"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="kid" role="option" aria-selected="false"><span class="av">م</span><div><b>مريم</b><small>5/ب — الابتدائي</small></div><span class="dot" aria-label="فيه جديد"></span></div><div class="kid" role="option" aria-selected="false"><span class="av">س</span><div><b>سليم</b><small>KG2 — طلب قبول</small></div></div></div><div class="c glass"><h4>الدور</h4><div class="rl on"><span class="ri"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.2V16c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.8M21 9v6"/></svg></span><div>معلم<small>رياضيات · 4 فصول</small></div></div><div class="rl"><span class="ri"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c1.9.7 3 2.9 3 6"/></svg></span><div>ولي أمر<small>يوسف ومريم</small></div></div><p class="mu" style="font-size:12px;margin:4px 0 0">التبديل بيغيّر البوابة كلها، والإشعارات منفصلة لكل دور.</p></div><div class="c glass"><h4>اللغة</h4><div class="seg" role="radiogroup" aria-label="اللغة"><button class="on" role="radio" aria-checked="true">العربية</button><button role="radio" aria-checked="false" lang="en">English</button></div><h4>المظهر</h4><div class="seg" role="radiogroup" aria-label="المظهر"><button role="radio" aria-checked="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1M12 20v1M3 12h1M20 12h1M5.6 5.6l.7.7M17.7 17.7l.7.7M5.6 18.4l.7-.7M17.7 6.3l.7-.7"/></svg></button><button class="on" role="radio" aria-checked="true">تلقائي</button></div></div></div></div></body></html>

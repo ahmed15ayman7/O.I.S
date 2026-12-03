@@ -1,0 +1,63 @@
+<!-- @dsCard group="النماذج" height=470 subtitle="تاريخ واحد وفترة: تقويم، إجازات، اختصارات" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.b{font:500 14px/20px var(--font-sans);height:42px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,background .15s;color:var(--ink);background:transparent}
+.b:active{transform:translateY(1px)}
+.b.p{background:var(--action);color:var(--on-action);box-shadow:0 8px 20px -10px var(--action),inset 0 1px 0 rgba(255,255,255,.18)}.b.p:hover{background:var(--action-hover)}
+.b.s{background:var(--primary-tint);color:var(--primary)}
+.b.g{color:var(--primary)}.b.g:hover{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.b.d{background:var(--flame);color:var(--on-flame);box-shadow:0 8px 20px -10px var(--flame)}
+.b.o{background:var(--surface-card);border:1px solid var(--border);color:var(--ink)}
+.b.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.b.ic{width:42px;padding:0}.b.sm.ic{width:34px}
+.b[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.l{display:block;font:500 13px/18px var(--font-sans);margin-block-end:6px;color:var(--ink)}
+.i{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-card);color:var(--ink);padding:0 14px;font:400 14px var(--font-sans);box-shadow:inset 0 1px 2px rgba(15,27,61,.06);display:flex;align-items:center;gap:8px}
+.i:focus,.i.f{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in oklab,var(--focus) 30%,transparent)}
+.i::placeholder,.ph{color:var(--ink-muted)}
+.hint{display:flex;gap:6px;font-size:12px;line-height:18px;color:var(--ink-muted);margin-block-start:6px}.hint svg{width:15px;height:15px;margin-top:1px}
+.err .i{border-color:var(--flame);background:color-mix(in oklab,var(--flame-tint) 40%,var(--surface-card))}.err .hint{color:var(--flame-ink)}
+.bd{display:inline-flex;align-items:center;gap:6px;font:500 12px/18px var(--font-sans);padding:2px 10px 2px 12px;border-radius:var(--radius-pill);border:1px solid color-mix(in oklab,currentColor 18%,transparent);white-space:nowrap}
+.bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bd.ok{background:var(--success-tint);color:var(--success)}.bd.wr{background:var(--warning-tint);color:var(--warning)}.bd.fl{background:var(--flame-tint);color:var(--flame-ink)}.bd.gd{background:var(--gold-tint);color:var(--gold-ink)}.bd.pr{background:var(--primary-tint);color:var(--primary)}.bd.mu{background:color-mix(in oklab,var(--ink) 6%,transparent);color:var(--ink-muted)}
+.pad{padding:18px}
+.hd b{font:700 16px/24px var(--font-sans)}.hd small{font-size:12px;color:var(--ink-muted)}.hd .end{margin-inline-start:auto}
+.mu{color:var(--ink-muted)}.num{font-variant-numeric:tabular-nums}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--font-sans);background:var(--primary-tint);color:var(--primary)}
+.av.g{background:var(--gold);color:var(--on-gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(1.5);backdrop-filter:blur(var(--blur-lg)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pop{background:var(--surface-card)}}
+.ltr{direction:ltr}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.g{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+.f{display:flex;flex-direction:column;gap:14px}
+.i{white-space:nowrap}.i .ico{color:var(--ink-muted);margin-inline-start:auto}
+.pk{padding:14px;width:330px}
+.mh{display:flex;align-items:center;gap:6px;margin-bottom:10px}.mh b{font:700 15px var(--font-sans);margin-inline-end:auto}
+.nv{width:32px;height:32px;border-radius:10px;border:0;background:transparent;color:var(--ink);display:grid;place-items:center}
+.dw,.dd{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.dw span{font-size:11px;color:var(--ink-muted);padding:4px 0}
+.dd button{position:relative;height:38px;border:0;background:transparent;font:500 13px var(--font-sans);color:var(--ink);border-radius:10px;font-variant-numeric:tabular-nums}
+.dd button:hover{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.dd .we{color:var(--ink-muted)}
+.dd .in{background:var(--primary-tint);border-radius:0;color:var(--primary)}
+.dd .st,.dd .en{background:var(--action);color:var(--on-action)}
+.dd .st{border-start-start-radius:10px;border-end-start-radius:10px}.dd .en{border-start-end-radius:10px;border-end-end-radius:10px}
+.dd .td{box-shadow:inset 0 0 0 1.5px var(--primary)}
+.dd i{position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold)}
+.pre{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--divider)}
+.pre button{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:transparent;font:500 12px var(--font-sans);color:var(--ink)}
+.pre button.on{background:var(--primary-tint);color:var(--primary);border-color:transparent}
+.ft{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--divider);font-size:12px}
+.lg{display:flex;align-items:center;gap:6px;color:var(--ink-muted)}.lg i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+</style></head><body><div class="stage"><div class="g"><div class="f"><div><label class="l">تاريخ الميلاد</label><div class="i">15 / 03 / 2014<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div><div class="hint">يوم / شهر / سنة</div></div><div><label class="l">فترة الإجازة</label><div class="i f">13 – 17 ديسمبر 2026<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div><div class="hint">5 أيام، منها 3 أيام دراسة</div></div><div class="err"><label class="l">آخر ميعاد للتقديم</label><div class="i">30 / 02 / 2027<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div><div class="hint" role="alert"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>التاريخ ده مش موجود. اختار من التقويم.</div></div></div><div class="pk pop" role="dialog" aria-label="اختيار فترة"><div class="pre"><button>النهارده</button><button class="on">الأسبوع ده</button><button>الشهر ده</button><button>الترم الأول</button></div><div class="mh"><b>ديسمبر 2026</b><button class="nv" aria-label="الشهر اللي فات"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="nv" aria-label="الشهر الجاي"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button></div><div class="dw"><span>سبت</span><span>حد</span><span>اتنين</span><span>تلات</span><span>أربع</span><span>خميس</span><span>جمعة</span></div><div class="dd" role="grid"><span></span><span></span><span></span><button class="" tabindex="-1" aria-label="1 ديسمبر">1</button><button class="" tabindex="-1" aria-label="2 ديسمبر">2</button><button class="td" tabindex="-1" aria-label="3 ديسمبر">3</button><button class="we" tabindex="-1" aria-label="4 ديسمبر">4</button><button class="we" tabindex="-1" aria-label="5 ديسمبر">5</button><button class="" tabindex="-1" aria-label="6 ديسمبر">6</button><button class="" tabindex="-1" aria-label="7 ديسمبر">7</button><button class="" tabindex="-1" aria-label="8 ديسمبر">8</button><button class="" tabindex="-1" aria-label="9 ديسمبر">9</button><button class="" tabindex="-1" aria-label="10 ديسمبر">10</button><button class="we" tabindex="-1" aria-label="11 ديسمبر">11</button><button class="we" tabindex="-1" aria-label="12 ديسمبر">12</button><button class="in st" tabindex="-1" aria-label="13 ديسمبر">13</button><button class="in" tabindex="-1" aria-label="14 ديسمبر">14</button><button class="in" tabindex="-1" aria-label="15 ديسمبر">15</button><button class="in" tabindex="-1" aria-label="16 ديسمبر">16</button><button class="in en" tabindex="-1" aria-label="17 ديسمبر">17</button><button class="we" tabindex="-1" aria-label="18 ديسمبر">18</button><button class="we" tabindex="-1" aria-label="19 ديسمبر">19</button><button class="" tabindex="-1" aria-label="20 ديسمبر">20</button><button class="" tabindex="-1" aria-label="21 ديسمبر">21</button><button class="" tabindex="-1" aria-label="22 ديسمبر">22</button><button class="" tabindex="-1" aria-label="23 ديسمبر">23</button><button class="" tabindex="-1" aria-label="24 ديسمبر">24</button><button class="we" tabindex="-1" aria-label="25 ديسمبر">25<i></i></button><button class="we" tabindex="-1" aria-label="26 ديسمبر">26</button><button class="" tabindex="-1" aria-label="27 ديسمبر">27</button><button class="" tabindex="-1" aria-label="28 ديسمبر">28</button><button class="" tabindex="-1" aria-label="29 ديسمبر">29</button><button class="" tabindex="-1" aria-label="30 ديسمبر">30</button><button class="" tabindex="-1" aria-label="31 ديسمبر">31</button><span></span></div><div class="ft"><span class="lg"><i></i>إجازة رسمية</span><span style="flex:1"></span><button class="b g sm">مسح</button><button class="b p sm">تأكيد الفترة</button></div></div></div></div></body></html>
