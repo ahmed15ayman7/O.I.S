@@ -148,7 +148,7 @@ def ft(left='', right=''):
 
 
 def scr(inner, css='', group='', height=500, subtitle=''):
-    return page(group, height, subtitle, U + css, f'<div class="stage"><div class="scr2 glass">{inner}</div></div>')
+    return page(group, height, subtitle, U + SNCSS + css, f'<div class="stage"><div class="shl"><!--SNAV--><div class="scr2 glass">{inner}</div></div></div>')
 
 
 def NB(cur, items=None):
@@ -166,3 +166,123 @@ def phone(title, sub, body, nav='', end=''):
 
 def mob(phones, css='', group='', height=680, subtitle=''):
     return page(group, height, subtitle, U + css, f'<div class="stage"><div class="phones">{"".join(phones)}</div></div>')
+
+
+# ================================================================ SideNav for every desktop dashboard
+# The same floating glass navy panel as components/SideNav: user on top, sections, active item with a gold bar,
+# counts in flame, one gold action card at the bottom, and the collapse toggle (264px <-> 76px).
+# Wide viewports (>= 1180px) open it; narrower ones start collapsed. The toggle switches either way.
+SNCSS = '''
+.shl{display:flex;gap:14px;align-items:stretch}.shl>.scr2{flex:1;min-width:0}
+.snv{--w:264px;position:relative;flex:none;width:var(--w);display:flex;flex-direction:column;padding:14px 12px;border-radius:24px;color:var(--ink-sidebar-muted);
+ background:color-mix(in oklab,var(--surface-sidebar) 80%,transparent);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5);
+ border:1px solid color-mix(in oklab,var(--ink-sidebar) 12%,transparent);box-shadow:0 24px 60px -20px rgba(7,14,32,.55),inset 0 1px 0 color-mix(in oklab,var(--ink-sidebar) 10%,transparent);transition:width .25s cubic-bezier(.2,.7,.2,1)}
+.snv.mini{--w:76px}
+.snv svg{width:20px;height:20px;flex:none}
+.sn-lbl{white-space:nowrap;overflow:hidden;transition:opacity .2s}
+.snv.mini .sn-lbl{opacity:0;width:0;position:absolute;pointer-events:none}
+.sn-me{display:flex;align-items:center;gap:12px;padding:4px 6px 14px;border-bottom:1px solid color-mix(in oklab,var(--ink-sidebar) 10%,transparent);margin-block-end:8px}
+.snv.mini .sn-me{justify-content:center;padding-inline:0}
+.sn-av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 15px var(--font-sans);color:var(--on-gold);background:var(--gold);box-shadow:0 0 0 3px color-mix(in oklab,var(--ink-sidebar) 14%,transparent)}
+.sn-me small{display:block;font-size:11px;color:var(--ink-sidebar-muted)}.sn-me b{display:block;font:700 14px/21px var(--font-sans);color:var(--ink-sidebar)}
+.sn-tg{position:absolute;inset-inline-end:-14px;top:26px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink-sidebar);padding:0;z-index:2;
+ background:color-mix(in oklab,var(--surface-sidebar) 85%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid color-mix(in oklab,var(--ink-sidebar) 18%,transparent)}
+.sn-tg svg{width:16px;height:16px;transition:transform .25s}.snv.mini .sn-tg svg{transform:scaleX(-1)}
+.sn-sec{font-size:11px;letter-spacing:.04em;color:var(--ink-sidebar-muted);opacity:.75;padding:10px 12px 6px;white-space:nowrap}
+.snv.mini .sn-sec{font-size:0;padding:6px 0;margin:4px 14px;border-top:1px solid color-mix(in oklab,var(--ink-sidebar) 12%,transparent)}
+.sn-it{position:relative;display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:12px;color:var(--ink-sidebar-muted);text-decoration:none;font-size:14px;transition:background .15s,color .15s}
+.snv.mini .sn-it{justify-content:center;padding:0}
+.sn-it:hover{background:color-mix(in oklab,var(--ink-sidebar) 7%,transparent);color:var(--ink-sidebar)}
+.sn-it.on{background:color-mix(in oklab,var(--sidebar-active) 90%,transparent);color:var(--ink-sidebar);font-weight:500;box-shadow:inset 0 1px 0 color-mix(in oklab,var(--ink-sidebar) 8%,transparent)}
+.sn-it.on::before{content:"";position:absolute;inset-inline-start:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--gold)}
+.sn-cnt{margin-inline-start:auto;min-width:20px;height:20px;padding:0 6px;border-radius:var(--radius-pill);background:var(--flame);color:var(--on-flame);font:700 11px/20px var(--font-sans);text-align:center}
+.snv.mini .sn-cnt{position:absolute;top:7px;inset-inline-end:12px;min-width:8px;width:8px;height:8px;padding:0;font-size:0;box-shadow:0 0 0 2px var(--surface-sidebar)}
+.sn-cta{margin-top:auto;padding:14px;border-radius:18px;text-align:center;background:color-mix(in oklab,var(--ink-sidebar) 6%,transparent);border:1px solid color-mix(in oklab,var(--ink-sidebar) 10%,transparent)}
+.sn-cta b{display:block;color:var(--ink-sidebar);font:700 14px var(--font-sans);margin-bottom:4px}.sn-cta p{margin:0 0 10px;font-size:12px;line-height:18px}
+.sn-cta button{width:100%;height:42px;border:0;border-radius:12px;background:var(--gold);color:var(--on-gold);font:700 14px var(--font-sans);display:flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px -8px color-mix(in oklab,var(--gold) 70%,transparent)}
+.snv.mini .sn-cta{padding:0;background:none;border:0;margin-top:auto;padding-top:12px}.snv.mini .sn-cta button{width:44px;height:44px;margin:0 auto}
+.sn-tg:focus-visible,.sn-it:focus-visible,.sn-cta button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.snv,.sn-tg svg{transition:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.snv,.sn-tg{background:var(--surface-sidebar)}}
+'''
+
+SNJS = ('<script>(function(){var n=document.currentScript.previousElementSibling,t=n.querySelector(".sn-tg");'
+        'function s(m){n.classList.toggle("mini",m);t.setAttribute("aria-expanded",String(!m));t.setAttribute("aria-label",m?"فتح القايمة":"تصغير القايمة")}'
+        's(innerWidth<1180);t.addEventListener("click",function(){s(!n.classList.contains("mini"))})})()</script>')
+
+# portal -> (role, name, initials, [items], (cta title, cta text, cta button, icon))
+# an item is (icon, label[, count]); a string is a section title
+PORTALS = {
+ 'ADMIN': ('مدير شؤون الطلاب', 'أ. سمر حامد', 'س', ['الرئيسية', ('home', 'الرئيسية'), ('kanban', 'القبول', 9), ('users', 'الطلاب'), ('calendar-check', 'الحضور'), ('flag', 'السلوك', 3), ('file-text', 'المستندات'),
+            'الأنشطة والتواصل', ('calendar', 'الفعاليات'), ('bus', 'الباص'), ('message', 'التواصل')], ('قيد طالب', 'من طلب مقبول دفع العربون', 'قيد جديد', 'plus')),
+ 'ACAD': ('المنسق الأكاديمي', 'أ. هالة منير', 'ه', ['الرئيسية', ('home', 'الرئيسية'), ('school', 'الفصول والإسناد'), ('clipboard-check', 'الخطط والمنهج', 4), ('eye', 'الزيارات'), ('chart', 'الدرجات', 2), ('list', 'الامتحانات'),
+            'الطلاب والمعلمين', ('calendar-check', 'الحضور'), ('users', 'الإرشاد'), ('book', 'التدريب'), ('shield-check', 'الجودة')], ('زيارة صفية', 'سجّل زيارة النهارده', 'زيارة جديدة', 'eye')),
+ 'TEACHER': ('معلمة رياضيات', 'أ. منى فؤاد', 'م', ['الرئيسية', ('home', 'الرئيسية'), ('school', 'فصولي'), ('calendar-check', 'الحضور'), ('clipboard-check', 'الواجبات', 4), ('chart', 'الدرجات'), ('book', 'المواد'), ('list', 'خطط الدروس'),
+            'الرسائل', ('message', 'الرسائل', 2)], ('الحصة 3 · 7/أ', 'بدأت من 5 دقايق', 'تسجيل الحضور', 'calendar-check')),
+ 'FIN': ('المالية', 'أ. هاني رشاد', 'ه', ['الرئيسية', ('home', 'الرئيسية'), ('cash', 'الخزنة'), ('receipt', 'الفواتير والأقساط'), ('bank', 'التحويلات', 4), ('refresh', 'الاسترداد', 1), ('chart', 'أعمار الديون'),
+            'الإعدادات', ('bell', 'التذكير'), ('settings', 'هيكل الرسوم')], ('تحصيل', 'كاش أو فيزا مع إيصال', 'تحصيل جديد', 'cash')),
+ 'HR': ('الموارد البشرية', 'أ. رانيا سليم', 'ر', ['الرئيسية', ('home', 'الرئيسية'), ('users', 'الموظفين'), ('kanban', 'التوظيف', 5), ('clock', 'الحضور', 2), ('calendar', 'الإجازات', 3), ('wallet', 'المرتبات'),
+            'الأداء واللوائح', ('star', 'التقييم'), ('flag', 'التحقيقات'), ('file-text', 'اللوائح')], ('موظف جديد', 'من المقبولين في التوظيف', 'إضافة موظف', 'plus')),
+ 'SPORT': ('مدير الرياضة', 'كوتش أحمد عادل', 'أ', ['الرئيسية', ('home', 'الرئيسية'), ('ball', 'الرياضات'), ('users', 'الفرق'), ('trophy', 'البطولات'), ('dumbbell', 'الاختبارات'), ('star', 'الموهوبين', 3),
+            'المتابعة', ('chart', 'الدرجات'), ('heart-pulse', 'الإصابات', 1), ('file-text', 'التقارير')], ('اختبار النهارده', 'U16 · عدو 30 م', 'إدخال النتايج', 'dumbbell')),
+ 'CLINIC': ('الممرضة', 'ن. سارة يوسف', 'س', ['الرئيسية', ('home', 'الرئيسية'), ('stethoscope', 'الزيارات'), ('heart-pulse', 'الملفات الصحية'), ('refresh', 'التحديثات', 12), ('shield-check', 'التصاريح الرياضية'),
+            'السجل', ('history', 'سجل الاطلاع')], ('زيارة جديدة', 'امسح كارت الطالب', 'تسجيل زيارة', 'stethoscope')),
+ 'LIB': ('أمين المكتبة', 'أ. نهى كمال', 'ن', ['الرئيسية', ('home', 'الرئيسية'), ('book', 'الكتالوج'), ('barcode', 'الإعارة'), ('chart', 'التقارير')], ('إعارة', 'امسح الكارت ثم الكتاب', 'إعارة جديدة', 'barcode')),
+ 'IT': ('IT', 'م. كريم طارق', 'ك', ['الرئيسية', ('home', 'الرئيسية'), ('grid', 'الأجهزة'), ('switch', 'التكاملات', 1), ('cloud-up', 'النسخ الاحتياطي'), ('message', 'التذاكر', 2), ('settings', 'الإعدادات')], ('تذكرة جديدة', 'مشكلة جهاز أو مزامنة', 'فتح تذكرة', 'message')),
+ 'DEV': ('PLATFORM', 'لوحة المطوّرين', ic('command'), ['المنصّة', ('school', 'المدارس'), ('grid', 'الأقسام'), ('settings', 'القالب الافتراضي'), ('refresh', 'الإصدارات'),
+            'الدعم', ('message', 'التذاكر', 3), ('wallet', 'الاشتراكات'), ('history', 'سجل الوصول')], ('مدرسة جديدة', 'دومين وداتابيز وسيرفر', 'إضافة مدرسة', 'plus')),
+}
+
+# component -> (portal, active item)
+NAVMAP = {}
+for _p, _a, _names in [
+ ('ADMIN', 'القبول', 'ApplicantFile AdmissionAssessment AdmissionDecision ReenrollmentCampaign'),
+ ('ADMIN', 'الطلاب', 'StudentRecord EnrollmentWizard GuardianLink WithdrawalClearance CardPrintBatch ActivitiesRecord ResidenceList'),
+ ('ADMIN', 'السلوك', 'BehaviorCase'), ('ADMIN', 'المستندات', 'AdminDocuments'), ('ADMIN', 'الحضور', 'ClassQrPrint StaffShell'),
+ ('ADMIN', 'الفعاليات', 'EventEditor TripManager'), ('ADMIN', 'الباص', 'RouteManager'), ('ADMIN', 'التواصل', 'BroadcastLog EmergencyBroadcast'),
+ ('ACAD', 'الفصول والإسناد', 'AcademicSetup TeacherAssignment'), ('ACAD', 'الخطط والمنهج', 'CurriculumTracker'), ('ACAD', 'الزيارات', 'ClassroomVisit'),
+ ('ACAD', 'الدرجات', 'GradeReview ReportCardEditor ImprovementPlan'), ('ACAD', 'الامتحانات', 'DocumentReview ExamPolicy ExamSchedule GradeEntryTracker ResultsPublish'),
+ ('ACAD', 'الحضور', 'AttendanceLock'), ('ACAD', 'الإرشاد', 'AdvisingSession ExternalTests ParentsDay'), ('ACAD', 'التدريب', 'TeacherPD'), ('ACAD', 'الجودة', 'QualityStandards'),
+ ('TEACHER', 'خطط الدروس', 'LessonPlan'), ('TEACHER', 'المواد', 'MaterialsLibrary'), ('TEACHER', 'الواجبات', 'AssignmentEditor SubmissionGrading'),
+ ('FIN', 'هيكل الرسوم', 'FeeStructure'), ('FIN', 'الفواتير والأقساط', 'InstallmentPlan'), ('FIN', 'الاسترداد', 'RefundRequest'), ('FIN', 'أعمار الديون', 'FamilyStatement'),
+ ('FIN', 'التذكير', 'ReminderSettings'), ('FIN', 'الخزنة', 'CashierDesk'),
+ ('HR', 'الموظفين', 'EmployeeDirectory OnboardingChecklist'), ('HR', 'الحضور', 'StaffAttendance'), ('HR', 'الإجازات', 'LeaveRequest'), ('HR', 'المرتبات', 'PayrollRun Payslip Compensation'),
+ ('HR', 'التقييم', 'PerformanceReview'), ('HR', 'التحقيقات', 'ViolationCase GrievanceCase'), ('HR', 'اللوائح', 'PenaltyTable'),
+ ('SPORT', 'الرياضات', 'SportsCatalog'), ('SPORT', 'البطولات', 'TournamentSetup'), ('SPORT', 'الفرق', 'SchoolTeams'), ('SPORT', 'الاختبارات', 'TestBattery'),
+ ('SPORT', 'الموهوبين', 'TalentPathway'), ('SPORT', 'التقارير', 'SportsReports'), ('SPORT', 'الدرجات', 'SportsGradeWeights PeGradebook'), ('SPORT', 'الإصابات', 'InjuryReport'),
+ ('CLINIC', 'الملفات الصحية', 'HealthRecord'), ('CLINIC', 'سجل الاطلاع', 'MedicalAccessLog'), ('CLINIC', 'التحديثات', 'HealthUpdateReview'),
+ ('LIB', 'الكتالوج', 'LibraryCatalog'), ('LIB', 'الإعارة', 'LoanDesk'), ('IT', 'التكاملات', 'IntegrationsSettings'), ('IT', 'النسخ الاحتياطي', 'BackupStatus'),
+ ('DEV', 'المدارس', 'DevSchools ProvisionWizard'), ('DEV', 'الأقسام', 'ModuleFlags'), ('DEV', 'القالب الافتراضي', 'BrandingEditor'), ('DEV', 'التذاكر', 'SupportAccess'), ('DEV', 'الإصدارات', 'ReleaseRollout')]:
+    for _n in _names.split():
+        NAVMAP[_n] = (_p, _a)
+
+
+def sidenav(portal, cur):
+    role, name, ini, items, (ct, cp, cb, ci) = PORTALS[portal]
+    h = [f'<nav class="snv" aria-label="القايمة الرئيسية · {role}"><button class="sn-tg" type="button" aria-expanded="true" aria-label="تصغير القايمة">{ic("chev-start")}</button>',
+         f'<div class="sn-me"><span class="sn-av">{ini}</span><div class="sn-lbl"><small>{role}</small><b>{name}</b></div></div>']
+    for it in items:
+        if isinstance(it, str):
+            h.append(f'<div class="sn-sec">{it}</div>')
+            continue
+        i, t = it[0], it[1]
+        on = t == cur
+        cnt = f'<span class="sn-cnt" aria-label="{it[2]} جديد">{it[2]}</span>' if len(it) > 2 else ''
+        h.append(f'<a href="#" class="sn-it{" on" if on else ""}"{" aria-current=page" if on else ""} title="{t}">{ic(i)}<span class="sn-lbl">{t}</span>{cnt}</a>')
+    h.append(f'<div class="sn-cta"><b class="sn-lbl">{ct}</b><p class="sn-lbl">{cp}</p><button type="button" aria-label="{cb}">{ic(ci)}<span class="sn-lbl">{cb}</span></button></div></nav>')
+    return ''.join(h) + SNJS
+
+
+def shell(name, inner):
+    """Wrap a dashboard body in the SideNav layout of its portal (see NAVMAP)."""
+    p, a = NAVMAP[name]
+    return f'<div class="shl">{sidenav(p, a)}{inner}</div>'
+
+
+_kit_w = w
+
+
+def w(name, html, readme):
+    if '<!--SNAV-->' in html:
+        html = html.replace('<!--SNAV-->', sidenav(*NAVMAP[name]) if name in NAVMAP else '')
+    return _kit_w(name, html, readme)

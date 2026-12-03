@@ -2,18 +2,19 @@
 import os, sys, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import page, w, ic, ICONS, ICON_GROUPS, ROOT, qr, CREST
+from kit2 import sidenav, SNCSS
 
 # ---------------------------------------------------------------- StaffShell
 nav_items = [('home', 'الرئيسية', True), ('users', 'الطلاب', False), ('calendar-check', 'الحضور', False),
              ('book', 'الأكاديمي', False), ('wallet', 'المالية', False), ('message', 'التواصل', False), ('settings', 'الإعدادات', False)]
 w('StaffShell', page('الصفحات', 560, 'صفحة الموظفين كاملة: قايمة جانبية + شريط علوي + المحتوى', '''
-.frame{display:grid;grid-template-columns:200px 1fr;gap:16px;min-height:520px;padding:16px;border-radius:var(--radius-xl);border:1px solid var(--glass-border);background:var(--surface-page)}
+.frame{display:flex;gap:16px;align-items:stretch;min-height:520px;padding:16px;border-radius:var(--radius-xl);border:1px solid var(--glass-border);background:var(--surface-page)}
 .nav{border-radius:24px;padding:14px 10px;display:flex;flex-direction:column;gap:2px;color:var(--ink-sidebar-muted);background:color-mix(in oklab,var(--surface-sidebar) 80%,transparent);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);box-shadow:0 24px 60px -20px rgba(7,14,32,.55)}
 .brand{display:flex;align-items:center;gap:10px;padding:2px 6px 14px;margin-bottom:8px;border-bottom:1px solid color-mix(in oklab,var(--ink-sidebar) 10%,transparent);color:var(--ink-sidebar);font:700 14px var(--font-sans)}
 .brand img{width:34px;height:34px;object-fit:contain;border-radius:10px;background:var(--surface-card);padding:2px}
 .ni{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:12px;font-size:13px;position:relative}
 .ni.on{background:var(--sidebar-active);color:var(--ink-sidebar)}.ni.on::before{content:"";position:absolute;inset-inline-start:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--gold)}
-.main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.main{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0}
 .top{display:flex;align-items:center;gap:10px;border-radius:var(--radius-xl);padding:8px 10px 8px 14px}
 .srch{flex:1;max-width:300px;display:flex;align-items:center;gap:8px;height:38px;border-radius:999px;padding:0 14px;font-size:12px;color:var(--ink-muted);background:color-mix(in oklab,var(--surface-card) 70%,transparent);border:1px solid var(--glass-border)}
 .srch kbd{margin-inline-start:auto;font:500 11px var(--font-sans);border:1px solid var(--border);border-radius:6px;padding:0 6px;direction:ltr}
@@ -28,10 +29,8 @@ w('StaffShell', page('الصفحات', 560, 'صفحة الموظفين كامل�
 .tb{border-radius:var(--radius-xl);padding:14px 16px}
 .tr{display:grid;grid-template-columns:2fr 1fr 1fr;padding:9px 4px;border-bottom:1px solid var(--divider);font-size:13px;align-items:center}.tr:last-child{border:0}.tr.h{color:var(--ink-muted);font-size:12px}
 .zone{position:absolute;font:500 11px var(--font-sans);color:var(--primary);background:var(--primary-tint);padding:1px 8px;border-radius:999px}
-''', '<div class="stage"><div class="frame"><nav class="nav" aria-label="القايمة الرئيسية">'
- f'<div class="brand"><img src="{CREST}" alt="">أوليمبيك الدولية</div>'
- + ''.join(f'<a class="ni{" on" if on else ""}"{" aria-current=page" if on else ""}>{ic(i)}{t}</a>' for i, t, on in nav_items)
- + '</nav><div class="main"><header class="top glass">'
+''' + SNCSS, '<div class="stage"><div class="frame">' + sidenav('ADMIN', 'الحضور')
+ + '<div class="main"><header class="top glass">'
  f'<div class="srch">{ic("search")}ابحث عن طالب أو موظف<kbd>Ctrl K</kbd></div><span class="sp"></span>'
  f'<span class="circ" aria-label="الإشعارات، فيه جديد">{ic("bell")}<i class="dot"></i></span><span class="av g">م ع</span></header>'
  f'<div><div class="crumb">الرئيسية{ic("chev-end")}الحضور</div><div class="ph"><h1>حضور اليوم</h1><span class="sp"></span><button class="b s sm">{ic("download")}تصدير</button><button class="b p sm">{ic("calendar-check")}تسجيل الحضور</button></div></div>'
@@ -45,7 +44,7 @@ w('StaffShell', page('الصفحات', 560, 'صفحة الموظفين كامل�
 # StaffShell
 الهيكل الكامل لأي صفحة في بوابات الموظفين (الإدارة، المعلم، المدرب، المالية، العيادة...).
 
-- **العمودين:** `SideNav` (عرض 264px، أو 76px مصغرة) + منطقة المحتوى. بينهم 16px، والصفحة `surface-page` سادة.
+- **العمودين:** `SideNav` (عرض 264px، أو 76px مصغرة، وبتبدأ مصغرة تحت 1180px) + منطقة المحتوى. بينهم 16px، والصفحة `surface-page` سادة.
 - **المحتوى من فوق لتحت:** `TopBar` عايم ← `Breadcrumb` ← عنوان الصفحة `h1` وفي نهاية نفس السطر الإجراءات (ثانوي ثم أساسي واحد) ← المحتوى (KPI ثم جداول أو تابات).
 - أقصى عرض للمحتوى 1440px، والمسافات بين البلوكات `space-4`.
 - **الموبايل والتابلت (< 1024px):** القايمة الجانبية بتستخبى وبتفتح كـ `Drawer` من زرار القايمة في `TopBar`.

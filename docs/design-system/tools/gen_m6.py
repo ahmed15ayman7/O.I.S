@@ -2,6 +2,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import page, w, ic, qr, CREST
+from kit2 import sidenav, SNCSS
 
 WEB, DEV, APP = 'الموقع العام', 'لوحة المطوّرين', 'تطبيق الموبايل'
 
@@ -172,7 +173,7 @@ w('PublicResults', page(WEB, 640, 'النتائج: إنجازات الرياضة
 
 # ================================================================ Developer panel
 DEVCSS = '''
-.dv{display:grid;grid-template-columns:150px minmax(0,1fr);border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--glass-border);min-height:420px}
+.dv{display:flex;gap:14px;align-items:stretch;min-height:420px}.dv>.mn{flex:1;border-radius:var(--radius-xl);border:1px solid var(--glass-border)}
 .sb{background:var(--surface-sidebar);color:var(--ink-sidebar-muted);padding:14px 10px;font-size:13px}
 .sb .bn{display:flex;align-items:center;gap:8px;color:var(--ink-sidebar);font:700 13px var(--font-sans);padding:0 6px 14px}
 .sb .bn span{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--gold);color:var(--on-gold)}
@@ -187,10 +188,10 @@ DEVCSS = '''
 code{font:500 11px ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .env{align-self:center;font:700 10px var(--font-sans);padding:2px 8px;border-radius:999px;background:var(--gold);color:var(--on-gold);letter-spacing:.04em}
 '''
+DEVCSS += SNCSS
 DEVNAV = [('school', 'المدارس'), ('grid', 'الأقسام'), ('settings', 'القالب الافتراضي'), ('refresh', 'الإصدارات'), ('message', 'التذاكر'), ('wallet', 'الاشتراكات'), ('history', 'سجل الوصول')]
 def devside(cur):
-    return ('<nav class="sb" aria-label="لوحة المطورين"><div class="bn"><span>' + ic('command') + '</span>لوحة المطوّرين</div>'
-            + ''.join(f'<a href="#"{" aria-current=\"page\"" if t == cur else ""}>{ic(i)}{t}</a>' for i, t in DEVNAV) + '</nav>')
+    return sidenav('DEV', cur)
 
 SCH = [('مدارس أوليمبيك الدولية', 'ois.edu.eg', 'ok', '2.4.1', 'pr', 'تجريبية (pilot)', 'ok', 'سنوي · لحد 8/2027', '1,240'),
        ('مدرسة النيل الحديثة', 'nile-school.edu.eg', 'ok', '2.4.0', 'mu', 'عامة', 'ok', 'سنوي · لحد 3/2027', '860'),
@@ -212,7 +213,7 @@ w('DevSchools', page(DEV, 520, 'قايمة المدارس: الدومين، صح
 # DevSchools
 الصفحة الأولى في لوحة المطوّرين (فريق المنصة بس، مش أي حد في المدرسة). بتعرض كل المدارس اللي شغالة على المنصة، كل واحدة في deployment لوحدها.
 
-- **الـ sidebar:** نفس الـ navy بتاع البوابات بس العلامة `command` بدل الشعار، وشارة `PLATFORM` ذهبية فوق عشان محدش يتلخبط بينها وبين بوابة مدرسة.
+- **الـ sidebar:** نفس `SideNav` بتاع البوابات (مفتوحة ومصغّرة) بس العلامة `command` بدل صورة المستخدم، وشارة `PLATFORM` ذهبية فوق عشان محدش يتلخبط بينها وبين بوابة مدرسة.
 - **الملخص:** عدد المدارس، الطلاب، آخر إصدار، والسيرفرات الواقعة (الرقم ده بس `flame` لو أكبر من صفر).
 - **الجدول:** المدرسة + الدومين، صحة السيرفر (نقطة + كلمة: شغّال/بطيء/واقع، من الـ health endpoint و Grafana)، الإصدار المنشور وهل المدرسة تجريبية (pilot)، حالة الاشتراك (تسجيل يدوي: الخطة والبداية والنهاية)، وعدد الطلاب.
 - الضغط على الصف بيفتح صفحة المدرسة: الهوية (`BrandingEditor`)، الأقسام (`ModuleFlags`)، الإصدار (`ReleaseRollout`)، التذاكر (`SupportAccess`).
