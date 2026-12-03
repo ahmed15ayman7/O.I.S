@@ -2,19 +2,26 @@
   "v": 3,
   "assetGroups": {
     "Logos": {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "ois-crest.png",
+        "ois-crest-256.png"
+      ],
       "files": {
         "ois-crest.png": {
-          "blob": "b7fe1e1df5f46b346ec9fb30576f2111",
           "name": "ois-crest.png",
-          "size": 2196754,
+          "blob": "4b2909be2d07ada395d41486d8b7165c",
+          "size": 1659327,
+          "type": "image/png"
+        },
+        "ois-crest-256.png": {
+          "name": "ois-crest-256.png",
+          "blob": "ebb1f3144c7f3d4bcec2993663c6cbca",
+          "size": 116517,
           "type": "image/png"
         }
-      },
-      "name": "Logos",
-      "order": [
-        "ois-crest.png"
-      ],
-      "tile": "l"
+      }
     },
     "Icons": {
       "name": "Icons",

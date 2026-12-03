@@ -1,0 +1,68 @@
+<!-- @dsCard group="الموقع العام" height=640 subtitle="النتائج: إنجازات الرياضة والأوائل + الاستعلام عن النتيجة" -->
+<!doctype html><html><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>body{margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--surface-page)}*{box-sizing:border-box}
+.stage{padding:var(--space-4);direction:rtl;position:relative;isolation:isolate;background:var(--surface-page)}
+.card,.glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-card),inset 0 1px 0 var(--glass-highlight)}
+.card{border-radius:var(--radius-xl)}
+.hd{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--divider)}
+.sec{font-size:11px;letter-spacing:.04em;color:var(--ink-muted);padding:4px 2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.glass{background:var(--surface-card)}}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+.b{font:500 14px/20px var(--font-sans);height:42px;padding:0 18px;border-radius:12px;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s,background .15s;color:var(--ink);background:transparent}
+.b:active{transform:translateY(1px)}
+.b.p{background:var(--action);color:var(--on-action);box-shadow:0 8px 20px -10px var(--action),inset 0 1px 0 rgba(255,255,255,.18)}.b.p:hover{background:var(--action-hover)}
+.b.s{background:var(--primary-tint);color:var(--primary)}
+.b.g{color:var(--primary)}.b.g:hover{background:color-mix(in oklab,var(--primary) 8%,transparent)}
+.b.d{background:var(--flame);color:var(--on-flame);box-shadow:0 8px 20px -10px var(--flame)}
+.b.o{background:var(--surface-card);border:1px solid var(--border);color:var(--ink)}
+.b.sm{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+.b.ic{width:42px;padding:0}.b.sm.ic{width:34px}
+.b[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.l{display:block;font:500 13px/18px var(--font-sans);margin-block-end:6px;color:var(--ink)}
+.i{width:100%;height:44px;border:1px solid var(--border-strong);border-radius:12px;background:var(--surface-card);color:var(--ink);padding:0 14px;font:400 14px var(--font-sans);box-shadow:inset 0 1px 2px rgba(15,27,61,.06);display:flex;align-items:center;gap:8px}
+.i:focus,.i.f{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in oklab,var(--focus) 30%,transparent)}
+.i::placeholder,.ph{color:var(--ink-muted)}
+.hint{display:flex;gap:6px;font-size:12px;line-height:18px;color:var(--ink-muted);margin-block-start:6px}.hint svg{width:15px;height:15px;margin-top:1px}
+.err .i{border-color:var(--flame);background:color-mix(in oklab,var(--flame-tint) 40%,var(--surface-card))}.err .hint{color:var(--flame-ink)}
+.bd{display:inline-flex;align-items:center;gap:6px;font:500 12px/18px var(--font-sans);padding:2px 10px 2px 12px;border-radius:var(--radius-pill);border:1px solid color-mix(in oklab,currentColor 18%,transparent);white-space:nowrap}
+.bd::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.bd.ok{background:var(--success-tint);color:var(--success)}.bd.wr{background:var(--warning-tint);color:var(--warning)}.bd.fl{background:var(--flame-tint);color:var(--flame-ink)}.bd.gd{background:var(--gold-tint);color:var(--gold-ink)}.bd.pr{background:var(--primary-tint);color:var(--primary)}.bd.mu{background:color-mix(in oklab,var(--ink) 6%,transparent);color:var(--ink-muted)}
+.pad{padding:18px}
+.hd b{font:700 16px/24px var(--font-sans)}.hd small{font-size:12px;color:var(--ink-muted)}.hd .end{margin-inline-start:auto}
+.mu{color:var(--ink-muted)}.num{font-variant-numeric:tabular-nums}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 13px var(--font-sans);background:var(--primary-tint);color:var(--primary)}
+.av.g{background:var(--gold);color:var(--on-gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop{background:var(--glass);-webkit-backdrop-filter:blur(var(--blur-lg)) saturate(1.5);backdrop-filter:blur(var(--blur-lg)) saturate(1.5);border:1px solid var(--glass-border);box-shadow:var(--shadow-popover),inset 0 1px 0 var(--glass-highlight);border-radius:16px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.pop{background:var(--surface-card)}}
+.ltr{direction:ltr}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ph{position:relative;overflow:hidden;display:grid;place-items:center;color:color-mix(in oklab,var(--ink) 35%,transparent);
+background:linear-gradient(135deg,color-mix(in oklab,var(--chart-1) 32%,var(--surface-card)),color-mix(in oklab,var(--chart-3) 26%,var(--surface-card)))}
+.ph.tw{background:linear-gradient(135deg,color-mix(in oklab,var(--gold) 34%,var(--surface-card)),color-mix(in oklab,var(--chart-2) 24%,var(--surface-card)))}
+.ph.c{background:linear-gradient(135deg,color-mix(in oklab,var(--chart-2) 30%,var(--surface-card)),color-mix(in oklab,var(--primary) 26%,var(--surface-card)))}
+.ph svg{width:30px;height:30px}
+.site{border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--glass-border);background:var(--surface-page)}
+.top{display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--glass-nav);-webkit-backdrop-filter:blur(var(--blur-md)) saturate(1.5);backdrop-filter:blur(var(--blur-md)) saturate(1.5);border-bottom:1px solid var(--glass-border)}
+.brand{display:flex;align-items:center;gap:8px;font:700 14px/18px var(--font-sans);white-space:nowrap;color:var(--ink-sidebar)}.brand img{width:38px;height:34px;object-fit:contain}
+.brand small{display:block;font:500 10px var(--font-sans);color:var(--ink-sidebar-muted)}
+.nav{display:flex;gap:2px;margin-inline-start:auto}.nav a{font:500 13px var(--font-sans);color:var(--ink-sidebar-muted);text-decoration:none;padding:7px 9px;border-radius:9px;white-space:nowrap}
+.nav a[aria-current]{color:var(--ink-sidebar);background:var(--sidebar-active);box-shadow:inset 0 -2px var(--gold)}
+.lang{font:500 12px var(--font-sans);color:var(--gold)}
+.foot{display:flex;gap:16px;align-items:center;padding:12px 18px;background:var(--surface-sidebar);color:var(--ink-sidebar-muted);font-size:12px}
+.foot b{color:var(--ink-sidebar)}.foot .end{margin-inline-start:auto;display:flex;gap:12px}
+.sec2{padding:18px}.sec2>h2{font:700 20px/28px var(--font-sans);margin:0 0 4px}.sec2>p.mu{margin:0 0 14px;font-size:13px}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--divider);margin-bottom:14px}.tabs button{border:0;background:none;font:500 13px var(--font-sans);color:var(--ink-muted);padding:8px 12px;border-bottom:2px solid transparent}
+.tabs [aria-selected=true]{color:var(--primary);border-color:var(--gold)}
+.g2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.res{border-radius:16px;background:var(--surface-card);border:1px solid var(--border)}
+.rr{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:13px}.rr+.rr{border-top:1px solid var(--divider)}
+.rr .tr{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--gold-tint);color:var(--gold-ink)}
+.rr b{display:block;font-size:13px}.rr small{color:var(--ink-muted);font-size:11px}.rr .sc{margin-inline-start:auto;font:700 15px var(--font-sans);font-variant-numeric:tabular-nums}
+.look{border-radius:16px;padding:16px}.look h3{font:700 15px var(--font-sans);margin:0 0 4px}.look p{font-size:12px;color:var(--ink-muted);margin:0 0 12px}
+.look .fld{margin-bottom:10px}
+.tops{display:flex;gap:8px;margin-top:14px}.tp{flex:1;text-align:center;border-radius:14px;padding:10px 6px;background:var(--surface-card);border:1px solid var(--border)}
+.tp .av{margin:0 auto 6px;width:40px;height:40px}.tp b{display:block;font-size:12px}.tp span{font:700 13px var(--font-sans);color:var(--gold-ink)}
+</style></head><body><div class="stage"><div class="site"><header class="top"><div class="brand"><img src="../../assets/Logos/ois-crest.png" alt="شعار مدارس أوليمبيك الدولية"><span>مدارس أوليمبيك الدولية<small>Olympic International Schools</small></span></div><nav class="nav" aria-label="القائمة الرئيسية"><a href="#">الرئيسية</a><a href="#">عن المدرسة</a><a href="#">الأخبار</a><a href="#">المعرض</a><a href="#" aria-current="page">النتائج</a><a href="#">تواصل معنا</a></nav><a class="lang" href="#" lang="en">EN</a></header><section class="sec2"><h2>النتائج والإنجازات</h2><p class="mu">نتايج البطولات وأوائل الترم المنشورة بموافقة أولياء الأمور</p><div class="tabs" role="tablist"><button role="tab" aria-selected="true">الرياضة</button><button role="tab" aria-selected="false">الأوائل</button><button role="tab" aria-selected="false">المسابقات</button></div><div class="g2"><div><div class="res"><div class="rr"><span class="tr"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9 17h6"/></svg></span><div><b>كأس المدارس — كرة القدم U14</b><small>النهائي · 28 نوفمبر</small></div><span class="sc">2 - 1</span></div><div class="rr"><span class="tr"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9 17h6"/></svg></span><div><b>بطولة السباحة — 50م حرة</b><small>المركز الأول · 15 نوفمبر</small></div><span class="sc">28.4 ث</span></div><div class="rr"><span class="tr"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10zM12 7V3M16 10l4-1M14.5 14.5L17 18M9.5 14.5L7 18M8 10L4 9"/></svg></span><div><b>دوري السلة U16</b><small>الأسبوع السادس · 10 نوفمبر</small></div><span class="sc">64 - 58</span></div><div class="rr"><span class="tr"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><div><b>أولمبياد الرياضيات</b><small>المرحلة الإقليمية</small></div><span class="sc">فضية</span></div></div><div class="tops"><div class="tp"><div class="av g">م</div><b>مريم س.</b><span class="num">99.2%</span></div><div class="tp"><div class="av">ي</div><b>يوسف أ.</b><span class="num">98.7%</span></div><div class="tp"><div class="av">ل</div><b>ليلى ح.</b><span class="num">98.5%</span></div></div></div><form class="look glass" onsubmit="return false"><h3>استعلام عن نتيجة طالب</h3><p>للنتيجة الكاملة لازم كود الطالب + رمز يوصل لموبايل ولي الأمر.</p><div class="fld"><label class="l" for="sc">كود الطالب</label><input class="i ltr" id="sc" placeholder="2026-0412"></div><div class="fld"><label class="l" for="ph2">آخر 4 أرقام من موبايل ولي الأمر</label><input class="i ltr" id="ph2" inputmode="numeric" placeholder="2233"></div><button class="b p" style="width:100%"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L3 11l7 2 2 7z"/><path d="M10 13l10-9"/></svg>ابعت رمز التحقق</button><div class="hint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>الدرجات مش بتتعرض من غير الرمز (`OtpInput`).</div></form></div></section><footer class="foot"><b>مدارس أوليمبيك الدولية</b><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> القاهرة</span><span class="ltr"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> 0100 000 0000</span><span class="end"><a href="#" style="color:inherit">سياسة الخصوصية</a><a href="#" style="color:inherit">بوابة أولياء الأمور</a></span></footer></div></div></body></html>
