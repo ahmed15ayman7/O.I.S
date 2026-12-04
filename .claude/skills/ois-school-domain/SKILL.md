@@ -135,6 +135,12 @@ Sources: gymnastics integrated plan 2026–2027, talent identification guide + S
 
 Template takes the school logo and colors; Student Affairs picks the fields. Front: photo, name AR+EN, student number, grade/section, school year, QR, school emergency number. Back: QR, school address/phone, "if found return". CR80 PDF or A4 with 8 cards. Single or bulk (class, grade, new students) with a warning for missing photos. QR = signed opaque ID only, works in-system (bus, library, pickup). New card every year. Lost card: free, old QR revoked immediately. Digital card in the portal. Staff cards use the same template; HR prints (25.1–25.10).
 
+## Student public CV and certificates (sections 28, 29)
+
+- Public CV (28): photo/video posts per student (student or staff adds). Flow: school reviews → guardian approves → published; rejection needs a reason. Private link per student; the talent gallery on the school site is opt-in by the guardian (off by default). Public page shows first name + father's initial unless the guardian allows the full name; never phone, address, national ID, grades or medical data. Classmates without photo consent (16.7) block publishing. Contact requests go to the school, never to the student. Guardian can pull any post or close the link at any time.
+- Certificates (29): A4 landscape with school branding, bilingual, signed by Coordinator + Principal, certificate number, HMAC-signed QR + short code. Viewed in an in-app PDF viewer. Public verification page (no login) shows valid / void / not found with certificate details only; corrections void the old code (1.11). Every verification is logged.
+- Class QR scan (9.11): full-screen camera with permission explainer, zoom, torch; found → geofence check (9.3) → recorded. Fallback: 6-digit rotating code under the QR.
+
 ## Communication and data rules
 
 - WhatsApp Business API with approved templates per school number (19.1). Emergency type bypasses quiet hours; only Principal and Student Affairs manager can send it (19.2). Attachments up to 10 MB (19.3). Templates per department with variables, AR + EN (19.4). Read receipts for direct messages, read % for announcements (19.5). Class announcements are one-way; replies go to the teacher only (19.6). Users may mute news/events/general reminders; emergencies, absence, finance and results are mandatory (19.7).
