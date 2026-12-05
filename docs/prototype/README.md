@@ -10,6 +10,11 @@ The interactive boards built for the platform, in Arabic (RTL) and English, on t
 
 الملفات هنا نسخة مطابقة للنسخة الحية (نفس الـ sha256) · Files here are byte-identical to the live prototype.
 
+## الصور · Images
+
+اللوحات بتعرض صورها بروابط `/_blob/...` من الكانفاس الأصلي، والروابط دي مش هتشتغل في كانفاس تاني. الصور نفسها موجودة في `boards/img/`، والملف `boards/img/blob-map.json` بيوضح كل رابط بيقابل أنهي صورة. في الكانفاس الجديد ارفعي الصور تاني، وبدّلي كل رابط بالرابط الجديد بتاعه.
+Boards load images from `/_blob/...` links of the original canvas, which won't work in another canvas. The images are in `boards/img/`, and `boards/img/blob-map.json` maps each link to its file: re-upload them in the new canvas and swap each link for the new one.
+
 ## فتحها في حساب تاني للتعديل · Opening it in another account to edit
 
 1. افتحي Claude من الحساب التاني، في Claude Code أو claude.ai، والريبو ده متوصّل.
