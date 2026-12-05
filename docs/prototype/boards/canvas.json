@@ -1,0 +1,177 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-03T13:36:00Z"
+  },
+  "title": "بروتوتايب O.I.S. — لوحة الطالب والمعلم",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1640,
+      "title": "لوحة الطالب",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Teacher.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1600,
+      "title": "لوحة المعلم",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "StudentApp.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "تطبيق الطالب",
+      "is_interactive": true
+    },
+    "ParentApp.dc.html": {
+      "x": 3510,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "تطبيق ولي الأمر",
+      "is_interactive": true
+    },
+    "TeacherApp.dc.html": {
+      "x": 3980,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "تطبيق المعلم",
+      "is_interactive": true
+    },
+    "ParentWeb.dc.html": {
+      "x": 4450,
+      "y": 0,
+      "w": 1440,
+      "h": 1500,
+      "title": "بوابة ولي الأمر (ديسكتوب)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "KidDash.dc.html": {
+      "x": 5970,
+      "y": 0,
+      "w": 1180,
+      "h": 1100,
+      "title": "لوحة الطالب الصغير (1–6)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CoachDash.dc.html": {
+      "x": 7230,
+      "y": 0,
+      "w": 1440,
+      "h": 1600,
+      "title": "لوحة المدرب",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "CoachApp.dc.html": {
+      "x": 8750,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "تطبيق المدرب",
+      "is_interactive": true
+    },
+    "PublicCV.dc.html": {
+      "x": 9220,
+      "y": 0,
+      "w": 1440,
+      "h": 1500,
+      "title": "الصفحة العامة للطالب (CV)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Certificate.dc.html": {
+      "x": 10740,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "الشهادات والتحقق بالـ QR",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Coord.dc.html": {
+      "x": 12260,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "لوحة المنسق الأكاديمي العام",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "DevReview.dc.html": {
+      "x": 13780,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "مراجعة المطور قبل النشر",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Login.dc.html": {
+      "x": 15300,
+      "y": 0,
+      "w": 1440,
+      "h": 1000,
+      "title": "تسجيل الدخول",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Admission.dc.html": {
+      "x": 16820,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "اختبارات القبول · حساب المتقدم",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Teacher.dc.html",
+    "StudentApp.dc.html",
+    "ParentApp.dc.html",
+    "TeacherApp.dc.html",
+    "ParentWeb.dc.html",
+    "KidDash.dc.html",
+    "CoachDash.dc.html",
+    "CoachApp.dc.html",
+    "PublicCV.dc.html",
+    "Certificate.dc.html",
+    "Admission.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -300,
+      "text": "البروتوتايب 1 — الطالب والمعلم وولي الأمر والمدرب",
+      "kind": "title1",
+      "maxW": 12180
+    }
+  },
+  "designSystems": [
+    {
+      "title": "O.I.S.",
+      "namespace": "ois",
+      "artifact": "https://claude.ai/artifact/8uoTSQmjB9tM4PvdWE18fX",
+      "version": "1796302158-ed1d",
+      "copiedAt": "2026-12-03T13:36:00Z"
+    }
+  ]
+}
