@@ -6,6 +6,19 @@ The interactive boards built for the platform, in Arabic (RTL) and English, on t
 - النسخة الحية · Live prototype: https://claude.ai/artifact/GSmpHboykdJw8gTPxc2bSo
 - `boards/*.dc.html`: كل لوحة ملف لوحده (HTML + منطق التفاعل) · one file per board.
 - `boards/canvas.json`: ترتيب اللوحات على الكانفاس · board layout on the canvas.
+- `boards/ds/ois/tokens.json`: ألوان ومقاسات الـ design system اللي اللوحات بتستخدمها · design tokens used by the boards.
+
+الملفات هنا نسخة مطابقة للنسخة الحية (نفس الـ sha256) · Files here are byte-identical to the live prototype.
+
+## فتحها في حساب تاني للتعديل · Opening it in another account to edit
+
+1. افتحي Claude من الحساب التاني، في Claude Code أو claude.ai، والريبو ده متوصّل.
+2. اطلبي: «اعمل artifact كانفاس ديزاين جديد من الملفات اللي في `docs/prototype/boards/`، وكل ملف يتنشر بنفس مساره تحت `project/` (مثلًا `project/Main.dc.html` و`project/canvas.json` و`project/ds/ois/tokens.json`)».
+3. بعد كده أي تعديل بيتعمل على النسخة الجديدة، ولو عايزة الريبو يتحدّث اطلبي إن الملفات المعدّلة ترجع هنا.
+
+1. Open Claude in the other account (Claude Code or claude.ai) with this repository connected.
+2. Ask it to create a new design-canvas artifact from `docs/prototype/boards/`, publishing each file under `project/` with the same relative path.
+3. Edit that copy; copy changed files back here to keep the repository current.
 
 الملفات دي مرجع للتصميم والسلوك، مش كود الإنتاج. المتطلبات مصدرها `docs/scope/`.
 These files are a design and behavior reference, not production code. Requirements live in `docs/scope/`.
