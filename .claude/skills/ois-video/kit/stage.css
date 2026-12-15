@@ -1,0 +1,53 @@
+/* O.I.S tour stage: 1440x810 CSS px, captured at 4/3 → 1920x1080. Colours come from tokens.css only. */
+*{box-sizing:border-box}
+html,body{margin:0;width:1440px;height:810px;overflow:hidden;background:var(--surface-page);font-family:Tajawal,sans-serif;color:var(--ink)}
+#bg{position:absolute;inset:0;background:
+  radial-gradient(900px 600px at 78% 30%, color-mix(in srgb,var(--primary-l) 55%,transparent), transparent 70%),
+  radial-gradient(700px 500px at 10% 90%, color-mix(in srgb,var(--gold) 14%,transparent), transparent 70%),
+  var(--surface-page)}
+#views{position:absolute;inset:0;overflow:hidden}
+.view{position:absolute;inset:0;opacity:0;visibility:hidden;overflow:hidden}
+.vcam{position:absolute;inset:0;transform-origin:0 0}
+.dev{position:absolute;transform-origin:0 0}
+.dev iframe{border:0;display:block;background:transparent}
+.dev.shadow{filter:drop-shadow(0 30px 60px color-mix(in srgb,var(--scrim) 80%,transparent))}
+.vtitle{position:absolute;color:var(--ink)}
+.vtitle .k{font-size:15px;font-weight:700;color:var(--gold);letter-spacing:0;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.vtitle .k i{display:inline-block;width:28px;height:2px;background:var(--gold)}
+.vtitle h2{font-size:52px;line-height:1.15;margin:0 0 12px;font-weight:800}
+.vtitle p{font-size:20px;margin:0;color:var(--ink-muted);font-weight:500}
+/* overlays */
+#ov{position:absolute;inset:0;pointer-events:none}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;
+  background:radial-gradient(800px 520px at 50% 42%, color-mix(in srgb,var(--primary-l) 70%,transparent), transparent 72%), var(--surface-page)}
+.card .crest{width:150px;height:150px;border-radius:36px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--surface-card) 70%,transparent);border:1px solid var(--glass-border);box-shadow:0 20px 60px color-mix(in srgb,var(--scrim) 70%,transparent)}
+.card .crest img{width:118px;height:118px;object-fit:contain}
+.card h1{font-size:64px;margin:26px 0 0;font-weight:800;letter-spacing:.5px}
+.card .nm{font-size:24px;font-weight:700;color:var(--ink);margin-top:6px}
+.card .ln{height:3px;background:var(--gold);border-radius:3px;margin:18px 0 14px;width:0}
+.card .sb{font-size:22px;color:var(--ink-muted);font-weight:500}
+.card .chips{display:flex;gap:14px;margin-top:30px;direction:rtl}
+.card .chip{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font-size:19px;font-weight:700;
+  background:color-mix(in srgb,var(--surface-card) 85%,transparent);border:1px solid var(--border-strong);opacity:0}
+.card .chip b{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--gold);color:var(--on-gold);font-size:14px}
+.card .fade{position:absolute;inset:0;background:var(--scrim);opacity:0}
+#tag{position:absolute;right:30px;bottom:24px;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;direction:rtl;
+  border-radius:18px;background:color-mix(in srgb,var(--surface-card) 88%,transparent);border:1px solid var(--glass-border);
+  backdrop-filter:blur(10px);opacity:0;box-shadow:0 12px 30px color-mix(in srgb,var(--scrim) 60%,transparent)}
+#tag b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:var(--on-gold);font-size:20px;font-weight:800}
+#tag span{font-size:20px;font-weight:800;color:var(--ink)}
+#tag small{display:block;font-size:13px;color:var(--ink-muted);font-weight:500}
+#cap{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);max-width:860px;padding:12px 26px;border-radius:18px;direction:rtl;
+  background:color-mix(in srgb,var(--scrim) 82%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  font-size:27px;font-weight:800;line-height:1.45;text-align:center;white-space:nowrap;opacity:0}
+#cap.side{left:auto;right:110px;bottom:auto;top:430px;transform:none;max-width:560px;white-space:normal;text-align:right}
+#cap span{color:color-mix(in srgb,var(--ink) 45%,transparent)}
+#cap span.on{color:var(--ink)}
+#cap span.now{color:var(--gold)}
+#cur{position:absolute;left:0;top:0;width:28px;height:28px;opacity:0;filter:drop-shadow(0 3px 5px color-mix(in srgb,var(--scrim) 90%,transparent))}
+#cur svg{display:block}
+#touch{position:absolute;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;opacity:0;
+  background:color-mix(in srgb,var(--ink) 35%,transparent);border:2px solid color-mix(in srgb,var(--ink) 85%,transparent)}
+.rip{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid var(--gold);opacity:0}
+#black{position:absolute;inset:0;background:var(--scrim);opacity:0}
